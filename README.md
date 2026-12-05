@@ -35,7 +35,7 @@ mwri 🧘🏽 3
 
 ## 📊 Current Build
 
-- **Total Configs:** `2260`
+- **Total Configs:** `2770`
 - **Chunk Size:** `300`
 - **Total Subs:** `5`
 - **Output Folder:** [output/](https://github.com/imTruck/MWRI/tree/main/output)
