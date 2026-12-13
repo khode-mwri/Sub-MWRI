@@ -1,44 +1,91 @@
 name: Update subscriptions
 
+# Every six hours: rebuild the subscription set, publish it to the orphan `subs`
+# branch (one commit, force-pushed — the repo cannot grow), then commit only the
+# *code/state/docs/README* delta on `main`.
+
 on:
-  workflow_dispatch:
   schedule:
     - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+# A manually triggered run must never race a scheduled one; the second waits.
+concurrency:
+  group: sub-mwri
+  cancel-in-progress: false
 
 permissions:
   contents: write
 
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  PYTHONUNBUFFERED: "1"
+  PYTHONIOENCODING: "utf-8"
+
 jobs:
-  build:
+  update:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
-      - name: Checkout repository
+      - name: Checkout (full history, so the subs branch is visible)
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: true
 
-      - name: Set up Python
+      - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
 
-      - name: Generate subscriptions
-        run: python ./src/main.py
+      # src/main.py delegates to publish.publish(), which force-pushes the
+      # generated artifacts to refs/heads/subs. It never writes them to main.
+      - name: Generate, probe and publish subscriptions
+        id: build
+        continue-on-error: true
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -u src/main.py
 
-      - name: Commit changes if needed
+      # Second of the only two write paths. Commits nothing when nothing changed.
+      - name: Commit code, state and docs on main
+        if: steps.build.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md
-          # output/ is generated on every run and is already in .gitignore; forcing it in
-          # is what grew the repository to 58 MB (630 commits of dumps).
-          if git diff --staged --quiet; then
-            echo "No changes to commit"
-          else
-            git commit -m "Auto update subscriptions"
-            git push
+
+          # Generated artifacts never live on main; the pathspec is belt and braces
+          # on top of .gitignore (the old `git add -f output` is what grew this repo
+          # to 58 MB, so it must be impossible to reintroduce by accident).
+          git add --all -- . ':(exclude)output' ':(exclude)output/**'
+
+          if git diff --cached --quiet; then
+            echo "No changes on main — skipping commit."
+            exit 0
           fi
+
+          git diff --cached --stat
+          git commit -m "chore: refresh published metadata"
+          git push
+
+      # Fail-loud: a broken run must never look green, and must never leave an
+      # empty or stale-but-silent subscription set behind.
+      - name: Fail the job if generation failed
+        if: always()
+        run: |
+          outcome="${{ steps.build.outcome }}"
+          if [ "$outcome" != "success" ]; then
+            echo "::error title=Sub-MWRI build failed::src/main.py exited non-zero (outcome: ${outcome}). Nothing was published; the previous subscriptions on the subs branch are unchanged."
+            echo "src/main.py outcome: ${outcome}"
+            exit 1
+          fi
+          echo "src/main.py finished cleanly."

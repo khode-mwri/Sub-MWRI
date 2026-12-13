@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070a0f">
+<title>Sub-MWRI — سابسکریپشن سالم، سنجیده‌شده از ایران</title>
+<meta name="description" content="کانفیگ‌های V2Ray، Clash و sing-box که فقط اگر از داخل ایران زنده باشند منتشر می‌شوند. تفکیک‌شده بر اساس کشور و پروتکل، با لینک ساب آماده.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Cpath d='M16 40c6-14 26-14 32 0' stroke='%2334d399' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='22' r='5' fill='%2360a5fa'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="./">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__text">Sub-MWRI</span>
+    </a>
+    <nav class="topbar__nav" aria-label="پیوندها">
+      <a id="link-repo" href="https://github.com/khode-mwri/Sub-MWRI" target="_blank" rel="noopener">مخزن</a>
+      <a id="link-actions" href="https://github.com/khode-mwri/Sub-MWRI/actions" target="_blank" rel="noopener">وضعیت به‌روزرسانی</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap" data-state="loading" aria-busy="true">
+
+  <section class="hero">
+    <p class="eyebrow">هر ۶ ساعت به‌روزرسانی خودکار</p>
+    <h1>سابسکریپشن سالم،<br><span class="hl">از دیدِ ایران</span></h1>
+    <p class="lede">
+      کانفیگ‌ها از چند سورس عمومی جمع می‌شوند، تکراری‌ها حذف می‌شوند و بعد
+      <strong>از نودهای ایرانی</strong> تست می‌شوند. تنها کانفیگی که واقعاً از داخل
+      ایران جواب می‌دهد منتشر می‌شود — نه آن‌هایی که فقط از یک سرور خارجی زنده به نظر می‌رسند.
+    </p>
+    <ul class="pills" role="list">
+      <li class="pill">بدون ثبت‌نام</li>
+      <li class="pill">بدون تبلیغ</li>
+      <li class="pill">لینک خام و پایدار</li>
+      <li class="pill">متن‌باز</li>
+    </ul>
+  </section>
+
+  <section class="stats" aria-label="آمار سابسکریپشن">
+    <article class="stat">
+      <span class="stat__label">کل کانفیگ</span>
+      <strong class="stat__value" id="stat-total">—</strong>
+      <span class="stat__hint">پس از حذف تکراری‌ها</span>
+    </article>
+    <article class="stat">
+      <span class="stat__label">سالم از ایران</span>
+      <strong class="stat__value stat__value--ok" id="stat-alive">—</strong>
+      <span class="stat__hint">در آخرین اندازه‌گیری</span>
+    </article>
+    <article class="stat">
+      <span class="stat__label">آخرین به‌روزرسانی</span>
+      <strong class="stat__value stat__value--date" id="stat-updated">—</strong>
+      <span class="stat__hint" id="stat-updated-hint">تاریخ شمسی</span>
+    </article>
+  </section>
+
+  <article class="card health" id="health">
+    <div class="health__head">
+      <h2 class="card__title">نسبت سلامت</h2>
+      <strong class="health__value" id="health-value">—</strong>
+    </div>
+    <div class="meter" role="progressbar" aria-label="درصد کانفیگ‌های سالم"
+         aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="health-meter">
+      <span class="meter__fill" id="health-fill"></span>
+    </div>
+    <p class="health__hint" id="health-hint">در حال خواندن آمار…</p>
+  </article>
+
+  <div class="notice" id="notice" role="alert" hidden>
+    <strong class="notice__title">هنوز چیزی منتشر نشده</strong>
+    <p class="notice__body" id="notice-body">
+      این طبیعی است: گردش‌کار انتشار هر ۶ ساعت اجرا می‌شود و اولین اجرا چند دقیقه
+      طول می‌کشد. اگر تازه مخزن را ساخته‌اید، کمی بعد دوباره سر بزنید.
+    </p>
+    <div class="notice__actions">
+      <button class="btn btn--primary" type="button" id="retry">تلاش دوباره</button>
+      <a class="btn" id="notice-actions-link" href="https://github.com/khode-mwri/Sub-MWRI/actions" target="_blank" rel="noopener">دیدن وضعیت اجرا</a>
+    </div>
+    <p class="notice__detail" id="notice-detail" dir="ltr"></p>
+  </div>
+
+  <section class="section" aria-labelledby="clients-title">
+    <div class="section__head">
+      <h2 id="clients-title">کلاینت‌ها</h2>
+      <p class="section__sub">برای بیشتر کلاینت‌ها همین دو لینک کافی است.</p>
+    </div>
+    <div class="grid grid--clients">
+      <article class="card card--client">
+        <div class="card__top">
+          <span class="card__badge">Clash / Mihomo</span>
+          <span class="card__meta">YAML</span>
+        </div>
+        <h3 class="card__name">clash.yaml</h3>
+        <p class="card__desc">Clash Meta، Mihomo، ClashX Pro و Stash این فایل را مستقیم می‌خوانند.</p>
+        <div class="card__actions">
+          <button class="btn btn--primary" type="button" data-copy="clash.yaml">کپی لینک</button>
+          <a class="btn" data-dl="clash.yaml" href="#" target="_blank" rel="noopener">دانلود</a>
+        </div>
+      </article>
+      <article class="card card--client">
+        <div class="card__top">
+          <span class="card__badge">sing-box</span>
+          <span class="card__meta">JSON</span>
+        </div>
+        <h3 class="card__name">singbox.json</h3>
+        <p class="card__desc">sing-box ۱.۸+، Hiddify و NekoBox این پیکربندی را می‌شناسند.</p>
+        <div class="card__actions">
+          <button class="btn btn--primary" type="button" data-copy="singbox.json">کپی لینک</button>
+          <a class="btn" data-dl="singbox.json" href="#" target="_blank" rel="noopener">دانلود</a>
+        </div>
+      </article>
+    </div>
+    <div class="grid grid--wide">
+      <article class="card card--plain">
+        <h3 class="card__name">همهٔ کانفیگ‌ها (متن خام)</h3>
+        <p class="card__desc">یک لینک برای v2rayN، v2rayNG، Hiddify و هر کلاینتی که فهرست لینک می‌خواهد.</p>
+        <div class="card__actions">
+          <button class="btn" type="button" data-copy="all.txt">کپی لینک ساب</button>
+          <a class="btn" data-dl="all.txt" href="#" target="_blank" rel="noopener">دانلود</a>
+        </div>
+      </article>
+      <article class="card card--plain">
+        <h3 class="card__name">همهٔ کانفیگ‌ها (Base64)</h3>
+        <p class="card__desc">همان محتوا به شکل Base64؛ برای کلاینت‌هایی که فرمت رمزگذاری‌شده می‌خواهند.</p>
+        <div class="card__actions">
+          <button class="btn" type="button" data-copy="all_b64.txt">کپی لینک ساب</button>
+          <a class="btn" data-dl="all_b64.txt" href="#" target="_blank" rel="noopener">دانلود</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="countries-title">
+    <div class="section__head">
+      <h2 id="countries-title">به تفکیک کشور</h2>
+      <p class="section__sub">هر کارت یک لینک ساب جداگانه است؛ همان کانفیگ‌ها، محدود به یک کشور.</p>
+    </div>
+    <div class="grid grid--countries is-loading" id="countries">
+      <div class="card card--country skeleton" aria-hidden="true"></div>
+      <div class="card card--country skeleton" aria-hidden="true"></div>
+      <div class="card card--country skeleton" aria-hidden="true"></div>
+      <div class="card card--country skeleton" aria-hidden="true"></div>
+      <div class="card card--country skeleton" aria-hidden="true"></div>
+      <div class="card card--country skeleton" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="protocols-title">
+    <div class="section__head">
+      <h2 id="protocols-title">به تفکیک پروتکل</h2>
+      <p class="section__sub">اگر کلاینتتان فقط یک پروتکل را پشتیبانی می‌کند، از این‌ها استفاده کنید.</p>
+    </div>
+    <div class="grid grid--protocols is-loading" id="protocols">
+      <div class="card card--proto skeleton" aria-hidden="true"></div>
+      <div class="card card--proto skeleton" aria-hidden="true"></div>
+      <div class="card card--proto skeleton" aria-hidden="true"></div>
+      <div class="card card--proto skeleton" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="how-title">
+    <div class="section__head">
+      <h2 id="how-title">در سه قدم</h2>
+    </div>
+    <ol class="steps">
+      <li class="card step"><span class="step__n">۱</span><div><h3>لینک را کپی کنید</h3><p>روی «کپی لینک ساب» بزنید، یا فایل را دانلود کنید.</p></div></li>
+      <li class="card step"><span class="step__n">۲</span><div><h3>در کلاینت اضافه کنید</h3><p>در v2rayNG یا Hiddify: «افزودن از لینک». در Clash: فایل YAML را import کنید.</p></div></li>
+      <li class="card step"><span class="step__n">۳</span><div><h3>به‌روزرسانی کنید</h3><p>هر ۶ ساعت لیست تازه منتشر می‌شود؛ فقط دکمهٔ آپدیت را بزنید.</p></div></li>
+    </ol>
+  </section>
+
+  <noscript>
+    <div class="notice">
+      <strong class="notice__title">برای دیدن آمار، جاوااسکریپت لازم است</strong>
+      <p class="notice__body">
+        بدون جاوااسکریپت هم لینک‌ها کار می‌کنند: فایل خام همهٔ کانفیگ‌ها در
+        <span dir="ltr">raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/all.txt</span> است.
+      </p>
+    </div>
+  </noscript>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p class="footer__brand">Sub-MWRI</p>
+    <p class="footer__note">
+      این پروژه فقط کانفیگ‌های عمومی را جمع‌آوری و از ایران تست می‌کند. هیچ سروری
+      نمی‌فروشد، تبلیغی ندارد و هیچ داده‌ای از بازدیدکننده جمع نمی‌کند. مسئولیت
+      رعایت قوانین محل سکونتتان با خودتان است.
+    </p>
+    <p class="footer__links">
+      <a id="link-repo-2" href="https://github.com/khode-mwri/Sub-MWRI" target="_blank" rel="noopener">GitHub</a>
+      <span aria-hidden="true">·</span>
+      <a id="link-subs" href="#" target="_blank" rel="noopener">شاخهٔ subs</a>
+      <span aria-hidden="true">·</span>
+      <span id="footer-updated">—</span>
+    </p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <h2 id="sheet-title">کپی دستی</h2>
+    <p class="sheet__hint">مرورگر اجازهٔ کپی خودکار نداد. متن زیر انتخاب شده؛ با Ctrl+C کپی کنید.</p>
+    <textarea id="sheet-text" readonly rows="3" dir="ltr" spellcheck="false"></textarea>
+    <div class="sheet__actions">
+      <button class="btn btn--primary" type="button" id="sheet-close">بستن</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
