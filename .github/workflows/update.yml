@@ -34,7 +34,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md
-          git add -f output
+          # output/ is generated on every run and is already in .gitignore; forcing it in
+          # is what grew the repository to 58 MB (630 commits of dumps).
           if git diff --staged --quiet; then
             echo "No changes to commit"
           else
