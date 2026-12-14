@@ -675,6 +675,19 @@ def main(argv: list[str] | None = None) -> int:
     if args["out_dir"]:
         write_files(files, Path(args["out_dir"]))
 
+    # The Pages site reads its data from the same origin: a 4 KB copy here is
+    # instant, while raw.githubusercontent.com is often slow or blocked inside Iran.
+    docs_meta = ROOT_DIR / "docs" / "meta.json"
+    try:
+        if docs_meta.parent.is_dir():
+            docs_meta.write_text(
+                json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
+                encoding="utf-8",
+            )
+            log(f"[=] wrote {docs_meta.relative_to(ROOT_DIR)} for the site")
+    except OSError as exc:
+        log(f"[!] could not write docs/meta.json: {exc}")
+
     if args["dry_run"]:
         log(
             f"[dry-run] {len(files)} artifact(s), {len(published)} config(s), "
