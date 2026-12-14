@@ -2,14 +2,14 @@
 
 <p align="center">
   <img alt="total" src="https://img.shields.io/badge/configs-647-blue">
-  <img alt="alive" src="https://img.shields.io/badge/alive_in_Iran-measuring-yellow">
+  <img alt="alive" src="https://img.shields.io/badge/alive_in_Iran-37-brightgreen">
   <img alt="countries" src="https://img.shields.io/badge/countries-41-orange">
   <img alt="updated" src="https://img.shields.io/badge/updated-2026--12--14-blueviolet">
 </p>
 
 <p align="center" dir="rtl">
   کانفیگ‌هایی که <b>از داخل ایران</b> سنجیده می‌شوند؛ مرتب‌شده بر اساس سرعت،
-  با نام و پرچم کشور. سنجش از داخل ایران در حال انجام است (بودجهٔ هر اجرا محدود است، پس چند اجرا طول می‌کشد)؛ تا آن زمان همهٔ کاندیدها با ترتیب پایدار منتشر می‌شوند.
+  با نام و پرچم کشور. <b>37</b> کانفیگ از <b>42</b> کاندید سنجیده‌شده زنده بود؛ بقیه (610) حذف یا به انتهای لیست منتقل شده‌اند.
 </p>
 
 ---
@@ -33,11 +33,11 @@ https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/all_b64.txt
 ## 📊 Live numbers
 
 - **Published configs:** `647`
-- **Alive from Iran:** `0` (probe in progress)
+- **Alive from Iran:** `37` of `42` measured
 - **Countries:** `41`
 - **Protocols:** `6`
 - **Extracted before filtering:** `647`
-- **Last update:** `2026-12-14 13:48 UTC` (17:18 Tehran)
+- **Last update:** `2026-12-14 14:00 UTC` (17:30 Tehran)
 
 ---
 
@@ -150,4 +150,4 @@ https://raw.githubusercontent.com/iampedii/whitedns-sub/refs/heads/main/base64.t
 
 ---
 
-<sub>Generated 2026-12-14 13:48 UTC by `src/main.py` · code on `main`, artifacts on `subs`.</sub>
+<sub>Generated 2026-12-14 14:00 UTC by `src/main.py` · code on `main`, artifacts on `subs`.</sub>
