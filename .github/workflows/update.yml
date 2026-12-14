@@ -50,7 +50,6 @@ jobs:
       # generated artifacts to refs/heads/subs. It never writes them to main.
       - name: Generate, probe and publish subscriptions
         id: build
-        continue-on-error: true
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -77,15 +76,11 @@ jobs:
           git commit -m "chore: refresh published metadata"
           git push
 
-      # Fail-loud: a broken run must never look green, and must never leave an
-      # empty or stale-but-silent subscription set behind.
-      - name: Fail the job if generation failed
-        if: always()
+      # Fail-loud: a broken run must never look green. The generation step already
+      # fails the job (no continue-on-error, so its traceback is in the log); this
+      # step only makes the consequence explicit on the run page.
+      - name: Report a failed generation
+        if: failure()
         run: |
-          outcome="${{ steps.build.outcome }}"
-          if [ "$outcome" != "success" ]; then
-            echo "::error title=Sub-MWRI build failed::src/main.py exited non-zero (outcome: ${outcome}). Nothing was published; the previous subscriptions on the subs branch are unchanged."
-            echo "src/main.py outcome: ${outcome}"
-            exit 1
-          fi
-          echo "src/main.py finished cleanly."
+          echo "::error title=Sub-MWRI build failed::src/main.py exited non-zero. Nothing was published, so the subscriptions on the subs branch are unchanged."
+          exit 1
