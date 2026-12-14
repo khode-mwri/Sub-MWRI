@@ -15,8 +15,6 @@ SOURCES: list[str] = [
     "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/BLACK_VLESS_RUS.txt",
     "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/main/BLACK_SS+All_RUS.txt",
     "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/BLACK_VLESS_RUS_mobile.txt",
-    "https://raw.githubusercontent.com/wearexstack/xstack/main/sub",
-    "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/Base64/WHITE-CIDR-RU-all-base64.txt",
     "https://sub.iampedi5.live/sub/base64.txt",
     "https://raw.githubusercontent.com/Efration/ZerondOne/refs/heads/main/ZerondOne.txt",
     "https://raw.githubusercontent.com/iampedii/whitedns-sub/refs/heads/main/base64.txt",
@@ -31,11 +29,7 @@ TIMEOUT: int = 20
 # Fail-loud threshold: below this the run exits non-zero and publishes nothing.
 MIN_TOTAL_CONFIGS: int = 50
 
-# Hard cap on check-host.net probes per run (see src/health.py).
-HEALTH_BUDGET_PER_RUN: int = 40
 
-# Iranian check-host.net node ids (Tehran, Isfahan, Shiraz, Qom).
-IRAN_NODES: list[str] = ["ir1", "ir2", "ir3", "ir4", "ir5", "ir6", "ir7", "ir8"]
 
 # Orphan branch that holds the generated artifacts (one commit, force-pushed).
 OUTPUT_BRANCH: str = "subs"

@@ -1,6 +1,6 @@
 # CONTRACT — Sub-MWRI rebuild
 
-This file is the interface spec for the three concurrent workstreams (core, health,
+This file is the interface spec for the workstreams (core, publishing,
 publishing). It is the source of truth: implement exactly these signatures. Do not
 edit another workstream's files.
 
@@ -8,9 +8,11 @@ edit another workstream's files.
 
 Turn the repo from "a script that dumps configs" into a service:
 
-1. **Filter for quality** — a config is published only if it is alive as seen **from
-   inside Iran** (see `src/health.py`), because a GitHub runner in Azure cannot
-   measure an Iranian user's reality.
+1. **Filter for quality by cleaning, not probing** — duplicates are removed by
+   endpoint identity (not by display name) and every config is tagged with its
+   country. There is deliberately **no reachability probe**: a GitHub runner in
+   Azure cannot see an Iranian user's network, so a "health" number would be a
+   guess dressed as a measurement.
 2. **Never grow the repository** — generated subscriptions are published to an
    orphan branch that is force-pushed every run (one commit, no history), so the
    repo stays ~1 MB forever.
@@ -41,8 +43,6 @@ EMOJI: str                # "🧘🏽"
 CHUNK_SIZE: int           # 300
 TIMEOUT: int              # 20
 MIN_TOTAL_CONFIGS: int    # fail-loud threshold, default 50
-HEALTH_BUDGET_PER_RUN: int  # max hosts probed per run, default 40
-IRAN_NODES: list[str]     # check-host node ids, see health
 OUTPUT_BRANCH: str        # "subs"
 OWNER: str                # derived, see above
 REPO: str
@@ -55,7 +55,7 @@ def unwrap_markdown_url(value: str) -> str
 def decode_base64_loose(value: str) -> str | None
 def extract_links(text: str) -> list[str]
 def endpoint_of(link: str) -> tuple[str, int, str] | None
-    """(host, port, scheme) for dedupe/geo/health. None when unparsable."""
+    """(host, port, scheme) for dedupe and geo. None when unparsable."""
 def canonical_key(link: str) -> str
     """Dedupe identity: scheme+host+port+uuid/password+network+sni, NOT the name."""
 def rename_config(link: str, new_name: str) -> str | None
@@ -70,25 +70,6 @@ def country_for(host: str) -> dict | None
     Primary source: ip-api.com/batch (100 hosts/request, 45 req/min).
     Never raises; returns None on failure."""
 ```
-
-### `src/health.py` (owner: health)
-
-```python
-def probe(hostports: list[str], budget: int, state_path: Path) -> dict[str, dict]
-    """TCP-reachability from IRANIAN nodes via check-host.net.
-    Returns {hostport: {"ok": bool, "ms": int|None, "node": str, "at": iso}}.
-    Picks the `budget` oldest-unmeasured hosts, 3 Iranian nodes per host,
-    median of the successful times, honours HTTP 429 with backoff,
-    persists the merged table to state_path. Never raises."""
-def is_alive(entry: dict | None) -> bool
-    """True when the last measurement succeeded."""
-def staleness(entry: dict | None) -> float
-    """Seconds since the last measurement (inf when never measured)."""
-```
-
-Rules the implementer must respect: one HTTP request per host (`check-tcp`), poll
-`check-result/<id>` up to ~10 s, `sleep` ≥ 1 s between submissions, and a hard cap of
-`budget` requests per run. Iran node ids: `ir1`…`ir8` (Tehran, Isfahan, Shiraz, Qom).
 
 ### `src/formats.py` (owner: core)
 
@@ -112,16 +93,12 @@ def page_url(path: str) -> str
 
 ### `src/main.py` (owner: core)
 
-Orchestrates: extract → dedupe (`canonical_key`) → geo → probe (health) → order →
+Orchestrates: extract → dedupe (`canonical_key`) → geo → order →
 formats → publish → README. Ordering rule:
 
-1. alive before dead; 2. faster `ms` first; 3. stable tie-break by
-`(country_code, host, port)` — **no randomness**, so a client's list does not shuffle
-between runs.
+1. grouped by country; 2. then host; 3. then port — **no randomness and no
+clock**, so a client's list stays identical between runs.
 
-Filters: a host that failed 3 consecutive measurements is dropped from the published
-set (kept in state with a `failures` counter). If `len(published) < MIN_TOTAL_CONFIGS`
-the run must **exit non-zero** and publish nothing, so users never get an empty sub.
 
 ## Generated artifacts (on the `subs` branch)
 
@@ -130,13 +107,13 @@ subs/all.txt  subs/all_b64.txt
 subs/country/<CC>.txt            one per country, CC = 2-letter code
 subs/protocol/<scheme>.txt       vless, vmess, trojan, ss, ssr, hysteria, hy2, tuic
 subs/clash.yaml  subs/singbox.json
-subs/meta.json    {"generated_at","total","alive","by_country":{...},"by_protocol":{...}}
+subs/meta.json    {"generated_at","total","extracted","by_country":{...},"by_protocol":{...}}
 ```
 
 ## Docs site (owner: publishing)
 
 `docs/index.html` + `docs/app.js` + `docs/style.css`, served by GitHub Pages from
-`main`/`docs`, loading `subs/meta.json` from the raw branch. Must show: total/alive
+`main`/`docs`, loading `subs/meta.json` from the raw branch. Must show: total/countries
 counts, per-country cards with flag + copy button, per-protocol cards, the Clash/
 sing-box links, and the last update time. RTL, dark, mobile-first, no framework.
 

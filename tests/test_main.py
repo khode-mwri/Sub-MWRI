@@ -80,27 +80,29 @@ def _flag(code: str) -> str:
 # --------------------------------------------------------------------------- #
 
 
-def test_ordering_alive_first_then_ms() -> None:
+def test_ordering_groups_by_country_then_host() -> None:
+    """The list is grouped by country, then host, then port — never randomised.
+
+    There is no measurement any more, so the only ordering signal left is the data
+    itself: a user scanning the list sees one country's servers together.
+    """
     entries = [
-        make_entry(1, ok=False, ms=None, host="9.9.9.1"),
-        make_entry(2, ok=True, ms=120, host="9.9.9.2"),
-        make_entry(3, ok=True, ms=42, host="9.9.9.3"),
-        make_entry(4),  # never measured
-        make_entry(5, ok=True, ms=42, host="9.9.9.4"),  # ties with #3 on ms
+        make_entry(1, host="9.9.9.1", cc="DE"),
+        make_entry(2, host="1.1.1.2", cc="US"),
+        make_entry(3, host="1.1.1.1", cc="US"),
+        make_entry(4, host="5.5.5.5", cc="DE"),
+        make_entry(5, host="8.8.8.8", cc=None),
     ]
     ordered = orche.order_entries(entries)
 
-    # Three tiers: alive (0) -> unknown/unmeasured (1) -> dead (2). A never-measured
-    # row is not the same as a known-bad one: it might work, so it goes before a row
-    # we measured and saw fail. Within a tier, faster `ms` first.
     assert [entry["key"] for entry in ordered] == [
-        "key-3",  # alive 0, 42 ms, host 9.9.9.3
-        "key-5",  # alive 0, 42 ms, host 9.9.9.4 -> tie broken by host
-        "key-2",  # alive 0, 120 ms
-        "key-4",  # unknown 1: never measured, so it outranks a known-bad row
-        "key-1",  # dead 2: measured and failed -> last
+        "key-4",  # DE, 5.5.5.5
+        "key-1",  # DE, 9.9.9.1
+        "key-3",  # US, 1.1.1.1
+        "key-2",  # US, 1.1.1.2
+        "key-5",  # XX (unknown country) sorts last
     ], [entry["key"] for entry in ordered]
-    print("  ordering: alive > unknown > dead, then ms ascending, ties by host OK")
+    print("  ordering: country, then host, unknown last OK")
 
 
 def test_ordering_tie_break_country_host_port() -> None:
@@ -187,35 +189,6 @@ def test_rename_all_drops_unrenamable() -> None:
 # --------------------------------------------------------------------------- #
 
 
-def test_failure_count_and_drop() -> None:
-    dropped = make_entry(1, ok=False, failures=3)
-    kept = make_entry(2, ok=False, failures=2)
-    alive = make_entry(3, ok=True, ms=10, failures=0)
-    unmeasured = make_entry(4)
-
-    assert orche.failure_count(dropped) == 3
-    assert orche.failure_count(kept) == 2
-    assert orche.failure_count(alive) == 0
-    assert orche.failure_count(unmeasured) == 0
-
-    survivors, removed = orche.drop_unhealthy([dropped, kept, alive, unmeasured])
-    assert [entry["key"] for entry in survivors] == ["key-2", "key-3", "key-4"]
-    assert [entry["key"] for entry in removed] == ["key-1"]
-
-    # fallback when the health entry has no explicit counter: previous + this run
-    no_counter = make_entry(5, ok=False)
-    no_counter["prev_failures"] = 2
-    assert orche.failure_count(no_counter) == 3
-    no_counter["prev_failures"] = 1
-    assert orche.failure_count(no_counter) == 2
-    print("  3 consecutive failures -> dropped (state counter or derived) OK")
-
-
-# --------------------------------------------------------------------------- #
-# artifacts + meta
-# --------------------------------------------------------------------------- #
-
-
 def test_build_summary_and_artifacts() -> None:
     entries = [
         make_entry(1, cc="DE"),
@@ -227,7 +200,8 @@ def test_build_summary_and_artifacts() -> None:
     summary = orche.build_summary(published, extracted=10)
 
     assert summary["total"] == 4
-    assert summary["alive"] == 1
+    assert "alive" not in summary and "measured" not in summary
+    # no probe any more: the summary carries counts, not health
     assert summary["extracted"] == 10
     assert summary["by_country"]["DE"]["count"] == 2
     assert summary["by_country"]["DE"]["flag"] == "🇩🇪"
@@ -302,7 +276,6 @@ def test_fail_loud_publishes_nothing() -> None:
     saved = (
         orche.collect_links,
         orche.attach_countries,
-        orche.attach_health,
         orche.build_entries,
         orche.publish_files,
         orche.write_readme,
@@ -320,7 +293,6 @@ def test_fail_loud_publishes_nothing() -> None:
     try:
         orche.collect_links = lambda session: ([], {})
         orche.attach_countries = lambda entries: {}
-        orche.attach_health = lambda entries: {}
         orche.build_entries = lambda links: [make_entry(i) for i in range(3)]  # < MIN_TOTAL_CONFIGS
         orche.publish_files = fake_publish
         orche.write_readme = fake_readme
@@ -330,8 +302,7 @@ def test_fail_loud_publishes_nothing() -> None:
         (
             orche.collect_links,
             orche.attach_countries,
-            orche.attach_health,
-            orche.build_entries,
+                orche.build_entries,
             orche.publish_files,
             orche.write_readme,
         ) = saved
@@ -342,15 +313,14 @@ def test_fail_loud_publishes_nothing() -> None:
 
 
 def test_dry_run_above_threshold(tmp: Path) -> None:
-    saved = (orche.collect_links, orche.attach_countries, orche.attach_health, orche.build_entries)
+    saved = (orche.collect_links, orche.attach_countries, orche.build_entries)
     try:
         orche.collect_links = lambda session: (["vless://x"], {})
         orche.attach_countries = lambda entries: {}
-        orche.attach_health = lambda entries: {}
         orche.build_entries = lambda links: [make_entry(i, host=f"9.9.9.{i}") for i in range(60)]
         code = orche.main(["--dry-run", "--out-dir", str(tmp)])
     finally:
-        (orche.collect_links, orche.attach_countries, orche.attach_health, orche.build_entries) = saved
+        (orche.collect_links, orche.attach_countries, orche.build_entries) = saved
 
     assert code == 0, f"expected 0, got {code}"
     written = sorted(path.relative_to(tmp).as_posix() for path in tmp.rglob("*") if path.is_file())
@@ -376,13 +346,12 @@ def test_dry_run_above_threshold(tmp: Path) -> None:
 
 def main() -> int:
     tests = [
-        test_ordering_alive_first_then_ms,
+        test_ordering_groups_by_country_then_host,
         test_ordering_tie_break_country_host_port,
         test_ordering_is_deterministic_and_non_mutating,
         test_display_name,
         test_rename_all_numbers_in_publish_order,
         test_rename_all_drops_unrenamable,
-        test_failure_count_and_drop,
         test_build_summary_and_artifacts,
         test_artifact_urls_and_readme,
         test_fail_loud_publishes_nothing,

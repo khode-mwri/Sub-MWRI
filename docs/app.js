@@ -317,8 +317,6 @@
   function normaliseMeta(meta) {
     meta = meta && typeof meta === 'object' ? meta : {};
     var total = asNumber(meta.total || meta.total_configs || meta.configs);
-    var alive = asNumber(meta.alive != null ? meta.alive : (meta.alive_configs != null ? meta.alive_configs : total));
-    if (alive > total) total = alive;
 
     var byCountry = meta.by_country || meta.countries || null;
     var byProtocol = meta.by_protocol || meta.protocols || null;
@@ -326,7 +324,6 @@
     return {
       generatedAt: meta.generated_at || meta.updated_at || meta.updated || '',
       total: total,
-      alive: alive,
       byCountry: countryList(byCountry),
       byProtocol: protocolList(byProtocol)
     };
@@ -423,46 +420,6 @@
   /* --------------------------------------------------------------- render */
 
   function renderStats(meta) {
-    var percent = meta.total > 0 ? Math.min(100, Math.round((meta.alive / meta.total) * 100)) : 0;
-
-    txt($('stat-total'), faNumber(meta.total));
-    txt($('stat-alive'), faNumber(meta.alive));
-
-    var updated = $('stat-updated');
-    var updatedHint = $('stat-updated-hint');
-    var footerUpdated = $('footer-updated');
-    if (meta.generatedAt) {
-      var pretty = formatDate(meta.generatedAt);
-      txt(updated, pretty);
-      var rel = relativeTime(meta.generatedAt);
-      txt(updatedHint, rel ? 'به‌روزرسانی ' + rel : 'به وقت تهران');
-      txt(footerUpdated, 'آخرین انتشار: ' + pretty);
-      updated.setAttribute('title', meta.generatedAt);
-      var dateNode = $('stat-updated');
-      if (dateNode) dateNode.setAttribute('datetime', meta.generatedAt);
-    } else {
-      txt(updated, '—');
-      txt(updatedHint, 'زمان انتشار نامعلوم');
-      txt(footerUpdated, '—');
-    }
-
-    txt($('health-value'), faNumber(percent) + '٪');
-    var fill = $('health-fill');
-    if (fill) fill.style.width = percent + '%';
-    var meter = $('health-meter');
-    if (meter) meter.setAttribute('aria-valuenow', String(percent));
-
-    var hint;
-    if (meta.total === 0) {
-      hint = 'در این اجرا هیچ کانفیگ سالمی پیدا نشد.';
-    } else if (percent >= 70) {
-      hint = 'بیشتر کانفیگ‌های منتشرشده از داخل ایران پاسخ می‌دهند.';
-    } else if (percent >= 35) {
-      hint = 'نیمی از کانفیگ‌ها از ایران پاسخ می‌دهند؛ لیست هر ۶ ساعت تازه می‌شود.';
-    } else {
-      hint = 'اینترنت ایران امروز پرنوسان است؛ لیست هر ۶ ساعت بازبینی می‌شود.';
-    }
-    txt($('health-hint'), hint);
   }
 
   function countryCard(country) {
@@ -629,11 +586,8 @@
     fillSkeleton($('countries'), 'card--country', 0);
     fillSkeleton($('protocols'), 'card--proto', 0);
     txt($('stat-total'), '—');
-    txt($('stat-alive'), '—');
     txt($('stat-updated'), '—');
     txt($('stat-updated-hint'), 'در دسترس نیست');
-    txt($('health-value'), '—');
-    var fill = $('health-fill');
     if (fill) fill.style.width = '0%';
 
     showNotice(

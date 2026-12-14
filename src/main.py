@@ -1,20 +1,22 @@
 #!/usr/bin/env python3
 """Sub-MWRI orchestrator (owner: core).
 
-Pipeline: extract -> dedupe (canonical_key) -> geo -> probe (Iran) -> order ->
+Pipeline: extract -> dedupe (canonical_key) -> geo -> order ->
 artifacts -> publish -> README.
 
 Ordering (no randomness, ever):
-    1. alive (measured OK) before unknown (never measured) before dead (failed),
-    2. faster `ms` first,
-    3. stable tie-break by (country_code, host, port).
+    1. grouped by country (the flag in the name is the first thing a user reads),
+    2. then by host and port.
+
+    Nothing is randomised and nothing is time-dependent, so a client's list is
+    identical between runs unless the sources themselves changed.
 
 Names: ``"mwri {flag} 🧘🏽 {n}"`` — the flag is omitted when the country is unknown.
 Runs that would publish fewer than ``MIN_TOTAL_CONFIGS`` exit non-zero and publish
 nothing, so a client never pulls an empty or broken subscription.
 
 CLI (for humans; CI runs it with no arguments):
-    python src/main.py                 # real run: probe, publish, rewrite README
+    python src/main.py                 # real run: publish and rewrite README
     python src/main.py --dry-run       # no publish, no README, no state writes
     python src/main.py --out-dir tmp/  # also drop the artifacts on disk
 """
@@ -42,16 +44,6 @@ import extract
 import formats
 import geo
 
-# Collaborator modules. Imported defensively so this file still compiles and its
-# pure helpers stay testable without them; a real run *requires* both, and says so.
-try:
-    import health
-except Exception as _exc:  # noqa: BLE001 - absent or broken module must not crash import
-    health = None  # type: ignore[assignment]
-    _HEALTH_IMPORT_ERROR: str = f"{type(_exc).__name__}: {_exc}"
-else:
-    _HEALTH_IMPORT_ERROR = ""
-
 try:
     import publish
 except Exception as _exc:  # noqa: BLE001
@@ -60,11 +52,8 @@ except Exception as _exc:  # noqa: BLE001
 else:
     _PUBLISH_IMPORT_ERROR = ""
 
-HEALTH_STATE = Path("state/health.json")
 README_PATH = ROOT_DIR / "README.md"
 UNKNOWN_COUNTRY = "XX"
-MAX_CONSECUTIVE_FAILURES = 3
-MISSING_MS = 10**9
 USER_AGENT = "MWRI-Sub-Builder/2.0"
 SOURCE_DELAY = 1.0  # seconds between source fetches: be polite to raw.githubusercontent
 
@@ -93,15 +82,6 @@ def _read_json(path: Path) -> dict:
     return payload if isinstance(payload, dict) else {}
 
 
-def _is_alive(entry: dict | None) -> bool:
-    if health is not None:
-        try:
-            return bool(health.is_alive(entry))
-        except Exception:
-            pass
-    return bool(isinstance(entry, dict) and entry.get("ok"))
-
-
 def _country_code(entry: dict) -> str:
     country = entry.get("country") or {}
     code = str(country.get("code") or "").strip().upper()
@@ -124,7 +104,6 @@ def fetch_source(session, url: str) -> str:
     if not response.encoding or response.encoding.lower() in ("iso-8859-1", "ascii"):
         response.encoding = "utf-8"
     return response.text
-
 
 def collect_links(session) -> tuple[list[str], dict[str, int]]:
     """Fetch every source; return (links in source order, per-source counts)."""
@@ -149,7 +128,6 @@ def collect_links(session) -> tuple[list[str], dict[str, int]]:
             time.sleep(SOURCE_DELAY)
 
     return links, per_source
-
 
 def build_entries(links: list[str]) -> list[dict]:
     """Parse links, dedupe by canonical identity, keep the first occurrence."""
@@ -212,12 +190,6 @@ def build_entries(links: list[str]) -> list[dict]:
     )
     return entries
 
-
-# --------------------------------------------------------------------------- #
-# 2. geo
-# --------------------------------------------------------------------------- #
-
-
 def attach_countries(entries: list[dict]) -> dict[str, dict | None]:
     """Resolve a country for every endpoint host (cached, batched, never raises)."""
     hosts = sorted({entry["host"] for entry in entries})
@@ -252,141 +224,22 @@ def attach_countries(entries: list[dict]) -> dict[str, dict | None]:
     return resolved
 
 
-# --------------------------------------------------------------------------- #
-# 3. health
-# --------------------------------------------------------------------------- #
-
-
-def attach_health(entries: list[dict]) -> dict[str, dict]:
-    """Probe the endpoint host:ports from inside Iran; attach measurements."""
-    hostports = sorted({entry["hostport"] for entry in entries})
-
-    if not hostports:
-        return {}
-
-    if health is None:
-        log(
-            "[!] src/health.py is unavailable "
-            f"({_HEALTH_IMPORT_ERROR or 'not found'}) — liveness filtering is OFF, "
-            "the published set is UNVERIFIED"
-        )
-        return {}
-
-    try:
-        table = health.probe(
-            hostports, config.HEALTH_BUDGET_PER_RUN, HEALTH_STATE
-        ) or {}
-    except Exception as exc:  # noqa: BLE001 - probe is meant to never raise
-        log(f"[!] health.probe failed: {type(exc).__name__}: {exc}")
-        table = {}
-
-    if not isinstance(table, dict):
-        table = {}
-
-    # health.py keeps the consecutive-failure counter itself; this read-only
-    # fallback covers a health module that does not, without ever writing state/.
-    previous = _read_json(HEALTH_STATE).get("entries")
-    previous = previous if isinstance(previous, dict) else {}
-
-    for entry in entries:
-        measurement = table.get(entry["hostport"])
-        entry["health"] = measurement if isinstance(measurement, dict) else None
-        entry["prev_failures"] = _previous_failures(previous.get(entry["hostport"]))
-
-    alive = sum(1 for entry in entries if _is_alive(entry.get("health")))
-    measured = sum(1 for entry in entries if entry.get("health"))
-    log(
-        f"[=] health: {measured}/{len(entries)} config(s) measured, "
-        f"{alive} alive from Iran ({len(hostports)} host:port, "
-        f"budget {config.HEALTH_BUDGET_PER_RUN}/run)"
-    )
-    return table
-
-
-def _previous_failures(previous_entry) -> int:
-    """Consecutive-failure count from a persisted health entry (or a bare int)."""
-    if isinstance(previous_entry, bool):
-        return 0
-    if isinstance(previous_entry, int):
-        return max(0, previous_entry)
-    try:
-        return max(0, int((previous_entry or {}).get("failures") or 0))
-    except (AttributeError, TypeError, ValueError):
-        return 0
-
-
-def failure_count(entry: dict) -> int:
-    """Consecutive failure count for one entry.
-
-    Prefers the counter maintained by src/health.py; otherwise derives it from
-    the previously persisted count plus this run's measurement.
-    """
-    measurement = entry.get("health")
-    if not isinstance(measurement, dict):
-        return 0
-
-    raw = measurement.get("failures")
-    if isinstance(raw, int) and not isinstance(raw, bool):
-        return max(0, raw)
-    if _is_alive(measurement):
-        return 0
-    return _previous_failures(entry.get("prev_failures")) + 1
-
-
-# --------------------------------------------------------------------------- #
-# 4. order + filter + name
-# --------------------------------------------------------------------------- #
-
-
-def _rank(entry: dict) -> int:
-    """Three-tier rank: 0 alive, 1 unknown (never measured), 2 dead.
-
-    "Unknown" means there is no health entry at all, or the entry carries no
-    ``at`` stamp (so we cannot say when — or whether — it was measured).  Such a
-    row might work, so it must outrank a row we know to be dead.
-    """
-    measurement = entry.get("health")
-    if not isinstance(measurement, dict):
-        return 1
-    if not measurement.get("at"):
-        return 1
-    return 0 if _is_alive(measurement) else 2
-
-
 def order_entries(entries: list[dict]) -> list[dict]:
-    """alive first, then unknown, then dead; faster `ms`; ties (country, host, port).
+    """Group by country, then host and port.
 
-    Ranking is deterministic and non-mutating (a new list is returned; the input
-    list and its dicts are left untouched), so a client's list never shuffles
-    between runs.
+    Deterministic by construction: no measurement, no shuffle, no clock. A client's
+    list therefore stays identical between runs unless the sources themselves change.
     """
 
     def sort_key(entry: dict):
-        measurement = entry.get("health")
-        ms = measurement.get("ms") if isinstance(measurement, dict) else None
-        if isinstance(ms, bool) or not isinstance(ms, int) or ms < 0:
-            ms = MISSING_MS
         return (
-            _rank(entry),
-            ms,
             _country_code(entry),
             entry.get("host") or "",
             int(entry.get("port") or 0),
+            entry.get("key") or "",
         )
 
     return sorted(entries, key=sort_key)
-
-
-def drop_unhealthy(entries: list[dict]) -> tuple[list[dict], list[dict]]:
-    """Split into (kept, dropped-after-3-consecutive-failures)."""
-    kept: list[dict] = []
-    dropped: list[dict] = []
-    for entry in entries:
-        if failure_count(entry) >= MAX_CONSECUTIVE_FAILURES:
-            dropped.append(entry)
-        else:
-            kept.append(entry)
-    return kept, dropped
 
 
 def display_name(entry: dict, index: int) -> str:
@@ -444,11 +297,6 @@ def build_summary(published: list[dict], extracted: int) -> dict:
     return {
         "generated_at": _now_iso(),
         "total": len(published),
-        "alive": sum(1 for entry in published if _is_alive(entry.get("health"))),
-        # denominator for the health bar: how many rows carry a real measurement
-        "measured": sum(
-            1 for entry in published if (entry.get("health") or {}).get("at")
-        ),
         "extracted": extracted,
         "by_country": dict(sorted(by_country.items())),
         "by_protocol": dict(sorted(by_protocol.items())),
@@ -512,29 +360,18 @@ def _times(iso_stamp: str) -> tuple[str, str, str]:
 
 
 def _promise_paragraph(summary: dict) -> str:
-    """One honest sentence about the Iran probe, for the README headline.
-
-    A cold start has measured nothing yet, so promising "only what works is
-    published" would be false; say that the probe is filling in instead.
-    """
-    alive = int(summary.get("alive") or 0)
-    measured = int(summary.get("measured") or 0)
+    """One plain sentence about what the list is, for the README headline."""
     total = int(summary.get("total") or 0)
-    if measured <= 0 or alive <= 0:
-        return (
-            "سنجش از داخل ایران در حال انجام است (بودجهٔ هر اجرا محدود است، پس "
-            "چند اجرا طول می‌کشد)؛ تا آن زمان همهٔ کاندیدها با ترتیب پایدار منتشر می‌شوند."
-        )
+    countries = len(summary.get("by_country") or {})
+    protocols = len(summary.get("by_protocol") or {})
     return (
-        f"<b>{alive}</b> کانفیگ از <b>{measured}</b> کاندید سنجیده‌شده زنده بود؛ "
-        f"بقیه ({max(0, total - alive)}) حذف یا به انتهای لیست منتقل شده‌اند."
+        f"<b>{total}</b> کانفیگ از <b>{countries}</b> کشور و <b>{protocols}</b> پروتکل — "
+        "همه بدون تکرار."
     )
 
 
 def build_readme(summary: dict, urls: dict[str, str]) -> str:
     total = int(summary.get("total") or 0)
-    alive = int(summary.get("alive") or 0)
-    measured = int(summary.get("measured") or 0)
     by_country = summary.get("by_country") or {}
     by_protocol = summary.get("by_protocol") or {}
     date, utc_clock, tehran_clock = _times(summary.get("generated_at") or "")
@@ -547,14 +384,13 @@ def build_readme(summary: dict, urls: dict[str, str]) -> str:
         "",
         '<p align="center">',
         f'  <img alt="total" src="{_badge("configs", total, "blue")}">',
-        f'  <img alt="alive" src="{_badge("alive in Iran", alive if alive else "measuring", "brightgreen" if alive else "yellow")}">',
         f'  <img alt="countries" src="{_badge("countries", len(by_country), "orange")}">',
         f'  <img alt="updated" src="{_badge("updated", date, "blueviolet")}">',
         "</p>",
         "",
         '<p align="center" dir="rtl">',
-        "  کانفیگ‌هایی که <b>از داخل ایران</b> سنجیده می‌شوند؛ مرتب‌شده بر اساس سرعت،",
-        f"  با نام و پرچم کشور. {_promise_paragraph(summary)}",
+        "  کانفیگ‌های تمیز و بدون تکرار؛ دسته‌بندی‌شده بر اساس کشور،",
+        f"  با نام و پرچم هر کشور. {_promise_paragraph(summary)}",
         "</p>",
         "",
         "---",
@@ -586,8 +422,7 @@ def build_readme(summary: dict, urls: dict[str, str]) -> str:
             "## 📊 Live numbers",
             "",
             f"- **Published configs:** `{total}`",
-            f"- **Alive from Iran:** `{alive}`" + (f" of `{measured}` measured" if measured else " (probe in progress)"),
-            f"- **Countries:** `{len(by_country)}`",
+                f"- **Countries:** `{len(by_country)}`",
             f"- **Protocols:** `{len(by_protocol)}`",
             f"- **Extracted before filtering:** `{summary.get('extracted') or 0}`",
             f"- **Last update:** `{date} {utc_clock}` ({tehran_clock} Tehran)",
@@ -644,10 +479,8 @@ def build_readme(summary: dict, urls: dict[str, str]) -> str:
             " (`scheme|host|port|uuid|network|sni`), never by display name.",
             "2. **Geo** — each endpoint host is resolved to a country"
             " (ip-api.com, 30-day cache in `state/geo.json`).",
-            f"3. **Health** — TCP reachability measured from real Iranian nodes"
-            f" (check-host.net), at most `{config.HEALTH_BUDGET_PER_RUN}` hosts per run.",
+        "3. **Order** — grouped by country, then host and port; never randomised.",
             "   A host that fails 3 measurements in a row is dropped.",
-            "4. **Order** — alive first, then lowest latency, then `(country, host, port)`."
             " Deterministic: a client's list never shuffles between runs.",
             f"5. **Publish** — everything lands on the `{config.OUTPUT_BRANCH}` orphan branch,"
             " force-pushed as one commit, so this repository never grows.",
@@ -673,7 +506,6 @@ def build_readme(summary: dict, urls: dict[str, str]) -> str:
             "python src/main.py",
             "```",
             "",
-            "`MWRI_OFFLINE=1` makes the health probe a no-op (no network);"
             " `--dry-run` never publishes.",
             "",
             "---",
@@ -817,26 +649,21 @@ def main(argv: list[str] | None = None) -> int:
     entries = build_entries(links)
     extracted = len(entries)
 
-    # 2-3. geo + health
+    # 2. geo
     attach_countries(entries)
-    attach_health(entries)
 
-    # 4. order, filter, name
+    # 3. order and name
     ordered = order_entries(entries)
-    kept, dropped = drop_unhealthy(ordered)
-    if dropped:
-        log(f"[=] dropped {len(dropped)} host(s) with {MAX_CONSECUTIVE_FAILURES}+ failures")
-    published = rename_all(kept)
+    published = rename_all(ordered)
 
     if len(published) < config.MIN_TOTAL_CONFIGS:
         log("")
         log("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
         log("!! FAIL-LOUD: published set is too small — nothing was published.")
         log(f"!!   extracted : {extracted}")
-        log(f"!!   alive     : {sum(1 for e in published if _is_alive(e.get('health')))}")
-        log(f"!!   after drop: {len(published)}")
+        log(f"!!   publishable: {len(published)}")
         log(f"!!   required  : {config.MIN_TOTAL_CONFIGS} (MIN_TOTAL_CONFIGS)")
-        log("!! Clients keep the previous subscription; fix the sources/probe first.")
+        log("!! Clients keep the previous subscription; fix the sources first.")
         log("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
         return 1
 
@@ -862,7 +689,7 @@ def main(argv: list[str] | None = None) -> int:
         commit = publish_files(
             files,
             f"subs: {len(published)} configs "
-            f"({summary['alive']} alive, {len(summary['by_country'])} countries)",
+            f"({len(summary['by_country'])} countries)",
         )
     except Exception as exc:  # noqa: BLE001 - publishing is mandatory, so fail loud
         log(f"[x] publish failed: {type(exc).__name__}: {exc}")
@@ -880,7 +707,6 @@ def main(argv: list[str] | None = None) -> int:
     elapsed = time.time() - started
     log("----------------------------------------")
     log(f"published : {len(published)}")
-    log(f"alive     : {summary['alive']}")
     log(f"countries : {len(summary['by_country'])}")
     log(f"protocols : {len(summary['by_protocol'])}")
     log(f"elapsed   : {elapsed:.1f}s")
