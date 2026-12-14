@@ -80,7 +80,7 @@ IRAN_NODES: tuple[str, ...] = (
 
 NODES_PER_HOST = 3          # three vantage points per host
 SUBMIT_INTERVAL = 1.2       # seconds between `check-tcp` submissions (politeness)
-POLL_INTERVAL = 1.0         # seconds between `check-result` polls
+POLL_INTERVAL = 2.5         # seconds between `check-result` polls (1 s gets 429s)
 POLL_LIMIT = 10.0           # give up on a single host after this many seconds
 BACKOFF = (5.0, 10.0, 20.0)  # 429 / 5xx backoff ladder
 MAX_CONSECUTIVE_FAILURES = 3
@@ -471,13 +471,22 @@ def _collect(
     times: list[float] = []
     answered: list[str] = []
     saw_payload = False
+    throttles = 0
     last_error = "no usable check-result reply"
 
     while attempts < max_attempts:
         attempts += 1
         status, payload, error = _http_json(url)
         if _is_throttled(status):
-            return [], [], ("rate", f"HTTP {status} from check-result")
+            # Rate limited, not a dead service: back off and keep polling this host.
+            # Returning here aborted the whole run with 0 measurements on the first
+            # real CI attempt, which is far worse than waiting a few seconds.
+            throttles += 1
+            if throttles > POLL_429_RETRIES:
+                return [], [], ("rate", f"HTTP {status} from check-result (after {throttles} retries)")
+            _sleep(min(BACKOFF[min(throttles - 1, len(BACKOFF) - 1)], 8.0))
+            attempts -= 1  # a throttle must not consume the poll budget
+            continue
 
         exhausted = attempts >= max_attempts
         remote_error = _remote_error(payload)

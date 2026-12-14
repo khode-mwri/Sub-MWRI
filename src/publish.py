@@ -21,6 +21,9 @@ from typing import Any
 
 DEFAULT_REPOSITORY = "khode-mwri/Sub-MWRI"
 BRANCH = "subs"
+
+#: config key actions/checkout stores its credential under
+EXTRAHEADER_KEY = "http.https://github.com/.extraheader"
 _FILE_MODE = "100644"
 _DIR_MODE = "040000"
 
@@ -88,6 +91,25 @@ def _run(
     return stdout
 
 
+def _has_persisted_extraheader() -> bool:
+    """True when the checkout already stored an Authorization header for GitHub.
+
+    ``actions/checkout`` writes one into the repository config. Adding a second copy
+    through ``GIT_CONFIG_*`` sends two Authorization headers, and GitHub rejects the
+    push with ``remote: Duplicate header: "Authorization"``.
+    """
+    try:
+        completed = subprocess.run(
+            ["git", "config", "--get", EXTRAHEADER_KEY],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+    except Exception:
+        return False
+    return completed.returncode == 0 and bool(completed.stdout.strip())
+
+
 def _push_env() -> dict[str, str]:
     """Auth for ``git push`` without ever putting the token on the command line.
 
@@ -95,13 +117,17 @@ def _push_env() -> dict[str, str]:
     fallback for runs started by hand with ``GITHUB_TOKEN`` exported.  Passing it
     through ``GIT_CONFIG_*`` keeps it out of argv and out of error output.
     """
+    # Never duplicate the header actions/checkout already persisted.
+    if _has_persisted_extraheader():
+        return {}
+
     token = (os.environ.get("GITHUB_TOKEN") or "").strip()
     if not token:
         return {}
     basic = base64.b64encode(f"x-access-token:{token}".encode("utf-8")).decode("ascii")
     return {
         "GIT_CONFIG_COUNT": "1",
-        "GIT_CONFIG_KEY_0": "http.https://github.com/.extraheader",
+        "GIT_CONFIG_KEY_0": EXTRAHEADER_KEY,
         "GIT_CONFIG_VALUE_0": f"AUTHORIZATION: basic {basic}",
     }
 
