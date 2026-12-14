@@ -1,132 +1,137 @@
-# MWRI
+# Sub-MWRI
 
 <p align="center">
-  <b>Dynamic Subscription Builder</b>
-  <br>
-  Extract • Rename • Split • Publish
+  <img alt="total" src="https://img.shields.io/badge/configs-647-blue">
+  <img alt="alive" src="https://img.shields.io/badge/alive_in_Iran-measuring-yellow">
+  <img alt="countries" src="https://img.shields.io/badge/countries-41-orange">
+  <img alt="updated" src="https://img.shields.io/badge/updated-2026--12--14-blueviolet">
 </p>
 
-<p align="center">
-  کانفیگ‌ها از چند سورس جمع می‌شوند، موارد تکراری واقعی حذف می‌شوند، ترتیب خروجی‌ها رندوم می‌شود و اسم همه به فرمت یکسان تغییر می‌کند.
+<p align="center" dir="rtl">
+  کانفیگ‌هایی که <b>از داخل ایران</b> سنجیده می‌شوند؛ مرتب‌شده بر اساس سرعت،
+  با نام و پرچم کشور. سنجش از داخل ایران در حال انجام است (بودجهٔ هر اجرا محدود است، پس چند اجرا طول می‌کشد)؛ تا آن زمان همهٔ کاندیدها با ترتیب پایدار منتشر می‌شوند.
 </p>
 
 ---
 
-## ✨ Features
+## 📥 Subscriptions
 
-- استخراج کانفیگ از چند Subscription Source
-- حذف کانفیگ‌های تکراری واقعی حتی اگر اسمشان فرق داشته باشد
-- رندوم شدن ترتیب خروجی‌ها در هر آپدیت
-- Rename کردن همه کانفیگ‌ها با فرمت زیر:
+| What | Link |
+| --- | --- |
+| **Base64** (most clients) | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/all_b64.txt` |
+| Plain text | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/all.txt` |
+| Clash Meta / Mihomo | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/clash.yaml` |
+| sing-box | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/singbox.json` |
+| GitHub Pages | [https://khode-mwri.github.io/Sub-MWRI/](https://khode-mwri.github.io/Sub-MWRI/) |
 
 ```text
-mwri 🧘🏽 1
-mwri 🧘🏽 2
+https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/all_b64.txt
+```
+
+---
+
+## 📊 Live numbers
+
+- **Published configs:** `647`
+- **Alive from Iran:** `0` (probe in progress)
+- **Countries:** `41`
+- **Protocols:** `6`
+- **Extracted before filtering:** `647`
+- **Last update:** `2026-12-14 13:26 UTC` (16:56 Tehran)
+
+---
+
+## 🌍 By country
+
+| | Country | Configs | Subscription |
+| --- | --- | --- | --- |
+| 🇺🇸 | United States (`US`) | `293` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/US.txt` |
+| 🇩🇪 | Germany (`DE`) | `39` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/DE.txt` |
+| 🇯🇵 | Japan (`JP`) | `38` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/JP.txt` |
+| 🇨🇦 | Canada (`CA`) | `28` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/CA.txt` |
+| 🇳🇱 | The Netherlands (`NL`) | `24` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/NL.txt` |
+| 🇫🇷 | France (`FR`) | `20` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/FR.txt` |
+| 🇬🇧 | United Kingdom (`GB`) | `20` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/GB.txt` |
+| 🇸🇬 | Singapore (`SG`) | `17` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/SG.txt` |
+| 🇵🇱 | Poland (`PL`) | `15` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/PL.txt` |
+| 🇷🇺 | Russia (`RU`) | `15` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/RU.txt` |
+| 🇪🇸 | Spain (`ES`) | `13` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/ES.txt` |
+| 🇰🇿 | Kazakhstan (`KZ`) | `13` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/KZ.txt` |
+| 🇧🇬 | Bulgaria (`BG`) | `11` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/BG.txt` |
+| 🇫🇮 | Finland (`FI`) | `11` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/FI.txt` |
+| 🇭🇰 | Hong Kong (`HK`) | `11` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/HK.txt` |
+| 🇮🇹 | Italy (`IT`) | `10` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/IT.txt` |
+| 🇱🇻 | Latvia (`LV`) | `10` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/LV.txt` |
+| 🇰🇷 | South Korea (`KR`) | `8` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/KR.txt` |
+| 🇱🇹 | Lithuania (`LT`) | `8` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/LT.txt` |
+| 🇸🇪 | Sweden (`SE`) | `4` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/SE.txt` |
+| 🇹🇷 | Türkiye (`TR`) | `4` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/TR.txt` |
+| 🇨🇭 | Switzerland (`CH`) | `3` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/CH.txt` |
+| 🇪🇪 | Estonia (`EE`) | `3` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/EE.txt` |
+| 🇮🇱 | Israel (`IL`) | `3` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/IL.txt` |
+| 🇺🇦 | Ukraine (`UA`) | `3` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/UA.txt` |
+| 🏳️ | Unknown (`XX`) | `3` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/XX.txt` |
+| 🇦🇪 | United Arab Emirates (`AE`) | `2` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/AE.txt` |
+| 🇧🇷 | Brazil (`BR`) | `2` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/BR.txt` |
+| 🇷🇴 | Romania (`RO`) | `2` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/RO.txt` |
+| 🇻🇳 | Vietnam (`VN`) | `2` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/VN.txt` |
+| 🇿🇦 | South Africa (`ZA`) | `2` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/ZA.txt` |
+| 🇦🇹 | Austria (`AT`) | `1` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/AT.txt` |
+| 🇦🇺 | Australia (`AU`) | `1` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/AU.txt` |
+| 🇨🇳 | China (`CN`) | `1` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/CN.txt` |
+| 🇨🇾 | Cyprus (`CY`) | `1` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/CY.txt` |
+| 🇮🇪 | Ireland (`IE`) | `1` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/IE.txt` |
+| 🇮🇷 | Iran (`IR`) | `1` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/IR.txt` |
+| 🇲🇾 | Malaysia (`MY`) | `1` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/MY.txt` |
+| 🇳🇴 | Norway (`NO`) | `1` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/NO.txt` |
+| 🇹🇭 | Thailand (`TH`) | `1` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/TH.txt` |
+| 🇹🇼 | Taiwan (`TW`) | `1` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/TW.txt` |
+
+---
+
+## 🧩 By protocol
+
+| Protocol | Configs | Subscription |
+| --- | --- | --- |
+| `vless` | `375` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/protocol/vless.txt` |
+| `ss` | `179` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/protocol/ss.txt` |
+| `vmess` | `62` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/protocol/vmess.txt` |
+| `trojan` | `16` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/protocol/trojan.txt` |
+| `hy2` | `14` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/protocol/hy2.txt` |
+| `hysteria` | `1` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/protocol/hysteria.txt` |
+
+---
+
+## ⚙️ How it works
+
+1. **Extract** — every link from the sources below, deduped by identity (`scheme|host|port|uuid|network|sni`), never by display name.
+2. **Geo** — each endpoint host is resolved to a country (ip-api.com, 30-day cache in `state/geo.json`).
+3. **Health** — TCP reachability measured from real Iranian nodes (check-host.net), at most `40` hosts per run.
+   A host that fails 3 measurements in a row is dropped.
+4. **Order** — alive first, then lowest latency, then `(country, host, port)`. Deterministic: a client's list never shuffles between runs.
+5. **Publish** — everything lands on the `subs` orphan branch, force-pushed as one commit, so this repository never grows.
+6. **Fail loud** — fewer than `50` configs means the run exits non-zero and publishes nothing.
+
+Names look like:
+
+```text
+mwri 🇩🇪 🧘🏽 1
+mwri 🇩🇪 🧘🏽 2
 mwri 🧘🏽 3
 ```
 
-- ساخت خروجی‌های داینامیک
-- `sub1` تا `sub4` هرکدام حداکثر `300` کانفیگ
-- باقی کانفیگ‌ها همگی داخل `sub5`
-- ساخت نسخه متنی و Base64 برای هر خروجی
-- آپدیت خودکار `README.md` با لینک‌های قابل کپی
+(the flag is omitted when the country is unknown)
 
 ---
 
-## 📊 Current Build
-
-- **Total Configs:** `1710`
-- **Chunk Size:** `300`
-- **Total Subs:** `5`
-- **Output Folder:** [output/](https://github.com/imTruck/MWRI/tree/main/output)
-
----
-
-## 🚀 Quick Copy Links
-
-### Subscription 1
-
-- **Base64 File:** [sub1_sub.txt](https://github.com/imTruck/MWRI/blob/main/output/sub1_sub.txt)
-- **Text File:** [sub1.txt](https://github.com/imTruck/MWRI/blob/main/output/sub1.txt)
-- **Raw Link:** [https://raw.githubusercontent.com/imTruck/MWRI/main/output/sub1_sub.txt](https://raw.githubusercontent.com/imTruck/MWRI/main/output/sub1_sub.txt)
-
-> برای کپی سریع، از دکمه `Copy` بالای باکس استفاده کن.
-
-```text
-https://raw.githubusercontent.com/imTruck/MWRI/main/output/sub1_sub.txt
-```
-
-### Subscription 2
-
-- **Base64 File:** [sub2_sub.txt](https://github.com/imTruck/MWRI/blob/main/output/sub2_sub.txt)
-- **Text File:** [sub2.txt](https://github.com/imTruck/MWRI/blob/main/output/sub2.txt)
-- **Raw Link:** [https://raw.githubusercontent.com/imTruck/MWRI/main/output/sub2_sub.txt](https://raw.githubusercontent.com/imTruck/MWRI/main/output/sub2_sub.txt)
-
-> برای کپی سریع، از دکمه `Copy` بالای باکس استفاده کن.
-
-```text
-https://raw.githubusercontent.com/imTruck/MWRI/main/output/sub2_sub.txt
-```
-
-### Subscription 3
-
-- **Base64 File:** [sub3_sub.txt](https://github.com/imTruck/MWRI/blob/main/output/sub3_sub.txt)
-- **Text File:** [sub3.txt](https://github.com/imTruck/MWRI/blob/main/output/sub3.txt)
-- **Raw Link:** [https://raw.githubusercontent.com/imTruck/MWRI/main/output/sub3_sub.txt](https://raw.githubusercontent.com/imTruck/MWRI/main/output/sub3_sub.txt)
-
-> برای کپی سریع، از دکمه `Copy` بالای باکس استفاده کن.
-
-```text
-https://raw.githubusercontent.com/imTruck/MWRI/main/output/sub3_sub.txt
-```
-
-### Subscription 4
-
-- **Base64 File:** [sub4_sub.txt](https://github.com/imTruck/MWRI/blob/main/output/sub4_sub.txt)
-- **Text File:** [sub4.txt](https://github.com/imTruck/MWRI/blob/main/output/sub4.txt)
-- **Raw Link:** [https://raw.githubusercontent.com/imTruck/MWRI/main/output/sub4_sub.txt](https://raw.githubusercontent.com/imTruck/MWRI/main/output/sub4_sub.txt)
-
-> برای کپی سریع، از دکمه `Copy` بالای باکس استفاده کن.
-
-```text
-https://raw.githubusercontent.com/imTruck/MWRI/main/output/sub4_sub.txt
-```
-
-### Subscription 5
-
-- **Base64 File:** [sub5_sub.txt](https://github.com/imTruck/MWRI/blob/main/output/sub5_sub.txt)
-- **Text File:** [sub5.txt](https://github.com/imTruck/MWRI/blob/main/output/sub5.txt)
-- **Raw Link:** [https://raw.githubusercontent.com/imTruck/MWRI/main/output/sub5_sub.txt](https://raw.githubusercontent.com/imTruck/MWRI/main/output/sub5_sub.txt)
-
-> برای کپی سریع، از دکمه `Copy` بالای باکس استفاده کن.
-
-```text
-https://raw.githubusercontent.com/imTruck/MWRI/main/output/sub5_sub.txt
-```
-
----
-
-## 🧠 Split Logic
-
-قانون تقسیم این پروژه این است:
-
-- `sub1` تا `sub4` → هرکدام حداکثر `300` کانفیگ
-- اگر کانفیگ اضافه بماند → همه داخل `sub5`
-
-### مثال
-- `850` config → `sub1=300`, `sub2=300`, `sub3=250`
-- `1200` config → `4` sub
-- `1400` config → `sub1..sub4=300`, `sub5=200`
-- `2500` config → `sub1..sub4=300`, `sub5=1300`
-
----
-
-## ⚙️ Run Locally
+## ⚡ Run locally
 
 ```bash
 pip install -r requirements.txt
-python .\src\main.py
+python src/main.py
 ```
+
+`MWRI_OFFLINE=1` makes the health probe a no-op (no network); `--dry-run` never publishes.
 
 ---
 
@@ -145,6 +150,4 @@ https://raw.githubusercontent.com/iampedii/whitedns-sub/refs/heads/main/base64.t
 
 ---
 
-## ❤️ MWRI
-
-Simple, clean, focused.
+<sub>Generated 2026-12-14 13:26 UTC by `src/main.py` · code on `main`, artifacts on `subs`.</sub>

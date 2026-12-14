@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-13T22:44:35Z",
+ "updated_at": "2026-12-14T13:26:45Z",
  "hosts": {
   "102.37.156.224": {
    "code": "ZA",
@@ -4081,6 +4081,534 @@
    "name": "United States",
    "flag": "🇺🇸",
    "at": 1797201875
+  },
+  "103.56.219.242": {
+   "code": "JP",
+   "name": "Japan",
+   "flag": "🇯🇵",
+   "at": 1797254805
+  },
+  "104.16.10.185": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "104.16.10.63": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "104.16.118.43": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "104.16.62.25": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "104.16.80.73": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "104.16.90.120": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "104.17.147.222": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "104.17.21.111": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "104.21.79.7": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "n0.x99999999x-s.kdns.fr": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "n1.x99999999x-s.kdns.fr": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "n2.x99999999x-s.kdns.fr": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "n4.x99999999x-s.kdns.fr": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "n5.x99999999x-s.kdns.fr": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "n6.x99999999x-s.kdns.fr": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "n8.x99999999x-s.kdns.fr": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "n9.x99999999x-s.kdns.fr": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "104.24.200.94": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "104.27.46.35": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "109.66.98.128": {
+   "code": "IL",
+   "name": "Israel",
+   "flag": "🇮🇱",
+   "at": 1797254805
+  },
+  "129.146.143.80": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "132.226.73.55": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "154.197.64.252": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "154.36.144.92": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "159.138.39.141": {
+   "code": "HK",
+   "name": "Hong Kong",
+   "flag": "🇭🇰",
+   "at": 1797254805
+  },
+  "161.97.160.224": {
+   "code": "FR",
+   "name": "France",
+   "flag": "🇫🇷",
+   "at": 1797254805
+  },
+  "162.159.140.245": {
+   "code": "CA",
+   "name": "Canada",
+   "flag": "🇨🇦",
+   "at": 1797254805
+  },
+  "169.58.236.100": {
+   "code": "FR",
+   "name": "France",
+   "flag": "🇫🇷",
+   "at": 1797254805
+  },
+  "172.64.152.19": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "172.66.0.172": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "172.67.139.78": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "n3.x99999999x-s.kdns.fr": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "n7.x99999999x-s.kdns.fr": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "178.170.177.238": {
+   "code": "RU",
+   "name": "Russia",
+   "flag": "🇷🇺",
+   "at": 1797254805
+  },
+  "178.170.177.61": {
+   "code": "RU",
+   "name": "Russia",
+   "flag": "🇷🇺",
+   "at": 1797254805
+  },
+  "185.148.14.127": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "185.148.14.142": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "185.217.111.185": {
+   "code": "GB",
+   "name": "United Kingdom",
+   "flag": "🇬🇧",
+   "at": 1797254805
+  },
+  "193.227.99.7": {
+   "code": "NL",
+   "name": "The Netherlands",
+   "flag": "🇳🇱",
+   "at": 1797254805
+  },
+  "20.94.203.228.nip.io": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "208.123.119.252": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "216.144.233.50": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "38.75.194.235": {
+   "code": "CA",
+   "name": "Canada",
+   "flag": "🇨🇦",
+   "at": 1797254805
+  },
+  "42.200.173.250": {
+   "code": "HK",
+   "name": "Hong Kong",
+   "flag": "🇭🇰",
+   "at": 1797254805
+  },
+  "43.152.242.198": {
+   "code": "TH",
+   "name": "Thailand",
+   "flag": "🇹🇭",
+   "at": 1797254805
+  },
+  "45.135.235.255": {
+   "code": "UA",
+   "name": "Ukraine",
+   "flag": "🇺🇦",
+   "at": 1797254805
+  },
+  "51.15.19.206": {
+   "code": "NL",
+   "name": "The Netherlands",
+   "flag": "🇳🇱",
+   "at": 1797254805
+  },
+  "hysteria.udpgw.com": {
+   "code": "NL",
+   "name": "The Netherlands",
+   "flag": "🇳🇱",
+   "at": 1797254805
+  },
+  "82.115.31.32": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797254805
+  },
+  "95.216.101.143": {
+   "code": "FI",
+   "name": "Finland",
+   "flag": "🇫🇮",
+   "at": 1797254805
+  },
+  "b3.000097x.kdns.fr": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "b6.w-6.de5.net": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "bbbbbbbb.1x7.ccwu.cc": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "cf.877771.xyz": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "cf.meiqiu816.top": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "ci.cloudof1.ir": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797254805
+  },
+  "db66aft.ch1.h1clayd.click": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797254805
+  },
+  "g1.fi-9.ccwu.cc": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "y3.fi-9.ccwu.cc": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "gtm-6wr2p27i310-ng.gocmydns.com": {
+   "code": "JP",
+   "name": "Japan",
+   "flag": "🇯🇵",
+   "at": 1797254805
+  },
+  "h1.w-5.de5.net": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "h2.y3o.kdns.fr": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "kaizen-hk-1.gocmydns.com": {
+   "code": "HK",
+   "name": "Hong Kong",
+   "flag": "🇭🇰",
+   "at": 1797254805
+  },
+  "kaizen-hk-2.gocmydns.com": {
+   "code": "HK",
+   "name": "Hong Kong",
+   "flag": "🇭🇰",
+   "at": 1797254805
+  },
+  "kaizen-hk-8.gocmydns.com": {
+   "code": "HK",
+   "name": "Hong Kong",
+   "flag": "🇭🇰",
+   "at": 1797254805
+  },
+  "kaizen-hk-9.gocmydns.com": {
+   "code": "HK",
+   "name": "Hong Kong",
+   "flag": "🇭🇰",
+   "at": 1797254805
+  },
+  "kaizen-tw-6.paolu.co": {
+   "code": "TW",
+   "name": "Taiwan",
+   "flag": "🇹🇼",
+   "at": 1797254805
+  },
+  "nl17.h1cloud.net": {
+   "code": "IL",
+   "name": "Israel",
+   "flag": "🇮🇱",
+   "at": 1797254805
+  },
+  "proxy.csctvawtfagent.com": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "s9.taiwan-3.ccwu.cc": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "t0.20260926-1x.ccwu.cc": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "t3.20260926-1x.ccwu.cc": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "u0.000000805.kdns.fr": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "u1.000000805.kdns.fr": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "u2.000000805.kdns.fr": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "u6.000000805.kdns.fr": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "u3.000000805.kdns.fr": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "u4.000000805.kdns.fr": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "u5.000000805.kdns.fr": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "u7.000000805.kdns.fr": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "u9.000000805.kdns.fr": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "u9.iran.kz.ci": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "uae.unixzone.us": {
+   "code": "AE",
+   "name": "United Arab Emirates",
+   "flag": "🇦🇪",
+   "at": 1797254805
+  },
+  "uk.fusetea.ir": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797254805
+  },
+  "usa3.nfnpx.online": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
+  },
+  "warsaw.telemetryapi.uk": {
+   "code": "PL",
+   "name": "Poland",
+   "flag": "🇵🇱",
+   "at": 1797254805
+  },
+  "y8.411111111.xyz": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797254805
   }
  }
 }
