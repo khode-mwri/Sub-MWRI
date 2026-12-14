@@ -35,7 +35,7 @@ https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/all_b64.txt
 - **Countries:** `41`
 - **Protocols:** `6`
 - **Extracted before filtering:** `757`
-- **Last update:** `2026-12-14 16:08 UTC` (19:38 Tehran)
+- **Last update:** `2026-12-14 17:20 UTC` (20:50 Tehran)
 
 ---
 
@@ -146,4 +146,4 @@ https://raw.githubusercontent.com/iampedii/whitedns-sub/refs/heads/main/base64.t
 
 ---
 
-<sub>Generated 2026-12-14 16:08 UTC by `src/main.py` · code on `main`, artifacts on `subs`.</sub>
+<sub>Generated 2026-12-14 17:20 UTC by `src/main.py` · code on `main`, artifacts on `subs`.</sub>
