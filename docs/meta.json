@@ -1,12 +1,17 @@
 {
-  "generated_at": "2026-12-14T17:20:09Z",
-  "total": 757,
-  "extracted": 757,
+  "generated_at": "2026-12-14T23:43:49Z",
+  "total": 1016,
+  "extracted": 1016,
   "by_country": {
     "AE": {
       "name": "United Arab Emirates",
       "flag": "🇦🇪",
-      "count": 7
+      "count": 18
+    },
+    "AM": {
+      "name": "Armenia",
+      "flag": "🇦🇲",
+      "count": 1
     },
     "AT": {
       "name": "Austria",
@@ -28,25 +33,20 @@
       "flag": "🇧🇷",
       "count": 3
     },
-    "BY": {
-      "name": "Belarus",
-      "flag": "🇧🇾",
-      "count": 1
-    },
     "CA": {
       "name": "Canada",
       "flag": "🇨🇦",
-      "count": 43
+      "count": 51
     },
     "CH": {
       "name": "Switzerland",
       "flag": "🇨🇭",
-      "count": 4
+      "count": 8
     },
     "CN": {
       "name": "China",
       "flag": "🇨🇳",
-      "count": 1
+      "count": 5
     },
     "CY": {
       "name": "Cyprus",
@@ -56,7 +56,7 @@
     "DE": {
       "name": "Germany",
       "flag": "🇩🇪",
-      "count": 44
+      "count": 54
     },
     "EE": {
       "name": "Estonia",
@@ -66,62 +66,67 @@
     "ES": {
       "name": "Spain",
       "flag": "🇪🇸",
-      "count": 13
+      "count": 14
     },
     "FI": {
       "name": "Finland",
       "flag": "🇫🇮",
-      "count": 11
+      "count": 13
     },
     "FR": {
       "name": "France",
       "flag": "🇫🇷",
-      "count": 24
+      "count": 25
     },
     "GB": {
       "name": "United Kingdom",
       "flag": "🇬🇧",
-      "count": 22
+      "count": 26
     },
     "HK": {
       "name": "Hong Kong",
       "flag": "🇭🇰",
-      "count": 6
+      "count": 8
     },
     "IE": {
       "name": "Ireland",
       "flag": "🇮🇪",
-      "count": 1
+      "count": 3
     },
     "IL": {
       "name": "Israel",
       "flag": "🇮🇱",
       "count": 2
     },
+    "IN": {
+      "name": "India",
+      "flag": "🇮🇳",
+      "count": 2
+    },
     "IR": {
       "name": "Iran",
       "flag": "🇮🇷",
-      "count": 1
+      "count": 3
     },
     "IT": {
       "name": "Italy",
       "flag": "🇮🇹",
-      "count": 10
+      "count": 12
     },
     "JP": {
       "name": "Japan",
       "flag": "🇯🇵",
-      "count": 41
+      "count": 69
     },
     "KR": {
       "name": "South Korea",
       "flag": "🇰🇷",
-      "count": 16
+      "count": 30
     },
     "KZ": {
       "name": "Kazakhstan",
       "flag": "🇰🇿",
-      "count": 14
+      "count": 15
     },
     "LT": {
       "name": "Lithuania",
@@ -141,7 +146,7 @@
     "NL": {
       "name": "The Netherlands",
       "flag": "🇳🇱",
-      "count": 32
+      "count": 38
     },
     "NO": {
       "name": "Norway",
@@ -151,7 +156,7 @@
     "PL": {
       "name": "Poland",
       "flag": "🇵🇱",
-      "count": 17
+      "count": 18
     },
     "RO": {
       "name": "Romania",
@@ -161,17 +166,17 @@
     "RU": {
       "name": "Russia",
       "flag": "🇷🇺",
-      "count": 26
+      "count": 35
     },
     "SE": {
       "name": "Sweden",
       "flag": "🇸🇪",
-      "count": 6
+      "count": 7
     },
     "SG": {
       "name": "Singapore",
       "flag": "🇸🇬",
-      "count": 25
+      "count": 31
     },
     "TH": {
       "name": "Thailand",
@@ -183,15 +188,10 @@
       "flag": "🇹🇷",
       "count": 4
     },
-    "TW": {
-      "name": "Taiwan",
-      "flag": "🇹🇼",
-      "count": 1
-    },
     "US": {
       "name": "United States",
       "flag": "🇺🇸",
-      "count": 335
+      "count": 473
     },
     "VN": {
       "name": "Vietnam",
@@ -201,7 +201,7 @@
     "XX": {
       "name": "Unknown",
       "flag": "",
-      "count": 3
+      "count": 4
     },
     "ZA": {
       "name": "South Africa",
@@ -210,11 +210,11 @@
     }
   },
   "by_protocol": {
-    "hy2": 28,
+    "hy2": 87,
     "hysteria": 1,
-    "ss": 179,
-    "trojan": 16,
-    "vless": 403,
-    "vmess": 130
+    "ss": 198,
+    "trojan": 11,
+    "vless": 545,
+    "vmess": 174
   }
 }

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated_at": "2026-12-14T15:46:20Z",
+ "updated_at": "2026-12-14T23:43:49Z",
  "hosts": {
   "102.37.156.224": {
    "code": "ZA",
@@ -5401,6 +5401,648 @@
    "name": "United States",
    "flag": "🇺🇸",
    "at": 1797263180
+  },
+  "104.16.254.199": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291828
+  },
+  "104.171.135.229": {
+   "code": "RU",
+   "name": "Russia",
+   "flag": "🇷🇺",
+   "at": 1797291828
+  },
+  "104.19.0.1": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291828
+  },
+  "104.19.45.205": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291828
+  },
+  "104.19.48.107": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291828
+  },
+  "104.21.219.160": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291828
+  },
+  "104.21.63.142": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291828
+  },
+  "104.21.70.21": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291828
+  },
+  "104.224.170.55": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291828
+  },
+  "109.66.98.81": {
+   "code": "IL",
+   "name": "Israel",
+   "flag": "🇮🇱",
+   "at": 1797291828
+  },
+  "120.48.133.162": {
+   "code": "CN",
+   "name": "China",
+   "flag": "🇨🇳",
+   "at": 1797291828
+  },
+  "128.254.186.113": {
+   "code": "AE",
+   "name": "United Arab Emirates",
+   "flag": "🇦🇪",
+   "at": 1797291828
+  },
+  "128.254.186.213": {
+   "code": "AE",
+   "name": "United Arab Emirates",
+   "flag": "🇦🇪",
+   "at": 1797291828
+  },
+  "128.254.186.222": {
+   "code": "AE",
+   "name": "United Arab Emirates",
+   "flag": "🇦🇪",
+   "at": 1797291828
+  },
+  "128.254.186.38": {
+   "code": "AE",
+   "name": "United Arab Emirates",
+   "flag": "🇦🇪",
+   "at": 1797291828
+  },
+  "128.254.186.57": {
+   "code": "AE",
+   "name": "United Arab Emirates",
+   "flag": "🇦🇪",
+   "at": 1797291828
+  },
+  "128.254.186.82": {
+   "code": "AE",
+   "name": "United Arab Emirates",
+   "flag": "🇦🇪",
+   "at": 1797291828
+  },
+  "138.16.185.27": {
+   "code": "RU",
+   "name": "Russia",
+   "flag": "🇷🇺",
+   "at": 1797291828
+  },
+  "140.225.209.173": {
+   "code": "GB",
+   "name": "United Kingdom",
+   "flag": "🇬🇧",
+   "at": 1797291828
+  },
+  "140.238.55.215": {
+   "code": "JP",
+   "name": "Japan",
+   "flag": "🇯🇵",
+   "at": 1797291828
+  },
+  "jp.075661.xyz": {
+   "code": "JP",
+   "name": "Japan",
+   "flag": "🇯🇵",
+   "at": 1797291828
+  },
+  "143.246.139.172": {
+   "code": "ES",
+   "name": "Spain",
+   "flag": "🇪🇸",
+   "at": 1797291828
+  },
+  "144.31.174.7": {
+   "code": "NL",
+   "name": "The Netherlands",
+   "flag": "🇳🇱",
+   "at": 1797291828
+  },
+  "144.31.174.8": {
+   "code": "NL",
+   "name": "The Netherlands",
+   "flag": "🇳🇱",
+   "at": 1797291828
+  },
+  "148.135.86.162": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291828
+  },
+  "152.67.200.82": {
+   "code": "KR",
+   "name": "South Korea",
+   "flag": "🇰🇷",
+   "at": 1797291828
+  },
+  "157.254.38.210": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291828
+  },
+  "159.112.235.52": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291828
+  },
+  "162.159.254.3": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291828
+  },
+  "162.251.62.31": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291828
+  },
+  "168.113.142.110": {
+   "code": "RU",
+   "name": "Russia",
+   "flag": "🇷🇺",
+   "at": 1797291828
+  },
+  "168.138.161.153": {
+   "code": "SG",
+   "name": "Singapore",
+   "flag": "🇸🇬",
+   "at": 1797291828
+  },
+  "172.64.150.43": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291828
+  },
+  "172.67.118.45": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291828
+  },
+  "172.67.156.116": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291828
+  },
+  "178.105.180.142": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797291828
+  },
+  "179.254.94.184": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291828
+  },
+  "185.125.50.21": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797291828
+  },
+  "185.252.148.172.nip.io": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797291828
+  },
+  "186.241.113.196": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291828
+  },
+  "188.225.39.176": {
+   "code": "RU",
+   "name": "Russia",
+   "flag": "🇷🇺",
+   "at": 1797291828
+  },
+  "192.253.229.199": {
+   "code": "HK",
+   "name": "Hong Kong",
+   "flag": "🇭🇰",
+   "at": 1797291828
+  },
+  "vpn-hk-004.fastervpn.world": {
+   "code": "HK",
+   "name": "Hong Kong",
+   "flag": "🇭🇰",
+   "at": 1797291828
+  },
+  "194.87.227.156": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797291828
+  },
+  "196.198.111.205": {
+   "code": "KZ",
+   "name": "Kazakhstan",
+   "flag": "🇰🇿",
+   "at": 1797291828
+  },
+  "196.240.5.32": {
+   "code": "RU",
+   "name": "Russia",
+   "flag": "🇷🇺",
+   "at": 1797291828
+  },
+  "196.240.6.123": {
+   "code": "RU",
+   "name": "Russia",
+   "flag": "🇷🇺",
+   "at": 1797291828
+  },
+  "198.98.53.130": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291828
+  },
+  "199.181.197.1": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291828
+  },
+  "1c.hlclub.tech": {
+   "code": "CH",
+   "name": "Switzerland",
+   "flag": "🇨🇭",
+   "at": 1797291828
+  },
+  "45.95.232.233": {
+   "code": "CH",
+   "name": "Switzerland",
+   "flag": "🇨🇭",
+   "at": 1797291828
+  },
+  "200.165.226.254": {
+   "code": "RU",
+   "name": "Russia",
+   "flag": "🇷🇺",
+   "at": 1797291828
+  },
+  "202.50.253.90": {
+   "code": "IT",
+   "name": "Italy",
+   "flag": "🇮🇹",
+   "at": 1797291828
+  },
+  "210.0.244.253": {
+   "code": "HK",
+   "name": "Hong Kong",
+   "flag": "🇭🇰",
+   "at": 1797291828
+  },
+  "212.80.221.206": {
+   "code": "IE",
+   "name": "Ireland",
+   "flag": "🇮🇪",
+   "at": 1797291828
+  },
+  "zibanabz.jonsonvip.ir": {
+   "code": "IE",
+   "name": "Ireland",
+   "flag": "🇮🇪",
+   "at": 1797291828
+  },
+  "217.110.20.141": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797291828
+  },
+  "31.56.184.37": {
+   "code": "NL",
+   "name": "The Netherlands",
+   "flag": "🇳🇱",
+   "at": 1797291828
+  },
+  "31.58.182.10": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797291828
+  },
+  "31.58.191.140": {
+   "code": "RU",
+   "name": "Russia",
+   "flag": "🇷🇺",
+   "at": 1797291828
+  },
+  "38.110.1.246": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291828
+  },
+  "38.121.43.102": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291828
+  },
+  "38.121.43.108": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291828
+  },
+  "38.83.114.83": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291828
+  },
+  "39.108.113.127": {
+   "code": "CN",
+   "name": "China",
+   "flag": "🇨🇳",
+   "at": 1797291828
+  },
+  "47.242.116.137": {
+   "code": "HK",
+   "name": "Hong Kong",
+   "flag": "🇭🇰",
+   "at": 1797291828
+  },
+  "47.245.42.226": {
+   "code": "JP",
+   "name": "Japan",
+   "flag": "🇯🇵",
+   "at": 1797291828
+  },
+  "51.20.160.11": {
+   "code": "SE",
+   "name": "Sweden",
+   "flag": "🇸🇪",
+   "at": 1797291828
+  },
+  "66.90.116.78": {
+   "code": "SG",
+   "name": "Singapore",
+   "flag": "🇸🇬",
+   "at": 1797291828
+  },
+  "66.90.96.18": {
+   "code": "RU",
+   "name": "Russia",
+   "flag": "🇷🇺",
+   "at": 1797291828
+  },
+  "78.18.9.17": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797291828
+  },
+  "8.209.247.109": {
+   "code": "JP",
+   "name": "Japan",
+   "flag": "🇯🇵",
+   "at": 1797291828
+  },
+  "8.216.18.189": {
+   "code": "JP",
+   "name": "Japan",
+   "flag": "🇯🇵",
+   "at": 1797291828
+  },
+  "8.216.5.230": {
+   "code": "JP",
+   "name": "Japan",
+   "flag": "🇯🇵",
+   "at": 1797291828
+  },
+  "8.216.9.154": {
+   "code": "JP",
+   "name": "Japan",
+   "flag": "🇯🇵",
+   "at": 1797291828
+  },
+  "82.39.171.12": {
+   "code": "GB",
+   "name": "United Kingdom",
+   "flag": "🇬🇧",
+   "at": 1797291828
+  },
+  "83.168.122.242": {
+   "code": "PL",
+   "name": "Poland",
+   "flag": "🇵🇱",
+   "at": 1797291828
+  },
+  "83.171.241.164": {
+   "code": "RU",
+   "name": "Russia",
+   "flag": "🇷🇺",
+   "at": 1797291828
+  },
+  "86.38.247.109": {
+   "code": "SG",
+   "name": "Singapore",
+   "flag": "🇸🇬",
+   "at": 1797291828
+  },
+  "88.218.92.157": {
+   "code": "AM",
+   "name": "Armenia",
+   "flag": "🇦🇲",
+   "at": 1797291828
+  },
+  "89.105.208.118": {
+   "code": "NL",
+   "name": "The Netherlands",
+   "flag": "🇳🇱",
+   "at": 1797291828
+  },
+  "94.183.167.132": {
+   "code": "PL",
+   "name": "Poland",
+   "flag": "🇵🇱",
+   "at": 1797291828
+  },
+  "94.241.172.107": {
+   "code": "NL",
+   "name": "The Netherlands",
+   "flag": "🇳🇱",
+   "at": 1797291828
+  },
+  "95.174.68.188": {
+   "code": "AE",
+   "name": "United Arab Emirates",
+   "flag": "🇦🇪",
+   "at": 1797291828
+  },
+  "b0.000097x.kdns.fr": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291828
+  },
+  "ch2.skskks.top": {
+   "code": "CH",
+   "name": "Switzerland",
+   "flag": "🇨🇭",
+   "at": 1797291828
+  },
+  "clash.zehh.de5.net": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291828
+  },
+  "de2.fusetea.ir": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797291828
+  },
+  "ee-b1.pythonmakemigreat.wiki": {
+   "code": "FI",
+   "name": "Finland",
+   "flag": "🇫🇮",
+   "at": 1797291828
+  },
+  "fl-b2.golangwikito.cfd": {
+   "code": "FI",
+   "name": "Finland",
+   "flag": "🇫🇮",
+   "at": 1797291828
+  },
+  "g1.0000999.kdns.fr": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291828
+  },
+  "gcmmyo11e.hk-node.552213.xyz": {
+   "code": "HK",
+   "name": "Hong Kong",
+   "flag": "🇭🇰",
+   "at": 1797291828
+  },
+  "gmb.khinikadze.com": {
+   "code": "FI",
+   "name": "Finland",
+   "flag": "🇫🇮",
+   "at": 1797291828
+  },
+  "j4.taipei.kz.ci": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291828
+  },
+  "leviko-gb5585.shopingggg.ir": {
+   "code": "GB",
+   "name": "United Kingdom",
+   "flag": "🇬🇧",
+   "at": 1797291828
+  },
+  "n2.2034.kdns.fr": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291828
+  },
+  "op.bcv1.com": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291828
+  },
+  "oracle.fuxe-source.top": {
+   "code": "JP",
+   "name": "Japan",
+   "flag": "🇯🇵",
+   "at": 1797291828
+  },
+  "oxkcirrh.easyiran.org": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291828
+  },
+  "se.shahankhan.ir": {
+   "code": "FR",
+   "name": "France",
+   "flag": "🇫🇷",
+   "at": 1797291828
+  },
+  "store.ubi.com": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291828
+  },
+  "t1.w-8.de5.net": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291828
+  },
+  "t7.205550555.xyz": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291828
+  },
+  "v7.taipei1.xyz.ci": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291828
+  },
+  "xinxuanx.duckdns.org": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291829
+  },
+  "y7.000006000.xyz": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797291829
+  },
+  "z9-a664b73b5c6f80c4f2141147add871a80b41acdbdacfcd59.ir-gate.tenoteq.com": {
+   "code": "IR",
+   "name": "Iran",
+   "flag": "🇮🇷",
+   "at": 1797291829
   }
  }
 }
