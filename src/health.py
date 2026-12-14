@@ -84,6 +84,9 @@ POLL_INTERVAL = 2.5         # seconds between `check-result` polls (1 s gets 429
 POLL_LIMIT = 10.0           # give up on a single host after this many seconds
 BACKOFF = (5.0, 10.0, 20.0)  # 429 / 5xx backoff ladder
 MAX_CONSECUTIVE_FAILURES = 3
+#: a 429 on check-result is rate limiting, not a dead service: retry a few
+#: times inside the poll loop instead of aborting the whole run
+POLL_429_RETRIES = 6
 WALL_BUDGET = 240.0         # hard cap for one probe() run (~4 minutes)
 HTTP_TIMEOUT = 15.0
 

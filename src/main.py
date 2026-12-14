@@ -445,6 +445,10 @@ def build_summary(published: list[dict], extracted: int) -> dict:
         "generated_at": _now_iso(),
         "total": len(published),
         "alive": sum(1 for entry in published if _is_alive(entry.get("health"))),
+        # denominator for the health bar: how many rows carry a real measurement
+        "measured": sum(
+            1 for entry in published if (entry.get("health") or {}).get("at")
+        ),
         "extracted": extracted,
         "by_country": dict(sorted(by_country.items())),
         "by_protocol": dict(sorted(by_protocol.items())),
