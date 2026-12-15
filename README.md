@@ -1,14 +1,14 @@
 # Sub-MWRI
 
 <p align="center">
-  <img alt="total" src="https://img.shields.io/badge/configs-1016-blue">
-  <img alt="countries" src="https://img.shields.io/badge/countries-41-orange">
-  <img alt="updated" src="https://img.shields.io/badge/updated-2026--12--14-blueviolet">
+  <img alt="total" src="https://img.shields.io/badge/configs-1039-blue">
+  <img alt="countries" src="https://img.shields.io/badge/countries-50-orange">
+  <img alt="updated" src="https://img.shields.io/badge/updated-2026--12--15-blueviolet">
 </p>
 
 <p align="center" dir="rtl">
   کانفیگ‌های تمیز و بدون تکرار؛ دسته‌بندی‌شده بر اساس کشور،
-  با نام و پرچم هر کشور. <b>1016</b> کانفیگ از <b>41</b> کشور و <b>6</b> پروتکل — همه بدون تکرار.
+  با نام و پرچم هر کشور. <b>1039</b> کانفیگ از <b>50</b> کشور و <b>5</b> پروتکل — همه بدون تکرار.
 </p>
 
 ---
@@ -31,11 +31,11 @@ https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/all_b64.txt
 
 ## 📊 Live numbers
 
-- **Published configs:** `1016`
-- **Countries:** `41`
-- **Protocols:** `6`
-- **Extracted before filtering:** `1016`
-- **Last update:** `2026-12-14 23:43 UTC` (03:13 Tehran)
+- **Published configs:** `1039`
+- **Countries:** `50`
+- **Protocols:** `5`
+- **Extracted before filtering:** `1039`
+- **Last update:** `2026-12-15 17:20 UTC` (20:50 Tehran)
 
 ---
 
@@ -43,47 +43,56 @@ https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/all_b64.txt
 
 | | Country | Configs | Subscription |
 | --- | --- | --- | --- |
-| 🇺🇸 | United States (`US`) | `473` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/US.txt` |
-| 🇯🇵 | Japan (`JP`) | `69` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/JP.txt` |
-| 🇩🇪 | Germany (`DE`) | `54` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/DE.txt` |
-| 🇨🇦 | Canada (`CA`) | `51` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/CA.txt` |
-| 🇳🇱 | The Netherlands (`NL`) | `38` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/NL.txt` |
-| 🇷🇺 | Russia (`RU`) | `35` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/RU.txt` |
-| 🇸🇬 | Singapore (`SG`) | `31` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/SG.txt` |
-| 🇰🇷 | South Korea (`KR`) | `30` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/KR.txt` |
-| 🇬🇧 | United Kingdom (`GB`) | `26` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/GB.txt` |
+| 🇺🇸 | United States (`US`) | `369` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/US.txt` |
+| 🇷🇺 | Russia (`RU`) | `90` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/RU.txt` |
+| 🇨🇦 | Canada (`CA`) | `64` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/CA.txt` |
+| 🇩🇪 | Germany (`DE`) | `59` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/DE.txt` |
+| 🇸🇬 | Singapore (`SG`) | `56` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/SG.txt` |
+| 🇳🇱 | The Netherlands (`NL`) | `53` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/NL.txt` |
+| 🇯🇵 | Japan (`JP`) | `45` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/JP.txt` |
+| 🇵🇱 | Poland (`PL`) | `29` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/PL.txt` |
+| 🇦🇪 | United Arab Emirates (`AE`) | `27` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/AE.txt` |
+| 🇬🇧 | United Kingdom (`GB`) | `27` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/GB.txt` |
+| 🇰🇷 | South Korea (`KR`) | `26` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/KR.txt` |
 | 🇫🇷 | France (`FR`) | `25` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/FR.txt` |
-| 🇦🇪 | United Arab Emirates (`AE`) | `18` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/AE.txt` |
-| 🇵🇱 | Poland (`PL`) | `18` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/PL.txt` |
-| 🇰🇿 | Kazakhstan (`KZ`) | `15` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/KZ.txt` |
-| 🇪🇸 | Spain (`ES`) | `14` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/ES.txt` |
-| 🇫🇮 | Finland (`FI`) | `13` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/FI.txt` |
-| 🇮🇹 | Italy (`IT`) | `12` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/IT.txt` |
-| 🇧🇬 | Bulgaria (`BG`) | `11` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/BG.txt` |
-| 🇱🇻 | Latvia (`LV`) | `10` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/LV.txt` |
-| 🇨🇭 | Switzerland (`CH`) | `8` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/CH.txt` |
+| 🇰🇿 | Kazakhstan (`KZ`) | `16` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/KZ.txt` |
+| 🇪🇸 | Spain (`ES`) | `13` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/ES.txt` |
+| 🇮🇹 | Italy (`IT`) | `13` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/IT.txt` |
+| 🇱🇻 | Latvia (`LV`) | `13` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/LV.txt` |
+| 🇧🇬 | Bulgaria (`BG`) | `12` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/BG.txt` |
+| 🇸🇪 | Sweden (`SE`) | `11` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/SE.txt` |
+| 🇫🇮 | Finland (`FI`) | `10` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/FI.txt` |
+| 🏳️ | Unknown (`XX`) | `10` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/XX.txt` |
 | 🇭🇰 | Hong Kong (`HK`) | `8` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/HK.txt` |
 | 🇱🇹 | Lithuania (`LT`) | `8` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/LT.txt` |
-| 🇸🇪 | Sweden (`SE`) | `7` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/SE.txt` |
-| 🇨🇳 | China (`CN`) | `5` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/CN.txt` |
-| 🇹🇷 | Türkiye (`TR`) | `4` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/TR.txt` |
-| 🏳️ | Unknown (`XX`) | `4` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/XX.txt` |
+| 🇨🇭 | Switzerland (`CH`) | `7` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/CH.txt` |
+| 🇹🇷 | Türkiye (`TR`) | `6` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/TR.txt` |
+| 🇪🇪 | Estonia (`EE`) | `5` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/EE.txt` |
 | 🇧🇷 | Brazil (`BR`) | `3` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/BR.txt` |
-| 🇪🇪 | Estonia (`EE`) | `3` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/EE.txt` |
-| 🇮🇪 | Ireland (`IE`) | `3` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/IE.txt` |
-| 🇮🇷 | Iran (`IR`) | `3` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/IR.txt` |
-| 🇮🇱 | Israel (`IL`) | `2` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/IL.txt` |
-| 🇮🇳 | India (`IN`) | `2` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/IN.txt` |
+| 🇮🇳 | India (`IN`) | `3` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/IN.txt` |
+| 🇦🇹 | Austria (`AT`) | `2` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/AT.txt` |
+| 🇧🇦 | Bosnia and Herzegovina (`BA`) | `2` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/BA.txt` |
+| 🇨🇳 | China (`CN`) | `2` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/CN.txt` |
+| 🇮🇷 | Iran (`IR`) | `2` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/IR.txt` |
+| 🇲🇾 | Malaysia (`MY`) | `2` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/MY.txt` |
+| 🇳🇴 | Norway (`NO`) | `2` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/NO.txt` |
 | 🇷🇴 | Romania (`RO`) | `2` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/RO.txt` |
-| 🇻🇳 | Vietnam (`VN`) | `2` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/VN.txt` |
-| 🇿🇦 | South Africa (`ZA`) | `2` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/ZA.txt` |
+| 🇹🇯 | Tajikistan (`TJ`) | `2` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/TJ.txt` |
 | 🇦🇲 | Armenia (`AM`) | `1` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/AM.txt` |
-| 🇦🇹 | Austria (`AT`) | `1` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/AT.txt` |
 | 🇦🇺 | Australia (`AU`) | `1` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/AU.txt` |
+| 🇧🇾 | Belarus (`BY`) | `1` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/BY.txt` |
 | 🇨🇾 | Cyprus (`CY`) | `1` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/CY.txt` |
-| 🇲🇾 | Malaysia (`MY`) | `1` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/MY.txt` |
-| 🇳🇴 | Norway (`NO`) | `1` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/NO.txt` |
-| 🇹🇭 | Thailand (`TH`) | `1` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/TH.txt` |
+| 🇨🇿 | Czechia (`CZ`) | `1` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/CZ.txt` |
+| 🇪🇬 | Egypt (`EG`) | `1` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/EG.txt` |
+| 🇭🇷 | Croatia (`HR`) | `1` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/HR.txt` |
+| 🇮🇪 | Ireland (`IE`) | `1` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/IE.txt` |
+| 🇱🇺 | Luxembourg (`LU`) | `1` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/LU.txt` |
+| 🇲🇩 | Moldova (`MD`) | `1` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/MD.txt` |
+| 🇳🇵 | Nepal (`NP`) | `1` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/NP.txt` |
+| 🇵🇭 | Philippines (`PH`) | `1` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/PH.txt` |
+| 🇹🇼 | Taiwan (`TW`) | `1` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/TW.txt` |
+| 🇻🇳 | Vietnam (`VN`) | `1` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/VN.txt` |
+| 🇿🇦 | South Africa (`ZA`) | `1` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/country/ZA.txt` |
 
 ---
 
@@ -91,12 +100,11 @@ https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/all_b64.txt
 
 | Protocol | Configs | Subscription |
 | --- | --- | --- |
-| `vless` | `545` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/protocol/vless.txt` |
-| `ss` | `198` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/protocol/ss.txt` |
-| `vmess` | `174` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/protocol/vmess.txt` |
-| `hy2` | `87` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/protocol/hy2.txt` |
+| `vless` | `460` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/protocol/vless.txt` |
+| `vmess` | `301` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/protocol/vmess.txt` |
+| `ss` | `193` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/protocol/ss.txt` |
+| `hy2` | `74` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/protocol/hy2.txt` |
 | `trojan` | `11` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/protocol/trojan.txt` |
-| `hysteria` | `1` | `https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/protocol/hysteria.txt` |
 
 ---
 
@@ -146,4 +154,4 @@ https://raw.githubusercontent.com/iampedii/whitedns-sub/refs/heads/main/base64.t
 
 ---
 
-<sub>Generated 2026-12-14 23:43 UTC by `src/main.py` · code on `main`, artifacts on `subs`.</sub>
+<sub>Generated 2026-12-15 17:20 UTC by `src/main.py` · code on `main`, artifacts on `subs`.</sub>
