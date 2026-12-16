@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-16T16:45:11Z",
-  "total": 1190,
-  "extracted": 1190,
+  "generated_at": "2026-12-16T17:07:08Z",
+  "total": 1128,
+  "extracted": 1128,
   "chunks": [
     {
       "name": "sub1",
@@ -23,7 +23,7 @@
     },
     {
       "name": "sub4",
-      "count": 290,
+      "count": 228,
       "text": "sub4.txt",
       "base64": "sub4_sub.txt"
     }
@@ -42,7 +42,7 @@
     "AT": {
       "name": "Austria",
       "flag": "🇦🇹",
-      "count": 2
+      "count": 1
     },
     "AU": {
       "name": "Australia",
@@ -72,7 +72,7 @@
     "CH": {
       "name": "Switzerland",
       "flag": "🇨🇭",
-      "count": 12
+      "count": 11
     },
     "CN": {
       "name": "China",
@@ -92,7 +92,7 @@
     "DE": {
       "name": "Germany",
       "flag": "🇩🇪",
-      "count": 67
+      "count": 63
     },
     "EE": {
       "name": "Estonia",
@@ -112,7 +112,7 @@
     "FR": {
       "name": "France",
       "flag": "🇫🇷",
-      "count": 29
+      "count": 28
     },
     "GB": {
       "name": "United Kingdom",
@@ -142,17 +142,17 @@
     "IT": {
       "name": "Italy",
       "flag": "🇮🇹",
-      "count": 13
+      "count": 11
     },
     "JP": {
       "name": "Japan",
       "flag": "🇯🇵",
-      "count": 62
+      "count": 58
     },
     "KR": {
       "name": "South Korea",
       "flag": "🇰🇷",
-      "count": 36
+      "count": 31
     },
     "KZ": {
       "name": "Kazakhstan",
@@ -187,7 +187,7 @@
     "NL": {
       "name": "The Netherlands",
       "flag": "🇳🇱",
-      "count": 42
+      "count": 39
     },
     "NO": {
       "name": "Norway",
@@ -217,7 +217,7 @@
     "RU": {
       "name": "Russia",
       "flag": "🇷🇺",
-      "count": 35
+      "count": 34
     },
     "SE": {
       "name": "Sweden",
@@ -227,12 +227,7 @@
     "SG": {
       "name": "Singapore",
       "flag": "🇸🇬",
-      "count": 22
-    },
-    "TH": {
-      "name": "Thailand",
-      "flag": "🇹🇭",
-      "count": 1
+      "count": 21
     },
     "TJ": {
       "name": "Tajikistan",
@@ -262,7 +257,7 @@
     "US": {
       "name": "United States",
       "flag": "🇺🇸",
-      "count": 297
+      "count": 287
     },
     "VN": {
       "name": "Vietnam",
@@ -282,14 +277,14 @@
     "ZZ": {
       "name": "CDN",
       "flag": "🌐",
-      "count": 320
+      "count": 292
     }
   },
   "by_protocol": {
-    "hy2": 98,
-    "ss": 214,
+    "hy2": 92,
+    "ss": 196,
     "trojan": 10,
-    "vless": 518,
-    "vmess": 350
+    "vless": 499,
+    "vmess": 331
   }
 }
