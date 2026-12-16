@@ -521,14 +521,11 @@ def build_readme(summary: dict, urls: dict[str, str]) -> str:
         ]
     )
 
-    bucket_rank = {"ZZ": 1, "XX": 2}
+    # one ranking for every bucket: biggest first, so CDN sits at the top like any
+    # other big country and the tiny unknown bucket ends up last on its own
     ordered_countries = sorted(
         by_country.items(),
-        key=lambda item: (
-            bucket_rank.get(item[0], 0),
-            -int(item[1].get("count") or 0),
-            item[0],
-        ),
+        key=lambda item: (-int(item[1].get("count") or 0), item[0]),
     )
     for code, info in ordered_countries:
         name = info.get("name") or code

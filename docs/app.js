@@ -30,8 +30,6 @@
         BH: 'بحرین', JO: 'اردن', PK: 'پاکستان', BD: 'بنگلادش', LK: 'سریلانکا',
         MN: 'مغولستان', ZZ: 'CDN', XX: 'ناشناخته'
     };
-    // the two non-country buckets sort after the real countries, unknown last
-    var BUCKET_ORDER = { ZZ: 1, XX: 2 };
 
     var FILES = ['all_b64.txt', 'all.txt', 'clash.yaml', 'singbox.json'];
     // markup ids omit the extension: ep-all_b64, ep-clash.yaml, …
@@ -279,10 +277,11 @@
         if (!grid) return;
         var buckets = meta.by_country || {};
         var codes = Object.keys(buckets).sort(function (a, b) {
-            var sa = BUCKET_ORDER.hasOwnProperty(a) ? BUCKET_ORDER[a] : 0;
-            var sb = BUCKET_ORDER.hasOwnProperty(b) ? BUCKET_ORDER[b] : 0;
-            if (sa !== sb) return sa - sb;
-            return (buckets[b].count || 0) - (buckets[a].count || 0);
+            // one ranking for every bucket: biggest first. CDN has the most configs,
+            // so it sits at the top like any other big country; the tiny unknown
+            // bucket falls to the end by itself.
+            var diff = (buckets[b].count || 0) - (buckets[a].count || 0);
+            return diff !== 0 ? diff : (a < b ? -1 : a > b ? 1 : 0);
         });
         state.countries = codes.map(function (code) {
             return { code: code, name: buckets[code].name || code, flag: buckets[code].flag || '' };
