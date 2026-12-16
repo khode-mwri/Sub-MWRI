@@ -223,6 +223,8 @@ def test_build_summary_and_artifacts() -> None:
         "clash.yaml",
         "singbox.json",
         "meta.json",
+        "sub1.txt",
+        "sub1_sub.txt",
     }
     assert set(files) == expected, set(files) ^ expected
 
@@ -237,7 +239,7 @@ def test_build_summary_and_artifacts() -> None:
     clash = files["clash.yaml"]
     assert "proxies:" in clash and "type: select" in clash
     assert json.loads(files["singbox.json"])["outbounds"][-1]["type"] == "selector"
-    print("  build_summary + build_artifacts: 12 artifacts, meta/dir files consistent OK")
+    print("  build_summary + build_artifacts: full artifact set (incl. classic subs), meta/dir files consistent OK")
 
 
 def test_artifact_urls_and_readme() -> None:
@@ -328,7 +330,8 @@ def test_dry_run_above_threshold(tmp: Path) -> None:
     assert any(path.startswith("country/") for path in written)
     # The artifact set is exactly the contract's: all + all_b64, one file per
     # country and per protocol, the two client formats and meta.json — no
-    # per-config file. 60 configs, all "DE"/vless -> 7 files (4 of them .txt).
+    # per-config file. 60 configs, all "DE"/vless -> 7 files plus the classic
+    # sub1 pair (60 configs fit in one chunk).
     assert set(written) == {
         "all.txt",
         "all_b64.txt",
@@ -337,11 +340,47 @@ def test_dry_run_above_threshold(tmp: Path) -> None:
         "meta.json",
         "protocol/vless.txt",
         "singbox.json",
+        "sub1.txt",
+        "sub1_sub.txt",
     }, written
     assert len((tmp / "all.txt").read_text(encoding="utf-8").splitlines()) == 60
     meta = json.loads((tmp / "meta.json").read_text(encoding="utf-8"))
     assert meta["total"] == 60
     print(f"  dry run above threshold: {len(written)} artifacts written to a temp dir, exit 0 OK")
+
+
+def test_classic_subs_split() -> None:
+    """sub1..sub4 hold 300 each, the rest lands in sub5 — the old layout."""
+    links = [f"link-{i}" for i in range(1300)]
+    chunks = orche.chunk_links(links)
+
+    assert [len(chunk) for chunk in chunks] == [300, 300, 300, 300, 100]
+    assert chunks[0][0] == "link-0" and chunks[-1][-1] == "link-1299"
+    flat = [item for chunk in chunks for item in chunk]
+    assert flat == links, "chunking must preserve order and drop nothing"
+
+    assert [chunk["count"] for chunk in orche.chunk_summary(1300)] == [300, 300, 300, 300, 100]
+    assert [chunk["count"] for chunk in orche.chunk_summary(700)] == [300, 300, 100]
+    assert [chunk["count"] for chunk in orche.chunk_summary(50)] == [50]
+    assert [chunk["name"] for chunk in orche.chunk_summary(1300)] == [
+        "sub1", "sub2", "sub3", "sub4", "sub5",
+    ]
+
+    entries = [make_entry(i, cc="DE", host=f"1.2.3.{i}") for i in range(1, 8)]
+    published = orche.rename_all(orche.order_entries(entries))
+    summary = orche.build_summary(published, extracted=7)
+    files = orche.build_artifacts(published, summary)
+
+    assert summary["chunks"][0]["name"] == "sub1"
+    assert summary["chunks"][0]["count"] == 7
+    assert files["sub1.txt"] == files["all.txt"]
+    assert files["sub1_sub.txt"] == files["all_b64.txt"]
+    # the README has to list it
+    urls = orche.artifact_urls(files)
+    readme = orche.build_readme(summary, urls)
+    assert "## 🗂 Classic subs" in readme
+    assert "sub1_sub.txt" in readme
+    print("  classic subs: sub1..sub4 x300 + sub5 rest, plain + base64, README lists them OK")
 
 
 def main() -> int:
@@ -353,6 +392,7 @@ def main() -> int:
         test_rename_all_numbers_in_publish_order,
         test_rename_all_drops_unrenamable,
         test_build_summary_and_artifacts,
+        test_classic_subs_split,
         test_artifact_urls_and_readme,
         test_fail_loud_publishes_nothing,
     ]

@@ -275,6 +275,42 @@ def rename_all(entries: list[dict]) -> list[dict]:
 # --------------------------------------------------------------------------- #
 
 
+def chunk_links(links: list[str]) -> list[list[str]]:
+    """The classic sub1..subN split.
+
+    sub1..sub4 hold up to CHUNK_SIZE configs each and everything left over lands in
+    sub5 — byte-for-byte the rule the pre-rewrite repo used, so clients that were
+    set up around `subN_sub.txt` keep getting the same structure.
+    """
+    items = list(links)
+    limit = config.CHUNK_SIZE * config.MAX_STANDARD_SUBS
+    chunks: list[list[str]] = []
+    for start in range(0, min(len(items), limit), config.CHUNK_SIZE):
+        chunks.append(items[start : start + config.CHUNK_SIZE])
+    if len(items) > limit:
+        chunks.append(items[limit:])
+    return chunks
+
+
+def chunk_summary(total: int) -> list[dict]:
+    """Chunk sizes without the links: what meta.json and the README print."""
+    limit = config.CHUNK_SIZE * config.MAX_STANDARD_SUBS
+    counts: list[int] = []
+    for start in range(0, min(total, limit), config.CHUNK_SIZE):
+        counts.append(min(config.CHUNK_SIZE, total - start))
+    if total > limit:
+        counts.append(total - limit)
+    return [
+        {
+            "name": f"sub{index}",
+            "count": count,
+            "text": f"sub{index}.txt",
+            "base64": f"sub{index}_sub.txt",
+        }
+        for index, count in enumerate(counts, start=1)
+    ]
+
+
 def build_summary(published: list[dict], extracted: int) -> dict:
     """meta.json body (and the numbers the README prints)."""
     by_country: dict[str, dict] = {}
@@ -298,6 +334,7 @@ def build_summary(published: list[dict], extracted: int) -> dict:
         "generated_at": _now_iso(),
         "total": len(published),
         "extracted": extracted,
+        "chunks": chunk_summary(len(published)),
         "by_country": dict(sorted(by_country.items())),
         "by_protocol": dict(sorted(by_protocol.items())),
     }
@@ -307,9 +344,16 @@ def build_artifacts(published: list[dict], summary: dict) -> dict[str, str]:
     """Every artifact the contract lists, keyed by branch-relative path."""
     files: dict[str, str] = {}
 
-    plain = formats.to_plain([entry["link"] for entry in published])
+    links = [entry["link"] for entry in published]
+    plain = formats.to_plain(links)
     files["all.txt"] = plain
     files["all_b64.txt"] = formats.to_base64(plain)
+
+    # classic sub1..subN: same split as before the rewrite, plain + base64
+    for index, chunk in enumerate(chunk_links(links), start=1):
+        chunk_plain = formats.to_plain(chunk)
+        files[f"sub{index}.txt"] = chunk_plain
+        files[f"sub{index}_sub.txt"] = formats.to_base64(chunk_plain)
 
     by_country: dict[str, list[dict]] = {}
     by_protocol: dict[str, list[dict]] = {}
@@ -430,11 +474,40 @@ def build_readme(summary: dict, urls: dict[str, str]) -> str:
             "",
             "---",
             "",
+            "## 🗂 Classic subs",
+            "",
+            "همان قالب قبلی: `sub1` تا `sub4` هرکدام حداکثر ۳۰۰ کانفیگ، باقی کانفیگ‌ها",
+            "در `sub5`. هر کدام دو نسخه دارد: متنی (`subN.txt`) و Base64 (`subN_sub.txt`).",
+            "",
+            "| # | Configs | Text | Base64 (client link) |",
+            "| --- | --- | --- | --- |",
+        ]
+    )
+
+    classic_chunks = summary.get("chunks") or chunk_summary(total)
+    for chunk in classic_chunks:
+        name = chunk.get("name") or ""
+        count = int(chunk.get("count") or 0)
+        text_url = urls.get(chunk.get("text") or "") or ""
+        base64_url = urls.get(chunk.get("base64") or "") or ""
+        lines.append(f"| `{name}` | `{count}` | [txt]({text_url}) | `{base64_url}` |")
+
+    if classic_chunks:
+        lines.extend(["", "```text"])
+        lines.extend(urls.get(chunk.get("base64") or "") or "" for chunk in classic_chunks)
+        lines.append("```")
+
+    lines.extend(
+        [
+            "",
+            "---",
+            "",
             "## 📊 Live numbers",
             "",
             f"- **Published configs:** `{total}`",
             f"- **Countries:** `{country_count}`",
             (f"- **Behind a CDN:** `{cdn_count}`" if cdn_count else None),
+            f"- **Classic subs:** `{len(classic_chunks)}`",
             f"- **Protocols:** `{len(by_protocol)}`",
             f"- **Extracted before filtering:** `{summary.get('extracted') or 0}`",
             f"- **Last update:** `{date} {utc_clock}` ({tehran_clock} Tehran)",

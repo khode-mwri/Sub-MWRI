@@ -272,6 +272,92 @@
         grid.appendChild(fragment);
     }
 
+    function renderClassic(meta) {
+        var grid = $('classic-grid');
+        var section = $('classic');
+        if (!grid || !section) return;
+
+        var chunks = meta.chunks || [];
+        if (!chunks.length) { section.hidden = true; return; }
+        section.hidden = false;
+
+        // a friendly recap: the chunks that make up the classic list
+        var sub = $('classic-sub');
+        if (sub) {
+            var hasRemainder = chunks.some(function (c) { return c.name === 'sub5'; });
+            sub.textContent = hasRemainder
+                ? 'همان قالب قبلی: sub1 تا sub4 هرکدام ۳۰۰ کانفیگ و باقی در sub5 — ' +
+                  faNumber(chunks.length) + ' ساب کلاسیک، هر کدام نسخهٔ Base64 و متنی.'
+                : 'همان قالب قبلی: ' + faNumber(chunks.length) +
+                  ' ساب کلاسیک، هر کدام حداکثر ۳۰۰ کانفیگ — هر کدام نسخهٔ Base64 و متنی.';
+        }
+
+        grid.innerHTML = '';
+        chunks.forEach(function (chunk) {
+            var name = chunk.name || 'sub';
+            var count = asNumber(chunk.count);
+            var base64Url = rawUrl(chunk.base64 || (name + '_sub.txt'));
+            var textUrl = rawUrl(chunk.text || (name + '.txt'));
+
+            var card = document.createElement('article');
+            card.className = 'tile classic';
+
+            var top = document.createElement('div');
+            top.className = 'tile__top';
+            var icon = document.createElement('span');
+            icon.className = 'icon-tile';
+            icon.setAttribute('aria-hidden', 'true');
+            icon.innerHTML = '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>';
+            var badge = document.createElement('span');
+            badge.className = 'badge badge--muted';
+            badge.textContent = name;
+            top.appendChild(icon);
+            top.appendChild(badge);
+
+            var title = document.createElement('h3');
+            title.className = 'tile__title';
+            title.textContent = name;
+
+            var desc = document.createElement('p');
+            desc.className = 'tile__desc';
+            desc.textContent = faNumber(count) + ' کانفیگ' +
+                (name === 'sub5' ? ' — باقی کانفیگ‌ها' : '');
+
+            var ep = document.createElement('p');
+            ep.className = 'endpoint';
+            ep.dir = 'ltr';
+            ep.textContent = base64Url;
+
+            var actions = document.createElement('div');
+            actions.className = 'tile__actions';
+
+            var copyBtn = document.createElement('button');
+            copyBtn.className = 'btn btn--sm';
+            copyBtn.type = 'button';
+            copyBtn.textContent = 'کپی لینک';
+            copyBtn.addEventListener('click', function () {
+                copy(base64Url, 'لینک کلاسیک ' + name + ' کپی شد');
+            });
+
+            var dl = document.createElement('a');
+            dl.className = 'btn btn--sm';
+            dl.href = base64Url;
+            dl.target = '_blank';
+            dl.rel = 'noopener';
+            dl.textContent = 'دانلود';
+
+            actions.appendChild(copyBtn);
+            actions.appendChild(dl);
+
+            card.appendChild(top);
+            card.appendChild(title);
+            card.appendChild(desc);
+            card.appendChild(ep);
+            card.appendChild(actions);
+            grid.appendChild(card);
+        });
+    }
+
     function renderProtocols(meta) {
         var wrap = $('protocol-chips');
         if (!wrap) return;
@@ -361,6 +447,7 @@
                 renderNotice(false);
                 renderStats(state.meta);
                 renderCountries(state.meta);
+                renderClassic(state.meta);
                 renderProtocols(state.meta);
             })
             .catch(function (error) {

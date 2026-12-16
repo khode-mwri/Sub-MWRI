@@ -24,6 +24,8 @@ NAME_PREFIX: str = "mwri"
 EMOJI: str = "🧘🏽"
 
 CHUNK_SIZE: int = 300
+#: classic layout: sub1..sub4 hold CHUNK_SIZE each, the rest goes to sub5
+MAX_STANDARD_SUBS: int = 4
 TIMEOUT: int = 20
 
 # Fail-loud threshold: below this the run exits non-zero and publishes nothing.
