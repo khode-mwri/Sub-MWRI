@@ -23,8 +23,12 @@
         BA: 'بوسنی', IL: 'اسرائیل', NP: 'نپال', PH: 'فیلیپین', PT: 'پرتوگال',
         VN: 'ویتنام', TH: 'تایلند', AR: 'آرژانتین', MX: 'مکزیک', RS: 'صربستان',
         SK: 'اسلواکی', SI: 'اسلوونی', HR: 'کرواسی', GR: 'یونان', HU: 'مجارستان',
-        DK: 'دانمارک', BE: 'بلژیک', NZ: 'نیوزیلند', IR: 'ایران', ZZ: 'CDN',
-        XX: 'ناشناخته'
+        DK: 'دانمارک', BE: 'بلژیک', NZ: 'نیوزیلند', IR: 'ایران',
+        TM: 'ترکمنستان', KG: 'قرقیزستان', UZ: 'ازبکستان', AZ: 'آذربایجان',
+        BY: 'بلاروس', AL: 'آلبانی', MK: 'مقدونیه', SA: 'عربستان',
+        IQ: 'عراق', SY: 'سوریه', QA: 'قطر', KW: 'کویت', OM: 'عمان',
+        BH: 'بحرین', JO: 'اردن', PK: 'پاکستان', BD: 'بنگلادش', LK: 'سریلانکا',
+        MN: 'مغولستان', ZZ: 'CDN', XX: 'ناشناخته'
     };
     // the two non-country buckets sort after the real countries, unknown last
     var BUCKET_ORDER = { ZZ: 1, XX: 2 };
@@ -171,6 +175,31 @@
         if (legend) legend.hidden = !cdn;
     }
 
+    /** A country flag that also renders on Windows: self-hosted SVG, not emoji. */
+    function flagElement(code, emoji) {
+        var wrap = document.createElement('span');
+        wrap.className = 'country__flag';
+        wrap.setAttribute('aria-hidden', 'true');
+        if (/^[A-Za-z]{2}$/.test(code) && code !== 'ZZ' && code !== 'XX') {
+            var img = document.createElement('img');
+            img.className = 'flag-img';
+            img.src = 'flags/' + code.toLowerCase() + '.svg';
+            img.alt = '';
+            img.width = 26;
+            img.height = 19;
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            img.addEventListener('error', function () {
+                // no SVG for this code: at least show the emoji (or the code)
+                wrap.textContent = emoji || code;
+            });
+            wrap.appendChild(img);
+        } else {
+            wrap.textContent = emoji || '🏳️';
+        }
+        return wrap;
+    }
+
     function countryRow(code, bucket) {
         var card = document.createElement('article');
         card.className = 'tile country';
@@ -180,10 +209,7 @@
         card.setAttribute('aria-label', (bucket.name || code) + ' — ' +
             faNumber(bucket.count) + ' کانفیگ');
 
-        var flag = document.createElement('span');
-        flag.className = 'country__flag';
-        flag.setAttribute('aria-hidden', 'true');
-        flag.textContent = bucket.flag || '🏳️';
+        var flag = flagElement(code, bucket.flag);
 
         if (code === 'ZZ') card.className += ' country--cdn';
         if (code === 'XX') card.className += ' country--unknown';
