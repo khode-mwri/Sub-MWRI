@@ -734,10 +734,15 @@ def main(argv: list[str] | None = None) -> int:
 
     # 6. publish
     try:
+        # count real countries, not the CDN/unknown buckets
+        real_countries = len(_real_countries(summary.get("by_country") or {}))
+        cdn_count = int((summary["by_country"].get("ZZ") or {}).get("count") or 0)
         commit = publish_files(
             files,
             f"subs: {len(published)} configs "
-            f"({len(summary['by_country'])} countries)",
+            f"({real_countries} countries"
+            + (f", {cdn_count} CDN" if cdn_count else "")
+            + ")",
         )
     except Exception as exc:  # noqa: BLE001 - publishing is mandatory, so fail loud
         log(f"[x] publish failed: {type(exc).__name__}: {exc}")
