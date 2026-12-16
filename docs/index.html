@@ -78,7 +78,7 @@
     <article class="tile tile--stat">
       <span class="tile__label">کشورها</span>
       <strong class="tile__value" id="stat-countries">—</strong>
-      <span class="tile__hint">هر کشور، یک ساب</span>
+      <span class="tile__hint" id="stat-countries-hint">هر کشور، یک ساب</span>
     </article>
     <article class="tile tile--stat">
       <span class="tile__label">پروتکل‌ها</span>
@@ -204,6 +204,12 @@
       <article class="tile tile--skeleton" aria-hidden="true"><span></span></article>
     </div>
     <p class="empty" id="country-empty" hidden>کشوری با این نام پیدا نشد.</p>
+
+    <p class="legend" id="country-legend" hidden>
+      <span class="legend__globe" aria-hidden="true">🌐</span>
+      <span><b>CDN</b> یعنی سرور پشت شبکهٔ توزیع محتوا (کلادفلر و…) است؛ کشور واقعی‌اش
+      از روی IP قابل تشخیص نیست، پس در سبد جدا نگه داشته می‌شود.</span>
+    </p>
   </section>
 
   <!-- ─── protocols ────────────────────────────────────────────────────── -->
@@ -240,7 +246,7 @@
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
         </span>
         <h3 class="tile__title">کشور و پرچم</h3>
-        <p class="tile__desc">هر سرور با GeoIP برچسب می‌خورد.</p>
+        <p class="tile__desc">هر سرور با GeoIP برچسب می‌خورد؛ کانفیگ‌های پشت CDN در سبد 🌐 جدا می‌مانند.</p>
       </article>
       <article class="tile">
         <span class="icon-tile" aria-hidden="true">

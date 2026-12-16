@@ -359,10 +359,19 @@ def _times(iso_stamp: str) -> tuple[str, str, str]:
     return (moment.strftime("%Y-%m-%d"), moment.strftime("%H:%M UTC"), tehran.strftime("%H:%M"))
 
 
+#: ZZ (CDN edge) and XX (unknown) are buckets, not countries.
+BUCKET_CODES = ("ZZ", "XX")
+
+
+def _real_countries(by_country: dict) -> list[tuple[str, dict]]:
+    """(code, info) for actual countries only, sorted the way the table prints them."""
+    return [(code, info) for code, info in (by_country or {}).items() if code not in BUCKET_CODES]
+
+
 def _promise_paragraph(summary: dict) -> str:
     """One plain sentence about what the list is, for the README headline."""
     total = int(summary.get("total") or 0)
-    countries = len(summary.get("by_country") or {})
+    countries = len(_real_countries(summary.get("by_country") or {}))
     protocols = len(summary.get("by_protocol") or {})
     return (
         f"<b>{total}</b> کانفیگ از <b>{countries}</b> کشور و <b>{protocols}</b> پروتکل — "
@@ -375,6 +384,8 @@ def build_readme(summary: dict, urls: dict[str, str]) -> str:
     by_country = summary.get("by_country") or {}
     by_protocol = summary.get("by_protocol") or {}
     date, utc_clock, tehran_clock = _times(summary.get("generated_at") or "")
+    country_count = len(_real_countries(by_country))
+    cdn_count = int((by_country.get("ZZ") or {}).get("count") or 0)
     site = urls.get("site") or ""
     all_b64 = urls.get("all_b64.txt") or ""
     all_plain = urls.get("all.txt") or ""
@@ -384,7 +395,7 @@ def build_readme(summary: dict, urls: dict[str, str]) -> str:
         "",
         '<p align="center">',
         f'  <img alt="total" src="{_badge("configs", total, "blue")}">',
-        f'  <img alt="countries" src="{_badge("countries", len(by_country), "orange")}">',
+        f'  <img alt="countries" src="{_badge("countries", country_count, "orange")}">',
         f'  <img alt="updated" src="{_badge("updated", date, "blueviolet")}">',
         "</p>",
         "",
@@ -422,7 +433,8 @@ def build_readme(summary: dict, urls: dict[str, str]) -> str:
             "## 📊 Live numbers",
             "",
             f"- **Published configs:** `{total}`",
-                f"- **Countries:** `{len(by_country)}`",
+            f"- **Countries:** `{country_count}`",
+            (f"- **Behind a CDN:** `{cdn_count}`" if cdn_count else None),
             f"- **Protocols:** `{len(by_protocol)}`",
             f"- **Extracted before filtering:** `{summary.get('extracted') or 0}`",
             f"- **Last update:** `{date} {utc_clock}` ({tehran_clock} Tehran)",
@@ -436,9 +448,14 @@ def build_readme(summary: dict, urls: dict[str, str]) -> str:
         ]
     )
 
+    bucket_rank = {"ZZ": 1, "XX": 2}
     ordered_countries = sorted(
         by_country.items(),
-        key=lambda item: (-int(item[1].get("count") or 0), item[0]),
+        key=lambda item: (
+            bucket_rank.get(item[0], 0),
+            -int(item[1].get("count") or 0),
+            item[0],
+        ),
     )
     for code, info in ordered_countries:
         name = info.get("name") or code
@@ -448,6 +465,22 @@ def build_readme(summary: dict, urls: dict[str, str]) -> str:
 
     if not ordered_countries:
         lines.append("| | _none yet_ | `0` | |")
+
+    notes = []
+    if by_country.get("ZZ"):
+        notes.append(
+            f"> 🌐 **CDN** — `{cdn_count}` configs sit behind a CDN (Cloudflare, …). Their IP "
+            "belongs to the CDN, so the real server's country cannot be known; they live in "
+            "`country/ZZ.txt` and never inflate any country's count."
+        )
+    if by_country.get("XX"):
+        notes.append(
+            f"> 🏳️ **Unknown** — `{int((by_country.get('XX') or {}).get('count') or 0)}` configs "
+            "whose host could not be geolocated."
+        )
+    if notes:
+        lines.append("")
+        lines.extend(notes)
 
     lines.extend(
         [
@@ -478,13 +511,14 @@ def build_readme(summary: dict, urls: dict[str, str]) -> str:
             "1. **Extract** — every link from the sources below, deduped by identity"
             " (`scheme|host|port|uuid|network|sni`), never by display name.",
             "2. **Geo** — each endpoint host is resolved to a country"
-            " (ip-api.com, 30-day cache in `state/geo.json`).",
-        "3. **Order** — grouped by country, then host and port; never randomised.",
-            "   A host that fails 3 measurements in a row is dropped.",
-            " Deterministic: a client's list never shuffles between runs.",
-            f"5. **Publish** — everything lands on the `{config.OUTPUT_BRANCH}` orphan branch,"
+            " (ip-api.com with ASN, 30-day cache in `state/geo.json`). Configs behind a CDN"
+            " (Cloudflare, Fastly, …) go to their own 🌐 `CDN` bucket: the IP belongs to the"
+            " CDN, so the real country cannot be known.",
+            "3. **Order** — grouped by country, then host and port. Deterministic: a client's"
+            " list never shuffles between runs.",
+            f"4. **Publish** — everything lands on the `{config.OUTPUT_BRANCH}` orphan branch,"
             " force-pushed as one commit, so this repository never grows.",
-            f"6. **Fail loud** — fewer than `{config.MIN_TOTAL_CONFIGS}` configs means the run"
+            f"5. **Fail loud** — fewer than `{config.MIN_TOTAL_CONFIGS}` configs means the run"
             " exits non-zero and publishes nothing.",
             "",
             "Names look like:",
@@ -495,7 +529,7 @@ def build_readme(summary: dict, urls: dict[str, str]) -> str:
             f"{config.NAME_PREFIX} {config.EMOJI} 3",
             "```",
             "",
-            "(the flag is omitted when the country is unknown)",
+            "(CDN-fronted configs carry 🌐; the flag is omitted when the country is unknown)",
             "",
             "---",
             "",
@@ -529,7 +563,7 @@ def build_readme(summary: dict, urls: dict[str, str]) -> str:
         ]
     )
 
-    return "\n".join(lines)
+    return "\n".join(line for line in lines if line is not None)
 
 
 def write_readme(summary: dict, urls: dict[str, str], path: Path | None = None) -> Path:
@@ -675,7 +709,17 @@ def main(argv: list[str] | None = None) -> int:
     if args["out_dir"]:
         write_files(files, Path(args["out_dir"]))
 
+    if args["dry_run"]:
+        log(
+            f"[dry-run] {len(files)} artifact(s), {len(published)} config(s), "
+            f"{len(summary['by_country'])} country file(s); publish + README skipped"
+        )
+        for path in sorted(files):
+            log(f"    {path:28} {len(files[path].encode('utf-8')):>7} bytes")
+        return 0
+
     # The Pages site reads its data from the same origin: a 4 KB copy here is
+    # (written only on a real run — a dry run must leave the repo untouched).
     # instant, while raw.githubusercontent.com is often slow or blocked inside Iran.
     docs_meta = ROOT_DIR / "docs" / "meta.json"
     try:
@@ -687,15 +731,6 @@ def main(argv: list[str] | None = None) -> int:
             log(f"[=] wrote {docs_meta.relative_to(ROOT_DIR)} for the site")
     except OSError as exc:
         log(f"[!] could not write docs/meta.json: {exc}")
-
-    if args["dry_run"]:
-        log(
-            f"[dry-run] {len(files)} artifact(s), {len(published)} config(s), "
-            f"{len(summary['by_country'])} country file(s); publish + README skipped"
-        )
-        for path in sorted(files):
-            log(f"    {path:28} {len(files[path].encode('utf-8')):>7} bytes")
-        return 0
 
     # 6. publish
     try:

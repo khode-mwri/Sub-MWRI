@@ -125,7 +125,7 @@ def test_private_and_junk_hosts_are_skipped(tmp: Path) -> None:
     assert len(fake.calls) == 1
     item = fake.calls[0]["items"][0]
     assert item["query"] == "1.1.1.1"
-    assert item["fields"] == "status,countryCode,country", item
+    assert item["fields"] == "status,countryCode,country,as", item
     assert fake.calls[0]["url"] == geo.BATCH_URL
     print("  private/loopback/local hosts skipped without a request OK")
 
@@ -255,6 +255,87 @@ def test_host_normalization(tmp: Path) -> None:
     print("  host normalization (case/port/brackets/trailing dot) OK")
 
 
+def test_cdn_asn_detection(tmp: Path) -> None:
+    """A CDN edge IP must land in the CDN bucket, not in the CDN's country."""
+    reset(tmp)
+    # a fake that returns the `as` field the way ip-api does
+    class FakeWithAs(FakeRequests):
+        def __init__(self, rows):
+            super().__init__({})
+            self._rows = rows
+
+        def post(self, url, json=None, timeout=None):
+            self.calls.append({"url": url, "items": list(json or []), "timeout": timeout})
+            out = []
+            for item in json or []:
+                host = (item or {}).get("query")
+                row = self._rows.get(host)
+                if row:
+                    out.append({"status": "success", **row})
+                else:
+                    out.append({"status": "fail", "message": "reserved range"})
+            return FakeResponse(out, 200)
+
+    fake = FakeWithAs({
+        "104.16.0.1": {"countryCode": "US", "country": "United States", "as": "AS13335 Cloudflare, Inc."},
+        "84.17.41.2": {"countryCode": "US", "country": "United States", "as": "AS60068 Datacamp Limited"},
+        "5.188.181.201": {"countryCode": "ES", "country": "Spain", "as": "AS56630 Melbikomas UAB"},
+    })
+    geo.requests = fake
+
+    cloudflare = geo.country_for("104.16.0.1")
+    assert cloudflare["code"] == geo.CDN_CODE == "ZZ", cloudflare
+    assert cloudflare["name"] == "CDN", cloudflare
+    assert cloudflare["flag"] == "🌐", cloudflare
+
+    datacamp = geo.country_for("84.17.41.2")
+    assert datacamp["code"] == "ZZ", datacamp
+
+    # a normal hoster keeps its real country
+    normal = geo.country_for("5.188.181.201")
+    assert normal["code"] == "ES", normal
+
+    # provider matching on the AS string
+    assert geo._cdn_provider("AS13335 Cloudflare, Inc.") == "Cloudflare"
+    assert geo._cdn_provider("AS54113 Fastly") == "Fastly"
+    assert geo._cdn_provider("AS20940 Akamai International B.V.") == "Akamai"
+    assert geo._cdn_provider("AS56630 Melbikomas UAB") is None
+    assert geo._cdn_provider("") is None
+    assert geo._cdn_provider(None) is None
+    print("  CDN ASNs -> ZZ/CDN/🌐, real hosters keep their country OK")
+
+
+def test_domain_multi_ip_prefers_real_country(tmp: Path) -> None:
+    """A domain with a CDN address and a real address must get the real country."""
+    reset(tmp)
+    class FakeWithAs(FakeRequests):
+        def __init__(self, rows):
+            super().__init__({})
+            self._rows = rows
+
+        def post(self, url, json=None, timeout=None):
+            self.calls.append({"url": url, "items": list(json or []), "timeout": timeout})
+            out = []
+            for item in json or []:
+                host = (item or {}).get("query")
+                row = self._rows.get(host)
+                out.append({"status": "success", **row} if row else {"status": "fail"})
+            return FakeResponse(out, 200)
+
+    geo.requests = FakeWithAs({
+        "104.16.0.1": {"countryCode": "US", "country": "United States", "as": "AS13335 Cloudflare, Inc."},
+        "5.188.181.201": {"countryCode": "ES", "country": "Spain", "as": "AS56630 Melbikomas UAB"},
+    })
+    geo._RESOLVED["multi.mwri-demo.org"] = ["104.16.0.1", "5.188.181.201"]
+    entry = geo.country_for("multi.mwri-demo.org")
+    assert entry["code"] == "ES", entry
+
+    # only CDN addresses -> CDN bucket
+    geo._RESOLVED["cdnonly.mwri-demo.org"] = ["104.16.0.1"]
+    assert geo.country_for("cdnonly.mwri-demo.org")["code"] == "ZZ"
+    print("  multi-IP domain: a non-CDN address wins over a CDN edge OK")
+
+
 def main() -> int:
     tests = [
         test_flag_building,
@@ -265,6 +346,8 @@ def main() -> int:
         test_failures_degrade_to_none,
         test_negative_cache_and_badge,
         test_host_normalization,
+        test_cdn_asn_detection,
+        test_domain_multi_ip_prefers_real_country,
     ]
     print(f"test_geo: {len(tests)} test functions (offline, stubbed ip-api)")
     with tempfile.TemporaryDirectory() as raw_tmp:

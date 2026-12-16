@@ -389,6 +389,43 @@ main {
     font-weight: 700;
     color: var(--ink-muted);
 }
+.country__bar {
+    grid-column: 1 / -1;
+    display: block;
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+}
+.country__bar i {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--blue));
+    opacity: 0.75;
+}
+.country--cdn { border-color: rgba(96, 165, 250, 0.22); }
+.country--cdn .country__bar i { background: var(--blue); opacity: 0.55; }
+.country--unknown { opacity: 0.72; }
+.country--unknown .country__bar { display: none; }
+
+.legend {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 18px 0 0;
+    padding: 12px 15px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line-soft);
+    color: var(--ink-muted);
+    font-size: 12.5px;
+    line-height: 1.7;
+}
+.legend[hidden] { display: none; }
+.legend__globe { font-size: 18px; line-height: 1.3; }
+.legend b { color: var(--ink); }
+
 .country__copy {
     border: 0;
     background: transparent;
@@ -580,6 +617,12 @@ main {
 }
 
 /* ─── responsive ──────────────────────────────────────────────────────── */
+/* the three small client cards share the two columns the big card leaves;
+   the last one spans both so the bento is a clean rectangle */
+@media (min-width: 901px) {
+    .bento--clients > .tile:last-child { grid-column: span 2; }
+}
+
 @media (max-width: 900px) {
     .bento--stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .bento--clients { grid-template-columns: repeat(2, minmax(0, 1fr)); }

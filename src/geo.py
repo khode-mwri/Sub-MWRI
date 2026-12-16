@@ -10,9 +10,13 @@ Extra helpers used by src/main.py and the tests:
     save() -> None
 
 Facts:
-* Cache: `state/geo.json` (`host -> {code, name, flag, at}`), 30-day TTL.
+* Cache: `state/geo.json` (`host -> {code, name, flag, at, cdn}`), 30-day TTL.
 * Primary source: `http://ip-api.com/batch`, POST, 100 hosts per request, a hard
-  45 requests/minute ceiling -> we sleep between batches.
+  45 requests/minute ceiling -> we sleep between batches. The `as` field is requested
+  too: a CDN edge IP (Cloudflare, Fastly, …) is registered in the CDN's country, not
+  the server's, and labelling it «US» is the reason 57% of the list once read
+  «United States». Those rows get their own bucket: code ZZ, name CDN, flag 🌐.
+* A domain resolves to all of its addresses; a non-CDN address wins over a CDN one.
 * Private / loopback / link-local / reserved hosts are skipped without a request.
 * Every entry point is exception-proof; failures degrade to `None`.
 """
@@ -20,6 +24,7 @@ Facts:
 from __future__ import annotations
 
 import ipaddress
+import re
 import json
 import socket
 import time
@@ -34,7 +39,60 @@ except ImportError:  # pragma: no cover - only on a broken install
 STATE_PATH = Path("state/geo.json")
 
 BATCH_URL = "http://ip-api.com/batch"
-BATCH_FIELDS = "status,countryCode,country"
+BATCH_FIELDS = "status,countryCode,country,as"
+#: CDN edges: the IP's country is the CDN's registry, not where the server is.
+CDN_CODE = "ZZ"
+CDN_NAME = "CDN"
+CDN_FLAG = "🌐"
+CACHE_VERSION = 2
+CDN_ASNS = {
+    13335: "Cloudflare",
+    209242: "Cloudflare",
+    395747: "Cloudflare",
+    54113: "Fastly",
+    20940: "Akamai",
+    16625: "Akamai",
+    16702: "Akamai",
+    17232: "Akamai",
+    60068: "CDN77",
+    212238: "CDN77",
+    200325: "BunnyCDN",
+    202468: "ArvanCloud",
+}
+CDN_AS_HINTS = (
+    ("cloudflare", "Cloudflare"),
+    ("fastly", "Fastly"),
+    ("akamai", "Akamai"),
+    ("datacamp", "CDN77"),
+    ("cdn77", "CDN77"),
+    ("bunny", "BunnyCDN"),
+    ("arvan", "ArvanCloud"),
+    ("cloudfront", "CloudFront"),
+    ("incapsula", "Imperva"),
+    ("imperva", "Imperva"),
+)
+_AS_RE = re.compile(r"^\s*AS(\d+)\b\s*(.*)$", re.I)
+
+
+def _cdn_provider(as_field) -> str | None:
+    """Name of the CDN when this AS belongs to one, else None."""
+    text = str(as_field or "").strip()
+    if not text:
+        return None
+    match = _AS_RE.match(text)
+    if match:
+        asn = int(match.group(1))
+        if asn in CDN_ASNS:
+            return CDN_ASNS[asn]
+        rest = match.group(2).lower()
+    else:
+        rest = text.lower()
+    for hint, name in CDN_AS_HINTS:
+        if hint in rest:
+            return name
+    return None
+
+
 MAX_BATCH = 100
 TTL_SECONDS = 30 * 24 * 60 * 60
 MIN_REQUEST_INTERVAL = 60.0 / 45.0  # 45 req/min ceiling -> 1.33 s apart
@@ -42,7 +100,7 @@ REQUEST_TIMEOUT = 15
 MAX_RETRIES = 2
 NEGATIVE_TTL = 6 * 60 * 60  # do not re-ask for a host that just failed
 
-_RESOLVED: dict[str, str | None] = {}
+_RESOLVED: dict[str, list[str]] = {}
 
 _SKIP_SUFFIXES = (".local", ".localhost", ".lan", ".internal", ".invalid", ".test", ".example")
 
@@ -141,6 +199,15 @@ def _load() -> None:
     except Exception:
         return
 
+    # version 1 had no ASN, so its countries can include CDN edges labelled US/CA.
+    # Bump the version to throw that cache away once and re-resolve everything.
+    try:
+        version = int(raw.get("version") or 0) if isinstance(raw, dict) else 0
+    except (TypeError, ValueError):
+        version = 0
+    if version < CACHE_VERSION:
+        return
+
     hosts = raw.get("hosts") if isinstance(raw, dict) else None
     if not isinstance(hosts, dict):
         hosts = raw
@@ -158,12 +225,15 @@ def _load() -> None:
             stamp = float(entry.get("at") or 0)
         except (TypeError, ValueError):
             stamp = 0.0
-        _MEM[host.strip().lower()] = {
+        loaded = {
             "code": code,
             "name": str(entry.get("name") or code),
             "flag": entry.get("flag") or flag_from_code(code),
             "at": stamp,
         }
+        if entry.get("cdn"):
+            loaded["cdn"] = str(entry.get("cdn"))
+        _MEM[host.strip().lower()] = loaded
 
 
 def _save() -> None:
@@ -173,18 +243,21 @@ def _save() -> None:
         return
 
     try:
+        def _row(entry: dict) -> dict:
+            row = {
+                "code": entry["code"],
+                "name": entry["name"],
+                "flag": entry["flag"],
+                "at": int(entry.get("at") or 0),
+            }
+            if entry.get("cdn"):
+                row["cdn"] = entry["cdn"]
+            return row
+
         payload = {
-            "version": 1,
+            "version": CACHE_VERSION,
             "updated_at": _iso(),
-            "hosts": {
-                host: {
-                    "code": entry["code"],
-                    "name": entry["name"],
-                    "flag": entry["flag"],
-                    "at": int(entry.get("at") or 0),
-                }
-                for host, entry in _MEM.items()
-            },
+            "hosts": {host: _row(entry) for host, entry in _MEM.items()},
         }
         STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
         tmp = STATE_PATH.with_suffix(".json.tmp")
@@ -264,6 +337,16 @@ def _request_batch(hosts: list[str]) -> dict[str, dict]:
                 continue
             if str(row.get("status") or "").lower() != "success":
                 continue
+            provider = _cdn_provider(row.get("as") or row.get("asname") or "")
+            if provider:
+                # A CDN edge: the country belongs to the CDN, not to the server.
+                resolved[host] = {
+                    "code": CDN_CODE,
+                    "name": CDN_NAME,
+                    "flag": CDN_FLAG,
+                    "cdn": provider,
+                }
+                continue
             code = str(row.get("countryCode") or "").strip().upper()
             if len(code) != 2:
                 continue
@@ -274,13 +357,22 @@ def _request_batch(hosts: list[str]) -> dict[str, dict]:
     return {}
 
 
-def _store(host: str, code: str, name: str, stamp: float) -> dict:
+def _store(
+    host: str,
+    code: str,
+    name: str,
+    stamp: float,
+    flag: str | None = None,
+    cdn: str | None = None,
+) -> dict:
     entry = {
         "code": code,
         "name": name or code,
-        "flag": flag_from_code(code),
+        "flag": flag or flag_from_code(code),
         "at": stamp,
     }
+    if cdn:
+        entry["cdn"] = cdn
     _MEM[host] = entry
     _FAILED.pop(host, None)
     _mark_dirty()
@@ -292,37 +384,60 @@ def _store(host: str, code: str, name: str, stamp: float) -> dict:
 # --------------------------------------------------------------------------- #
 
 
-def _resolve_to_ip(host: str) -> str | None:
-    """Return an IP literal for `host`, or None.
+def _resolve_ips(host: str) -> list[str]:
+    """Every IP address of `host` (IPv4 first), or [].
 
     ip-api's free /batch endpoint answers `{"status":"fail"}` when the query is a
     hostname, so a config written with a domain ("0.02o.ccwu.cc") can never be
-    geolocated without this step. Resolving locally is free and fast, and it keeps
-    the rate budget for lookups that actually need the network. Memoised per
-    process because a config file repeats the same domains many times.
+    geolocated without this step. All addresses are kept: a round-robin domain can
+    point at a CDN edge and a real server at the same time, and the real one must
+    win. Memoised per process because a config file repeats the same domains many
+    times.
     """
     try:
         if host in _RESOLVED:
-            return _RESOLVED[host]
+            return list(_RESOLVED[host])
     except Exception:
         pass
-    result: str | None = None
+    ips: list[str] = []
     try:
-        result = str(ipaddress.ip_address(host))
+        ips = [str(ipaddress.ip_address(host))]
     except ValueError:
         try:
             infos = socket.getaddrinfo(host, None, proto=socket.IPPROTO_TCP)
-            # ip-api's free tier is IPv4 only
-            v4 = [info[4][0] for info in infos if info[0] == socket.AF_INET]
-            v6 = [info[4][0] for info in infos if info[0] == socket.AF_INET6]
-            result = (v4 or v6 or [None])[0]
+            v4: list[str] = []
+            v6: list[str] = []
+            for info in infos:
+                addr = info[4][0]
+                if info[0] == socket.AF_INET and addr not in v4:
+                    v4.append(addr)
+                elif info[0] == socket.AF_INET6 and addr not in v6:
+                    v6.append(addr)
+            # IPv4 first: ip-api's free tier is IPv4 only
+            ips = v4 + v6
         except Exception:
-            result = None
+            ips = []
     try:
-        _RESOLVED[host] = result
+        _RESOLVED[host] = ips
     except Exception:
         pass
-    return result
+    return ips
+
+
+def _resolve_to_ip(host: str) -> str | None:
+    """Backwards-compatible single pick: the first address, or None."""
+    ips = _resolve_ips(host)
+    return ips[0] if ips else None
+
+
+def _pick_row(rows: list[dict]) -> dict | None:
+    """A real country beats a CDN edge when one host has several addresses."""
+    if not rows:
+        return None
+    for row in rows:
+        if not row.get("cdn"):
+            return row
+    return rows[0]
 
 
 def country_for(host: str) -> dict | None:
@@ -342,16 +457,26 @@ def country_for(host: str) -> dict | None:
         if now - _FAILED.get(normalized, 0.0) < NEGATIVE_TTL:
             return None
 
-        target = _resolve_to_ip(normalized)
-        if not target:
+        targets = _resolve_ips(normalized)
+        if not targets:
             _FAILED[normalized] = time.time()
             return None
-        resolved = _request_batch([target]).get(target)
-        if not resolved:
+        batch = _request_batch(targets) or {}
+        row = _pick_row([batch[ip] for ip in targets if batch.get(ip)])
+        if not row:
             _FAILED[normalized] = time.time()
             return None
 
-        return _public(_store(normalized, resolved["code"], resolved["name"], time.time()))
+        return _public(
+            _store(
+                normalized,
+                row["code"],
+                row["name"],
+                time.time(),
+                flag=row.get("flag"),
+                cdn=row.get("cdn"),
+            )
+        )
     except Exception:
         return None
 
@@ -385,27 +510,41 @@ def prefetch(hosts) -> dict[str, dict | None]:
                 pending.append(normalized)
 
         # ip-api only geolocates IP literals, so resolve domain hosts first and
-        # batch by unique IP (several hostnames often share one address).
+        # batch by unique IP. A domain may have several records: keep them all so a
+        # non-CDN address can win over a CDN edge.
+        host_ips: dict[str, list[str]] = {}
         by_ip: dict[str, list[str]] = {}
         for host in pending:
-            target = _resolve_to_ip(host)
-            if not target:
+            ips = _resolve_ips(host)
+            if not ips:
                 _FAILED[host] = time.time()
                 continue
-            by_ip.setdefault(target, []).append(host)
+            host_ips[host] = ips
+            for ip in ips:
+                by_ip.setdefault(ip, []).append(host)
 
+        rows_by_ip: dict[str, dict] = {}
         unique_ips = list(by_ip)
         for start in range(0, len(unique_ips), MAX_BATCH):
             chunk = unique_ips[start : start + MAX_BATCH]
-            resolved = _request_batch(chunk)
-            stamp = time.time()
-            for ip in chunk:
-                row = resolved.get(ip)
-                for host in by_ip.get(ip, []):
-                    if not row:
-                        _FAILED[host] = stamp
-                        continue
-                    result[host] = _public(_store(host, row["code"], row["name"], stamp))
+            rows_by_ip.update(_request_batch(chunk))
+
+        stamp = time.time()
+        for host, ips in host_ips.items():
+            row = _pick_row([rows_by_ip[ip] for ip in ips if rows_by_ip.get(ip)])
+            if not row:
+                _FAILED[host] = stamp
+                continue
+            result[host] = _public(
+                _store(
+                    host,
+                    row["code"],
+                    row["name"],
+                    stamp,
+                    flag=row.get("flag"),
+                    cdn=row.get("cdn"),
+                )
+            )
 
         _save()
     except Exception:

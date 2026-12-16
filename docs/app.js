@@ -8,6 +8,27 @@
 (function () {
     'use strict';
 
+    // Persian label for every country the pipeline has seen; unknown codes fall
+    // back to the English name from meta.json.
+    var PERSIAN = {
+        US: 'ایالات متحده', SG: 'سنگاپور', DE: 'آلمان', JP: 'ژاپن', NL: 'هلند',
+        CA: 'کانادا', RU: 'روسیه', AE: 'امارات', FR: 'فرانسه', KR: 'کره جنوبی',
+        GB: 'بریتانیا', PL: 'لهستان', LV: 'لتونی', IT: 'ایتالیا', ES: 'اسپانیا',
+        CH: 'سوئیس', KZ: 'قزاقستان', FI: 'فنلاند', BG: 'بلغارستان', UA: 'اوکراین',
+        LT: 'لیتوانی', HK: 'هنگ‌کنگ', SE: 'سوئد', CN: 'چین', EE: 'استونی',
+        TR: 'ترکیه', AM: 'ارمنستان', BR: 'برزیل', CY: 'قبرس', IE: 'ایرلند',
+        IN: 'هند', LU: 'لوکزامبورگ', MY: 'مالزی', RO: 'رومانی', TJ: 'تاجیکستان',
+        TW: 'تایوان', AT: 'اتریش', CZ: 'چک', EG: 'مصر', GE: 'گرجستان',
+        ID: 'اندونزی', MD: 'مولداوی', NO: 'نروژ', ZA: 'آفریقای جنوبی', AU: 'استرالیا',
+        BA: 'بوسنی', IL: 'اسرائیل', NP: 'نپال', PH: 'فیلیپین', PT: 'پرتوگال',
+        VN: 'ویتنام', TH: 'تایلند', AR: 'آرژانتین', MX: 'مکزیک', RS: 'صربستان',
+        SK: 'اسلواکی', SI: 'اسلوونی', HR: 'کرواسی', GR: 'یونان', HU: 'مجارستان',
+        DK: 'دانمارک', BE: 'بلژیک', NZ: 'نیوزیلند', IR: 'ایران', ZZ: 'CDN',
+        XX: 'ناشناخته'
+    };
+    // the two non-country buckets sort after the real countries, unknown last
+    var BUCKET_ORDER = { ZZ: 1, XX: 2 };
+
     var FILES = ['all_b64.txt', 'all.txt', 'clash.yaml', 'singbox.json'];
     // markup ids omit the extension: ep-all_b64, ep-clash.yaml, …
     var FILE_IDS = {
@@ -114,12 +135,17 @@
 
     function renderStats(meta) {
         var total = asNumber(meta.total);
-        var countries = meta.by_country ? Object.keys(meta.by_country) : [];
+        var codes = meta.by_country ? Object.keys(meta.by_country) : [];
+        // ZZ (CDN) and XX (unknown) are buckets, not countries
+        var countries = codes.filter(function (code) { return code !== 'ZZ' && code !== 'XX'; });
         var protocols = meta.by_protocol ? Object.keys(meta.by_protocol) : [];
+        var cdn = meta.by_country && meta.by_country.ZZ ? asNumber(meta.by_country.ZZ.count) : 0;
 
         txt($('stat-total'), faNumber(total));
         txt($('stat-countries'), faNumber(countries.length));
         txt($('stat-protocols'), faNumber(protocols.length));
+        var hint = $('stat-countries-hint');
+        if (hint && cdn) hint.textContent = faNumber(countries.length) + ' کشور + ' + faNumber(cdn) + ' پشت CDN';
 
         var when = meta.generated_at || '';
         var date = when ? new Date(when) : null;
@@ -138,8 +164,11 @@
         var sub = $('countries-sub');
         if (sub && total) {
             sub.textContent = 'هر کشور یک ساب جدا؛ مجموعاً ' + faNumber(total) +
-                ' کانفیگ در ' + faNumber(countries.length) + ' کشور.';
+                ' کانفیگ در ' + faNumber(countries.length) + ' کشور' +
+                (cdn ? ' و ' + faNumber(cdn) + ' کانفیگ پشت CDN' : '') + '.';
         }
+        var legend = $('country-legend');
+        if (legend) legend.hidden = !cdn;
     }
 
     function countryRow(code, bucket) {
@@ -156,9 +185,18 @@
         flag.setAttribute('aria-hidden', 'true');
         flag.textContent = bucket.flag || '🏳️';
 
+        if (code === 'ZZ') card.className += ' country--cdn';
+        if (code === 'XX') card.className += ' country--unknown';
+
+        var english = bucket.name || code;
+        var persian = PERSIAN[code] || english;
+
         var name = document.createElement('p');
         name.className = 'country__name';
-        name.textContent = bucket.name || code;
+        name.textContent = persian;
+        name.title = english;
+        card.setAttribute('data-search',
+            (code + ' ' + english + ' ' + persian).toLowerCase());
 
         var meta = document.createElement('div');
         meta.className = 'country__meta';
@@ -177,6 +215,18 @@
         card.appendChild(flag);
         card.appendChild(name);
         card.appendChild(meta);
+
+        // a thin share bar: how much of the whole list this country holds
+        var share = document.createElement('span');
+        share.className = 'country__bar';
+        var fill = document.createElement('i');
+        var width = state.meta && state.meta.total ? Math.max(3, Math.round((bucket.count / state.meta.total) * 100)) : 0;
+        fill.style.width = width + '%';
+        share.appendChild(fill);
+        card.appendChild(share);
+
+        if (code === 'ZZ') card.title = 'سرورهای پشت CDN (کلادفلر و…) — کشور واقعی از روی IP قابل تشخیص نیست';
+        if (code === 'XX') card.title = 'کشور این سرور مشخص نشد';
 
         var url = rawUrl('country/' + code + '.txt');
 
@@ -203,8 +253,9 @@
         if (!grid) return;
         var buckets = meta.by_country || {};
         var codes = Object.keys(buckets).sort(function (a, b) {
-            if (a === 'XX') return 1;
-            if (b === 'XX') return -1;
+            var sa = BUCKET_ORDER.hasOwnProperty(a) ? BUCKET_ORDER[a] : 0;
+            var sb = BUCKET_ORDER.hasOwnProperty(b) ? BUCKET_ORDER[b] : 0;
+            if (sa !== sb) return sa - sb;
             return (buckets[b].count || 0) - (buckets[a].count || 0);
         });
         state.countries = codes.map(function (code) {
@@ -266,9 +317,8 @@
         var cards = grid.querySelectorAll('.country');
         var visible = 0;
         Array.prototype.forEach.call(cards, function (card) {
-            var code = (card.getAttribute('data-code') || '').toLowerCase();
-            var label = (card.querySelector('.country__name') || {}).textContent || '';
-            var hit = !q || code.indexOf(q) !== -1 || label.toLowerCase().indexOf(q) !== -1;
+            var blob = card.getAttribute('data-search') || card.getAttribute('data-code') || '';
+            var hit = !q || blob.indexOf(q) !== -1;
             card.hidden = !hit;
             if (hit) visible++;
         });
