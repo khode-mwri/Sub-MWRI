@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_at": "2026-12-16T10:27:32Z",
+ "updated_at": "2026-12-16T11:02:36Z",
  "hosts": {
   "08027.sdwan.digitaldashcloud.com": {
    "code": "US",
@@ -10870,6 +10870,20 @@
    "name": "Ireland",
    "flag": "🇮🇪",
    "at": 1797416852
+  },
+  "rrrrrrrr.260920-006.ccwu.cc": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797418956,
+   "cdn": "Cloudflare"
+  },
+  "y7.fi-9.ccwu.cc": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797418956,
+   "cdn": "Cloudflare"
   }
  }
 }

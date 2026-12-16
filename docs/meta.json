@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T10:27:32Z",
+  "generated_at": "2026-12-16T11:02:36Z",
   "total": 2381,
   "extracted": 2381,
   "by_country": {
@@ -256,7 +256,7 @@
     "XX": {
       "name": "Unknown",
       "flag": "",
-      "count": 5
+      "count": 3
     },
     "ZA": {
       "name": "South Africa",
@@ -266,7 +266,7 @@
     "ZZ": {
       "name": "CDN",
       "flag": "🌐",
-      "count": 1129
+      "count": 1131
     }
   },
   "by_protocol": {
