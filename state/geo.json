@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_at": "2026-12-16T16:45:11Z",
+ "updated_at": "2026-12-16T20:30:09Z",
  "hosts": {
   "08027.sdwan.digitaldashcloud.com": {
    "code": "US",
@@ -11699,6 +11699,214 @@
    "name": "United States",
    "flag": "🇺🇸",
    "at": 1797439511
+  },
+  "103.106.229.177": {
+   "code": "SG",
+   "name": "Singapore",
+   "flag": "🇸🇬",
+   "at": 1797453009
+  },
+  "103.115.109.49": {
+   "code": "TW",
+   "name": "Taiwan",
+   "flag": "🇹🇼",
+   "at": 1797453009
+  },
+  "107.172.3.234": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797453009
+  },
+  "139.100.213.31": {
+   "code": "RU",
+   "name": "Russia",
+   "flag": "🇷🇺",
+   "at": 1797453009
+  },
+  "151.241.173.112": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797453009
+  },
+  "158.173.196.71": {
+   "code": "MD",
+   "name": "Moldova",
+   "flag": "🇲🇩",
+   "at": 1797453009
+  },
+  "178.94.213.8": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797453009,
+   "cdn": "CDN77"
+  },
+  "185.66.68.201": {
+   "code": "BY",
+   "name": "Belarus",
+   "flag": "🇧🇾",
+   "at": 1797453009
+  },
+  "186.241.190.6": {
+   "code": "TJ",
+   "name": "Tajikistan",
+   "flag": "🇹🇯",
+   "at": 1797453009
+  },
+  "201.58.190.223": {
+   "code": "PL",
+   "name": "Poland",
+   "flag": "🇵🇱",
+   "at": 1797453009
+  },
+  "210.0.244.253": {
+   "code": "HK",
+   "name": "Hong Kong",
+   "flag": "🇭🇰",
+   "at": 1797453009
+  },
+  "216.144.233.50": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797453009
+  },
+  "216.167.117.143": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797453009
+  },
+  "216.167.119.75": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797453009
+  },
+  "31.59.159.24": {
+   "code": "PL",
+   "name": "Poland",
+   "flag": "🇵🇱",
+   "at": 1797453009
+  },
+  "31.59.159.30": {
+   "code": "PL",
+   "name": "Poland",
+   "flag": "🇵🇱",
+   "at": 1797453009
+  },
+  "31.59.197.58": {
+   "code": "ID",
+   "name": "Indonesia",
+   "flag": "🇮🇩",
+   "at": 1797453009
+  },
+  "38.91.106.159": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797453009
+  },
+  "66.90.116.144": {
+   "code": "SG",
+   "name": "Singapore",
+   "flag": "🇸🇬",
+   "at": 1797453009
+  },
+  "8.209.247.109": {
+   "code": "JP",
+   "name": "Japan",
+   "flag": "🇯🇵",
+   "at": 1797453009
+  },
+  "82.25.63.64": {
+   "code": "FR",
+   "name": "France",
+   "flag": "🇫🇷",
+   "at": 1797453009
+  },
+  "87.83.235.6": {
+   "code": "EG",
+   "name": "Egypt",
+   "flag": "🇪🇬",
+   "at": 1797453009
+  },
+  "87.86.208.15": {
+   "code": "LT",
+   "name": "Lithuania",
+   "flag": "🇱🇹",
+   "at": 1797453009
+  },
+  "91.211.27.231": {
+   "code": "PL",
+   "name": "Poland",
+   "flag": "🇵🇱",
+   "at": 1797453009
+  },
+  "95.182.80.144": {
+   "code": "LV",
+   "name": "Latvia",
+   "flag": "🇱🇻",
+   "at": 1797453009
+  },
+  "auto-fish-denied-spatial.trycloudflare.com": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797453009,
+   "cdn": "Cloudflare"
+  },
+  "de.srv.hiddenmedia.pw": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797453009
+  },
+  "de1g.klen.team": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797453009
+  },
+  "leviko-de0928.shopingggg.ir": {
+   "code": "IE",
+   "name": "Ireland",
+   "flag": "🇮🇪",
+   "at": 1797453009
+  },
+  "leviko-gb3794.shopingggg.ir": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797453009,
+   "cdn": "CDN77"
+  },
+  "lnd.onlysima.com": {
+   "code": "GB",
+   "name": "United Kingdom",
+   "flag": "🇬🇧",
+   "at": 1797453009
+  },
+  "se.shahankhan.ir": {
+   "code": "FR",
+   "name": "France",
+   "flag": "🇫🇷",
+   "at": 1797453009
+  },
+  "unpkg.com": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797453009,
+   "cdn": "Cloudflare"
+  },
+  "vpn-tw-002.fastervpn.world": {
+   "code": "TW",
+   "name": "Taiwan",
+   "flag": "🇹🇼",
+   "at": 1797453009
   }
  }
 }

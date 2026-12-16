@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-16T17:07:08Z",
-  "total": 1128,
-  "extracted": 1128,
+  "generated_at": "2026-12-16T20:30:09Z",
+  "total": 1104,
+  "extracted": 1104,
   "chunks": [
     {
       "name": "sub1",
@@ -23,7 +23,7 @@
     },
     {
       "name": "sub4",
-      "count": 228,
+      "count": 204,
       "text": "sub4.txt",
       "base64": "sub4_sub.txt"
     }
@@ -32,16 +32,11 @@
     "AE": {
       "name": "United Arab Emirates",
       "flag": "🇦🇪",
-      "count": 28
+      "count": 26
     },
     "AM": {
       "name": "Armenia",
       "flag": "🇦🇲",
-      "count": 1
-    },
-    "AT": {
-      "name": "Austria",
-      "flag": "🇦🇹",
       "count": 1
     },
     "AU": {
@@ -64,6 +59,11 @@
       "flag": "🇧🇷",
       "count": 3
     },
+    "BY": {
+      "name": "Belarus",
+      "flag": "🇧🇾",
+      "count": 1
+    },
     "CA": {
       "name": "Canada",
       "flag": "🇨🇦",
@@ -72,12 +72,12 @@
     "CH": {
       "name": "Switzerland",
       "flag": "🇨🇭",
-      "count": 11
+      "count": 12
     },
     "CN": {
       "name": "China",
       "flag": "🇨🇳",
-      "count": 5
+      "count": 6
     },
     "CY": {
       "name": "Cyprus",
@@ -92,12 +92,17 @@
     "DE": {
       "name": "Germany",
       "flag": "🇩🇪",
-      "count": 63
+      "count": 64
     },
     "EE": {
       "name": "Estonia",
       "flag": "🇪🇪",
       "count": 4
+    },
+    "EG": {
+      "name": "Egypt",
+      "flag": "🇪🇬",
+      "count": 2
     },
     "ES": {
       "name": "Spain",
@@ -112,27 +117,27 @@
     "FR": {
       "name": "France",
       "flag": "🇫🇷",
-      "count": 28
+      "count": 30
     },
     "GB": {
       "name": "United Kingdom",
       "flag": "🇬🇧",
-      "count": 22
+      "count": 23
     },
     "HK": {
       "name": "Hong Kong",
       "flag": "🇭🇰",
-      "count": 4
+      "count": 5
     },
     "ID": {
       "name": "Indonesia",
       "flag": "🇮🇩",
-      "count": 1
+      "count": 3
     },
     "IE": {
       "name": "Ireland",
       "flag": "🇮🇪",
-      "count": 1
+      "count": 4
     },
     "IN": {
       "name": "India",
@@ -152,7 +157,7 @@
     "KR": {
       "name": "South Korea",
       "flag": "🇰🇷",
-      "count": 31
+      "count": 23
     },
     "KZ": {
       "name": "Kazakhstan",
@@ -162,22 +167,22 @@
     "LT": {
       "name": "Lithuania",
       "flag": "🇱🇹",
-      "count": 8
+      "count": 10
     },
     "LU": {
       "name": "Luxembourg",
       "flag": "🇱🇺",
-      "count": 1
+      "count": 2
     },
     "LV": {
       "name": "Latvia",
       "flag": "🇱🇻",
-      "count": 14
+      "count": 15
     },
     "MD": {
       "name": "Moldova",
       "flag": "🇲🇩",
-      "count": 1
+      "count": 2
     },
     "MY": {
       "name": "Malaysia",
@@ -187,7 +192,7 @@
     "NL": {
       "name": "The Netherlands",
       "flag": "🇳🇱",
-      "count": 39
+      "count": 28
     },
     "NO": {
       "name": "Norway",
@@ -207,7 +212,7 @@
     "PL": {
       "name": "Poland",
       "flag": "🇵🇱",
-      "count": 17
+      "count": 24
     },
     "RO": {
       "name": "Romania",
@@ -217,7 +222,7 @@
     "RU": {
       "name": "Russia",
       "flag": "🇷🇺",
-      "count": 34
+      "count": 33
     },
     "SE": {
       "name": "Sweden",
@@ -227,12 +232,17 @@
     "SG": {
       "name": "Singapore",
       "flag": "🇸🇬",
-      "count": 21
+      "count": 26
+    },
+    "TH": {
+      "name": "Thailand",
+      "flag": "🇹🇭",
+      "count": 1
     },
     "TJ": {
       "name": "Tajikistan",
       "flag": "🇹🇯",
-      "count": 3
+      "count": 4
     },
     "TM": {
       "name": "Turkmenistan",
@@ -247,17 +257,12 @@
     "TW": {
       "name": "Taiwan",
       "flag": "🇹🇼",
-      "count": 2
-    },
-    "UA": {
-      "name": "Ukraine",
-      "flag": "🇺🇦",
-      "count": 4
+      "count": 6
     },
     "US": {
       "name": "United States",
       "flag": "🇺🇸",
-      "count": 287
+      "count": 280
     },
     "VN": {
       "name": "Vietnam",
@@ -277,14 +282,14 @@
     "ZZ": {
       "name": "CDN",
       "flag": "🌐",
-      "count": 292
+      "count": 264
     }
   },
   "by_protocol": {
-    "hy2": 92,
+    "hy2": 86,
     "ss": 196,
-    "trojan": 10,
-    "vless": 499,
-    "vmess": 331
+    "trojan": 9,
+    "vless": 467,
+    "vmess": 346
   }
 }
