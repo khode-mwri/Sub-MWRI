@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_at": "2026-12-17T11:59:49Z",
+ "updated_at": "2026-12-17T17:42:24Z",
  "hosts": {
   "08027.sdwan.digitaldashcloud.com": {
    "code": "US",
@@ -14137,6 +14137,474 @@
    "flag": "🌐",
    "at": 1797508789,
    "cdn": "Cloudflare"
+  },
+  "104.16.111.102": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797529344,
+   "cdn": "Cloudflare"
+  },
+  "104.19.222.91": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797529344,
+   "cdn": "Cloudflare"
+  },
+  "151.242.31.197": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797529344
+  },
+  "151.247.44.15": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797529344,
+   "cdn": "CDN77"
+  },
+  "155.117.141.8": {
+   "code": "IN",
+   "name": "India",
+   "flag": "🇮🇳",
+   "at": 1797529344
+  },
+  "155.117.215.15": {
+   "code": "SG",
+   "name": "Singapore",
+   "flag": "🇸🇬",
+   "at": 1797529344
+  },
+  "155.117.215.18": {
+   "code": "SG",
+   "name": "Singapore",
+   "flag": "🇸🇬",
+   "at": 1797529344
+  },
+  "156.226.174.41": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797529344
+  },
+  "158.173.199.7": {
+   "code": "IS",
+   "name": "Iceland",
+   "flag": "🇮🇸",
+   "at": 1797529344
+  },
+  "158.173.199.9": {
+   "code": "IS",
+   "name": "Iceland",
+   "flag": "🇮🇸",
+   "at": 1797529344
+  },
+  "167.82.66.30": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797529344,
+   "cdn": "Fastly"
+  },
+  "172.99.189.60": {
+   "code": "FR",
+   "name": "France",
+   "flag": "🇫🇷",
+   "at": 1797529344
+  },
+  "173.232.182.161": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797529344
+  },
+  "173.249.164.27": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797529344
+  },
+  "176.116.34.7": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797529344,
+   "cdn": "CDN77"
+  },
+  "178.208.178.7": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797529344,
+   "cdn": "CDN77"
+  },
+  "178.83.209.51": {
+   "code": "CH",
+   "name": "Switzerland",
+   "flag": "🇨🇭",
+   "at": 1797529344
+  },
+  "178.83.96.6": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797529344,
+   "cdn": "CDN77"
+  },
+  "178.93.212.108": {
+   "code": "CA",
+   "name": "Canada",
+   "flag": "🇨🇦",
+   "at": 1797529344
+  },
+  "185.222.203.8": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797529344,
+   "cdn": "CDN77"
+  },
+  "185.230.230.16": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797529344
+  },
+  "188.191.111.18": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797529344,
+   "cdn": "CDN77"
+  },
+  "193.151.161.16": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797529344
+  },
+  "195.133.135.238": {
+   "code": "SG",
+   "name": "Singapore",
+   "flag": "🇸🇬",
+   "at": 1797529344
+  },
+  "19636dx.pl6.hopnode.icu": {
+   "code": "IT",
+   "name": "Italy",
+   "flag": "🇮🇹",
+   "at": 1797529344
+  },
+  "1d1f3ax.se5.fernpath.top": {
+   "code": "IT",
+   "name": "Italy",
+   "flag": "🇮🇹",
+   "at": 1797529344
+  },
+  "202.50.253.133": {
+   "code": "IT",
+   "name": "Italy",
+   "flag": "🇮🇹",
+   "at": 1797529344
+  },
+  "202.50.253.18": {
+   "code": "IT",
+   "name": "Italy",
+   "flag": "🇮🇹",
+   "at": 1797529344
+  },
+  "217.216.246.7": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797529344,
+   "cdn": "CDN77"
+  },
+  "306873g.se5.fernpath.top": {
+   "code": "IT",
+   "name": "Italy",
+   "flag": "🇮🇹",
+   "at": 1797529344
+  },
+  "30ea74t.us7.lindqvist.icu": {
+   "code": "IT",
+   "name": "Italy",
+   "flag": "🇮🇹",
+   "at": 1797529344
+  },
+  "37.156.46.245": {
+   "code": "CH",
+   "name": "Switzerland",
+   "flag": "🇨🇭",
+   "at": 1797529344
+  },
+  "38.83.113.73": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797529344
+  },
+  "3h-unitedstates1.09vpn.com": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797529344
+  },
+  "40.27.216.17": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797529344,
+   "cdn": "CDN77"
+  },
+  "45.86.50.9": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797529344
+  },
+  "47.74.27.11": {
+   "code": "JP",
+   "name": "Japan",
+   "flag": "🇯🇵",
+   "at": 1797529344
+  },
+  "5e172bx.us7.lindqvist.icu": {
+   "code": "IT",
+   "name": "Italy",
+   "flag": "🇮🇹",
+   "at": 1797529344
+  },
+  "64.204.147.177": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797529344
+  },
+  "64.204.147.188": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797529344
+  },
+  "64.204.147.215": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797529344
+  },
+  "64.204.147.51": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797529344
+  },
+  "64.204.147.70": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797529344
+  },
+  "66.132.239.9": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797529344
+  },
+  "69.33.238.17": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797529344,
+   "cdn": "CDN77"
+  },
+  "6e9ae0g.ch5.tidalnest.shop": {
+   "code": "IT",
+   "name": "Italy",
+   "flag": "🇮🇹",
+   "at": 1797529344
+  },
+  "77.72.85.20": {
+   "code": "EE",
+   "name": "Estonia",
+   "flag": "🇪🇪",
+   "at": 1797529344
+  },
+  "7fc261g.us7.lindqvist.icu": {
+   "code": "IT",
+   "name": "Italy",
+   "flag": "🇮🇹",
+   "at": 1797529344
+  },
+  "8.216.9.154": {
+   "code": "JP",
+   "name": "Japan",
+   "flag": "🇯🇵",
+   "at": 1797529344
+  },
+  "82.118.16.187": {
+   "code": "IT",
+   "name": "Italy",
+   "flag": "🇮🇹",
+   "at": 1797529344
+  },
+  "82.153.62.96": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797529344,
+   "cdn": "CDN77"
+  },
+  "82.23.165.43": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797529344,
+   "cdn": "CDN77"
+  },
+  "82.47.142.16": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797529344,
+   "cdn": "CDN77"
+  },
+  "82.47.179.16": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797529344,
+   "cdn": "CDN77"
+  },
+  "87.82.61.97": {
+   "code": "GB",
+   "name": "United Kingdom",
+   "flag": "🇬🇧",
+   "at": 1797529344
+  },
+  "87.83.171.8": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797529344,
+   "cdn": "CDN77"
+  },
+  "87.86.208.8": {
+   "code": "LT",
+   "name": "Lithuania",
+   "flag": "🇱🇹",
+   "at": 1797529344
+  },
+  "90.98.1.104": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797529344,
+   "cdn": "Fastly"
+  },
+  "95.155.131.52": {
+   "code": "NL",
+   "name": "The Netherlands",
+   "flag": "🇳🇱",
+   "at": 1797529344
+  },
+  "95.155.131.72": {
+   "code": "NL",
+   "name": "The Netherlands",
+   "flag": "🇳🇱",
+   "at": 1797529344
+  },
+  "bf3603t.se5.fernpath.top": {
+   "code": "IT",
+   "name": "Italy",
+   "flag": "🇮🇹",
+   "at": 1797529344
+  },
+  "ch4.timingsupport.ir": {
+   "code": "CH",
+   "name": "Switzerland",
+   "flag": "🇨🇭",
+   "at": 1797529344
+  },
+  "debrd.hiddenmedia.pw": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797529344
+  },
+  "e10dcdt.ch5.tidalnest.shop": {
+   "code": "IT",
+   "name": "Italy",
+   "flag": "🇮🇹",
+   "at": 1797529344
+  },
+  "ec51edt.de12.velloran.shop": {
+   "code": "IT",
+   "name": "Italy",
+   "flag": "🇮🇹",
+   "at": 1797529344
+  },
+  "f0d6a8t.fi11.hopnode.icu": {
+   "code": "IT",
+   "name": "Italy",
+   "flag": "🇮🇹",
+   "at": 1797529344
+  },
+  "fast1.mobile-shahab.ir": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797529344
+  },
+  "fc62ddx.de12.velloran.shop": {
+   "code": "IT",
+   "name": "Italy",
+   "flag": "🇮🇹",
+   "at": 1797529344
+  },
+  "lesson7.schoolpizorbz.xyz": {
+   "code": "PL",
+   "name": "Poland",
+   "flag": "🇵🇱",
+   "at": 1797529344
+  },
+  "onyxvpn.cv": {
+   "code": "GB",
+   "name": "United Kingdom",
+   "flag": "🇬🇧",
+   "at": 1797529344
+  },
+  "sadydoma.top": {
+   "code": "RU",
+   "name": "Russia",
+   "flag": "🇷🇺",
+   "at": 1797529344
+  },
+  "selos1.white-aist.com": {
+   "code": "SE",
+   "name": "Sweden",
+   "flag": "🇸🇪",
+   "at": 1797529344
+  },
+  "t29.emnode.top": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797529344
+  },
+  "web.ovpplay.com": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797529344
+  },
+  "xray2.rocket-x0net.com": {
+   "code": "BR",
+   "name": "Brazil",
+   "flag": "🇧🇷",
+   "at": 1797529344
   }
  }
 }
