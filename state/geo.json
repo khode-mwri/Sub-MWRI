@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_at": "2026-12-19T11:09:38Z",
+ "updated_at": "2026-12-19T16:10:07Z",
  "hosts": {
   "08027.sdwan.digitaldashcloud.com": {
    "code": "US",
@@ -20506,6 +20506,760 @@
    "flag": "🌐",
    "at": 1797678578,
    "cdn": "Cloudflare"
+  },
+  "104.17.169.13": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797696607,
+   "cdn": "Cloudflare"
+  },
+  "104.17.40.9": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797696607,
+   "cdn": "Cloudflare"
+  },
+  "104.21.4.63": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797696607,
+   "cdn": "Cloudflare"
+  },
+  "140.82.56.38": {
+   "code": "NL",
+   "name": "The Netherlands",
+   "flag": "🇳🇱",
+   "at": 1797696607
+  },
+  "147.90.31.16": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797696607,
+   "cdn": "CDN77"
+  },
+  "147.90.31.17": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797696607,
+   "cdn": "CDN77"
+  },
+  "151.242.20.18": {
+   "code": "MX",
+   "name": "Mexico",
+   "flag": "🇲🇽",
+   "at": 1797696607
+  },
+  "151.242.31.106": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797696607
+  },
+  "151.242.31.135": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797696607
+  },
+  "151.242.31.150": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797696607
+  },
+  "151.242.31.99": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797696607
+  },
+  "151.247.78.78": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797696607,
+   "cdn": "CDN77"
+  },
+  "162.159.138.35": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797696607,
+   "cdn": "Cloudflare"
+  },
+  "172.252.128.15": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "172.252.128.34": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "172.66.47.155": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797696607,
+   "cdn": "Cloudflare"
+  },
+  "172.67.154.13": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797696607,
+   "cdn": "Cloudflare"
+  },
+  "173.232.182.124": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "173.232.182.134": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "173.232.182.141": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "173.232.182.15": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "173.232.182.152": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "173.232.182.17": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "173.232.182.26": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "173.232.182.35": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "173.232.182.62": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "173.232.182.78": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "173.232.182.98": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "173.232.186.27": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797696607,
+   "cdn": "CDN77"
+  },
+  "173.232.186.36": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797696607,
+   "cdn": "CDN77"
+  },
+  "173.232.186.9": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797696607,
+   "cdn": "CDN77"
+  },
+  "173.232.201.26": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "173.232.201.44": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "176.126.194.26": {
+   "code": "GB",
+   "name": "United Kingdom",
+   "flag": "🇬🇧",
+   "at": 1797696607
+  },
+  "176.126.194.27": {
+   "code": "GB",
+   "name": "United Kingdom",
+   "flag": "🇬🇧",
+   "at": 1797696607
+  },
+  "176.126.194.34": {
+   "code": "GB",
+   "name": "United Kingdom",
+   "flag": "🇬🇧",
+   "at": 1797696607
+  },
+  "178.92.58.27": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797696607,
+   "cdn": "CDN77"
+  },
+  "178.93.212.135": {
+   "code": "CA",
+   "name": "Canada",
+   "flag": "🇨🇦",
+   "at": 1797696607
+  },
+  "178.93.212.15": {
+   "code": "CA",
+   "name": "Canada",
+   "flag": "🇨🇦",
+   "at": 1797696607
+  },
+  "178.93.212.16": {
+   "code": "CA",
+   "name": "Canada",
+   "flag": "🇨🇦",
+   "at": 1797696607
+  },
+  "178.93.212.213": {
+   "code": "CA",
+   "name": "Canada",
+   "flag": "🇨🇦",
+   "at": 1797696607
+  },
+  "178.93.212.223": {
+   "code": "CA",
+   "name": "Canada",
+   "flag": "🇨🇦",
+   "at": 1797696607
+  },
+  "178.93.212.33": {
+   "code": "CA",
+   "name": "Canada",
+   "flag": "🇨🇦",
+   "at": 1797696607
+  },
+  "178.93.212.70": {
+   "code": "CA",
+   "name": "Canada",
+   "flag": "🇨🇦",
+   "at": 1797696607
+  },
+  "178.93.212.88": {
+   "code": "CA",
+   "name": "Canada",
+   "flag": "🇨🇦",
+   "at": 1797696607
+  },
+  "179.236.128.5": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797696607
+  },
+  "185.122.130.16": {
+   "code": "GB",
+   "name": "United Kingdom",
+   "flag": "🇬🇧",
+   "at": 1797696607
+  },
+  "185.122.130.25": {
+   "code": "GB",
+   "name": "United Kingdom",
+   "flag": "🇬🇧",
+   "at": 1797696607
+  },
+  "185.164.175.70": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797696607,
+   "cdn": "CDN77"
+  },
+  "188.130.231.151": {
+   "code": "RU",
+   "name": "Russia",
+   "flag": "🇷🇺",
+   "at": 1797696607
+  },
+  "188.191.111.37": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797696607,
+   "cdn": "CDN77"
+  },
+  "188.191.111.56": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797696607,
+   "cdn": "CDN77"
+  },
+  "199.34.228.50": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "207.210.103.6": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "217.119.143.9": {
+   "code": "PH",
+   "name": "Philippines",
+   "flag": "🇵🇭",
+   "at": 1797696607
+  },
+  "217.216.243.9": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797696607,
+   "cdn": "CDN77"
+  },
+  "31.77.118.6": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797696607,
+   "cdn": "CDN77"
+  },
+  "45.43.206.105": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "45.43.206.152": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "45.43.206.33": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "45.43.206.42": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "45.43.206.52": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "45.43.206.53": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "45.43.206.6": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "45.43.206.62": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "45.43.206.69": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "45.43.206.70": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "45.43.206.71": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "45.43.206.78": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "45.43.206.87": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "48.102.252.190": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797696607
+  },
+  "50.3.39.33": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "57.129.76.128": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797696607
+  },
+  "64.204.147.243": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797696607
+  },
+  "64.204.147.27": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797696607
+  },
+  "64.204.147.87": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797696607
+  },
+  "68.67.199.143": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "68.67.199.161": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "68.67.199.17": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "68.67.199.170": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "68.67.199.186": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "68.67.199.215": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "68.67.199.231": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "68.67.199.240": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "68.67.199.242": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "68.67.199.25": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "68.67.199.34": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "68.67.199.42": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "68.67.199.53": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "68.67.199.71": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "68.67.199.79": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "76.9.109.16": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "76.9.109.7": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797696607
+  },
+  "79.176.255.18": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797696607,
+   "cdn": "CDN77"
+  },
+  "82.110.60.42": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797696607,
+   "cdn": "CDN77"
+  },
+  "82.110.60.60": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797696607,
+   "cdn": "CDN77"
+  },
+  "82.152.192.249": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797696607,
+   "cdn": "CDN77"
+  },
+  "82.152.192.78": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797696607,
+   "cdn": "CDN77"
+  },
+  "82.153.233.36": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797696607,
+   "cdn": "CDN77"
+  },
+  "82.153.62.187": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797696607,
+   "cdn": "CDN77"
+  },
+  "82.153.62.188": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797696607,
+   "cdn": "CDN77"
+  },
+  "84.75.165.24": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797696607,
+   "cdn": "CDN77"
+  },
+  "87.82.61.124": {
+   "code": "GB",
+   "name": "United Kingdom",
+   "flag": "🇬🇧",
+   "at": 1797696607
+  },
+  "87.86.208.9": {
+   "code": "LT",
+   "name": "Lithuania",
+   "flag": "🇱🇹",
+   "at": 1797696607
+  },
+  "91.134.35.71": {
+   "code": "FR",
+   "name": "France",
+   "flag": "🇫🇷",
+   "at": 1797696607
+  },
+  "93.177.115.6": {
+   "code": "ES",
+   "name": "Spain",
+   "flag": "🇪🇸",
+   "at": 1797696607
+  },
+  "95.155.131.133": {
+   "code": "NL",
+   "name": "The Netherlands",
+   "flag": "🇳🇱",
+   "at": 1797696607
+  },
+  "95.155.131.159": {
+   "code": "NL",
+   "name": "The Netherlands",
+   "flag": "🇳🇱",
+   "at": 1797696607
+  },
+  "dispatched-ref-highly-player.trycloudflare.com": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797696607,
+   "cdn": "Cloudflare"
+  },
+  "e6b91583-tm96o0-tnhquc-1j0a4.hk3.hyhuawei.com": {
+   "code": "HK",
+   "name": "Hong Kong",
+   "flag": "🇭🇰",
+   "at": 1797696607
+  },
+  "ghosts-spasm.quick-cdn.net": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797696607,
+   "cdn": "Fastly"
+  },
+  "leviko-de8633.shopingggg.ir": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797696607,
+   "cdn": "CDN77"
+  },
+  "leviko-il7994.shopingggg.ir": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797696607,
+   "cdn": "CDN77"
+  },
+  "leviko-pt4607.shopingggg.ir": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797696607,
+   "cdn": "CDN77"
+  },
+  "leviko-ua6265.shopingggg.ir": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797696607,
+   "cdn": "CDN77"
+  },
+  "o9rsajhx.zibayeman.com": {
+   "code": "NL",
+   "name": "The Netherlands",
+   "flag": "🇳🇱",
+   "at": 1797696607
+  },
+  "vpnosiris-id-3.avngshop.ir": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797696607,
+   "cdn": "Fastly"
+  },
+  "ww.fervian.ir": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797696607
+  },
+  "www.fervian.ir": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797696607
+  },
+  "zhilegelian2.bpca2026.top": {
+   "code": "TW",
+   "name": "Taiwan",
+   "flag": "🇹🇼",
+   "at": 1797696607
   }
  }
 }
