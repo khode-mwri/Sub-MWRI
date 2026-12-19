@@ -1,0 +1,3 @@
+vless://b56a7590-d6fc-461f-8bbf-bbaa02e33747@143.246.136.121:2083?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&sni=tajomk.co.uk&fp=chrome&pbk=5vA8j4TqM3oC_Y0ot3ZM5ZtvGAm2y6xWKtwgFi7fhXU&sid=8f1672adae6b9a11#mwri%20%F0%9F%87%B9%F0%9F%87%B7%20%F0%9F%A7%98%F0%9F%8F%BD%20490
+ss://2022-blake3-aes-128-gcm:E5W+0sixBIscvIY9np%2Fbpw==:cCJCY4W6+uKrFAY9ov92Ww==@185.93.68.214:2053#mwri%20%F0%9F%87%B9%F0%9F%87%B7%20%F0%9F%A7%98%F0%9F%8F%BD%20491
+vless://b56a7590-d6fc-461f-8bbf-bbaa02e33747@tajomk.co.uk:2083?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&sni=tajomk.co.uk&fp=chrome&pbk=5vA8j4TqM3oC_Y0ot3ZM5ZtvGAm2y6xWKtwgFi7fhXU&sid=8f1672adae6b9a11#mwri%20%F0%9F%87%B9%F0%9F%87%B7%20%F0%9F%A7%98%F0%9F%8F%BD%20492

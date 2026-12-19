@@ -1,0 +1,2 @@
+vless://66775ae6-0d54-4b56-a5d8-0de3fc789c80@irsil111.wannexo.ir:11123?security=tls&type=tcp&alpn=h2%2Chttp%2F1.1&sni=irsil111.wannexo.ir&fp=chrome&flow=xtls-rprx-vision&encryption=none#mwri%20%F0%9F%87%AE%F0%9F%87%B7%20%F0%9F%A7%98%F0%9F%8F%BD%20266
+vless://5af947b8-3ca8-4ca2-9b84-e9835996ebef@paydar.md0.ir:443?path=%2Fradio&security=tls&host=paydar.m0.ir&type=ws&sni=paydar.md0.ir#mwri%20%F0%9F%87%AE%F0%9F%87%B7%20%F0%9F%A7%98%F0%9F%8F%BD%20267

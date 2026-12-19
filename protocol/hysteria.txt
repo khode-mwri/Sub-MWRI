@@ -1,0 +1,2 @@
+hysteria://163.172.117.163:36699?alpn=h3&auth_str=dongtaiwang.com&downmbps=55&obfsParam=&insecure=1&peer=bing.com&upmbps=11#mwri%20%F0%9F%87%AB%F0%9F%87%B7%20%F0%9F%A7%98%F0%9F%8F%BD%20162
+hysteria://62.210.124.132:24667?alpn=h3&auth_str=dongtaiwang.com&downmbps=55&obfsParam=&insecure=1&peer=bing.com&upmbps=11#mwri%20%F0%9F%87%AB%F0%9F%87%B7%20%F0%9F%A7%98%F0%9F%8F%BD%20174
