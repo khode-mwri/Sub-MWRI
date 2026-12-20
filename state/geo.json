@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_at": "2026-12-19T20:39:30Z",
+ "updated_at": "2026-12-20T02:38:46Z",
  "hosts": {
   "08027.sdwan.digitaldashcloud.com": {
    "code": "US",
@@ -21652,6 +21652,442 @@
    "flag": "🌐",
    "at": 1797712770,
    "cdn": "Akamai"
+  },
+  "147.136.86.7": {
+   "code": "NP",
+   "name": "Nepal",
+   "flag": "🇳🇵",
+   "at": 1797734326
+  },
+  "151.247.88.35": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797734326,
+   "cdn": "CDN77"
+  },
+  "155.117.141.9": {
+   "code": "IN",
+   "name": "India",
+   "flag": "🇮🇳",
+   "at": 1797734326
+  },
+  "158.173.6.9": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797734326,
+   "cdn": "CDN77"
+  },
+  "164.37.216.7": {
+   "code": "KH",
+   "name": "Cambodia",
+   "flag": "🇰🇭",
+   "at": 1797734326
+  },
+  "164.37.216.9": {
+   "code": "KH",
+   "name": "Cambodia",
+   "flag": "🇰🇭",
+   "at": 1797734326
+  },
+  "167.71.75.187": {
+   "code": "NL",
+   "name": "The Netherlands",
+   "flag": "🇳🇱",
+   "at": 1797734326
+  },
+  "173.232.186.25": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797734326,
+   "cdn": "CDN77"
+  },
+  "173.232.186.34": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797734326,
+   "cdn": "CDN77"
+  },
+  "176.116.33.15": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797734326,
+   "cdn": "CDN77"
+  },
+  "178.83.114.106": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797734326,
+   "cdn": "CDN77"
+  },
+  "178.83.114.52": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797734326,
+   "cdn": "CDN77"
+  },
+  "178.83.114.61": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797734326,
+   "cdn": "CDN77"
+  },
+  "178.83.209.79": {
+   "code": "CH",
+   "name": "Switzerland",
+   "flag": "🇨🇭",
+   "at": 1797734326
+  },
+  "178.83.96.16": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797734326,
+   "cdn": "CDN77"
+  },
+  "178.92.58.7": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797734326,
+   "cdn": "CDN77"
+  },
+  "179.236.129.29": {
+   "code": "NL",
+   "name": "The Netherlands",
+   "flag": "🇳🇱",
+   "at": 1797734326
+  },
+  "185.116.172.7": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797734326,
+   "cdn": "CDN77"
+  },
+  "185.164.175.88": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797734326,
+   "cdn": "CDN77"
+  },
+  "185.164.175.98": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797734326,
+   "cdn": "CDN77"
+  },
+  "185.176.204.8": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797734326
+  },
+  "185.230.230.15": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797734326
+  },
+  "188.114.96.152": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797734326,
+   "cdn": "Cloudflare"
+  },
+  "31.59.70.17": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797734326,
+   "cdn": "CDN77"
+  },
+  "40.27.216.70": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797734326,
+   "cdn": "CDN77"
+  },
+  "45.43.192.25": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797734326,
+   "cdn": "CDN77"
+  },
+  "45.43.192.43": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797734326,
+   "cdn": "CDN77"
+  },
+  "45.43.206.142": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797734326
+  },
+  "45.43.206.18": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797734326
+  },
+  "45.86.51.15": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797734326
+  },
+  "5.199.4.151": {
+   "code": "FI",
+   "name": "Finland",
+   "flag": "🇫🇮",
+   "at": 1797734326
+  },
+  "50.3.39.35": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797734326
+  },
+  "50.3.39.44": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797734326
+  },
+  "57.129.76.107": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797734326
+  },
+  "64.204.147.133": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797734326
+  },
+  "64.204.147.135": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797734326
+  },
+  "64.204.147.6": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797734326
+  },
+  "64.50.179.18": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797734326,
+   "cdn": "CDN77"
+  },
+  "8.211.130.59": {
+   "code": "JP",
+   "name": "Japan",
+   "flag": "🇯🇵",
+   "at": 1797734326
+  },
+  "8.211.174.191": {
+   "code": "JP",
+   "name": "Japan",
+   "flag": "🇯🇵",
+   "at": 1797734326
+  },
+  "8.216.17.19": {
+   "code": "JP",
+   "name": "Japan",
+   "flag": "🇯🇵",
+   "at": 1797734326
+  },
+  "80.174.120.16": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797734326,
+   "cdn": "CDN77"
+  },
+  "82.110.60.61": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797734326,
+   "cdn": "CDN77"
+  },
+  "82.152.192.109": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797734326,
+   "cdn": "CDN77"
+  },
+  "82.152.192.16": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797734326,
+   "cdn": "CDN77"
+  },
+  "82.152.192.168": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797734326,
+   "cdn": "CDN77"
+  },
+  "82.152.192.20": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797734326,
+   "cdn": "CDN77"
+  },
+  "82.152.192.200": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797734326,
+   "cdn": "CDN77"
+  },
+  "82.152.192.223": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797734326,
+   "cdn": "CDN77"
+  },
+  "82.153.233.9": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797734326,
+   "cdn": "CDN77"
+  },
+  "82.40.51.18": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797734326,
+   "cdn": "CDN77"
+  },
+  "87.82.206.18": {
+   "code": "LV",
+   "name": "Latvia",
+   "flag": "🇱🇻",
+   "at": 1797734326
+  },
+  "87.85.245.8": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797734326,
+   "cdn": "CDN77"
+  },
+  "95.155.131.160": {
+   "code": "NL",
+   "name": "The Netherlands",
+   "flag": "🇳🇱",
+   "at": 1797734326
+  },
+  "95.155.131.43": {
+   "code": "NL",
+   "name": "The Netherlands",
+   "flag": "🇳🇱",
+   "at": 1797734326
+  },
+  "95.179.138.213": {
+   "code": "NL",
+   "name": "The Netherlands",
+   "flag": "🇳🇱",
+   "at": 1797734326
+  },
+  "dog-tw.kunlun01dns.com": {
+   "code": "HK",
+   "name": "Hong Kong",
+   "flag": "🇭🇰",
+   "at": 1797734326
+  },
+  "freeconf.topazatlas.info": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797734326
+  },
+  "kif.talachandnimhub-net.ir": {
+   "code": "IR",
+   "name": "Iran",
+   "flag": "🇮🇷",
+   "at": 1797734326
+  },
+  "leviko-de2448.shopingggg.ir": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797734326,
+   "cdn": "CDN77"
+  },
+  "leviko-de8817.shopingggg.ir": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797734326,
+   "cdn": "CDN77"
+  },
+  "leviko-it5711.shopingggg.ir": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797734326,
+   "cdn": "CDN77"
+  },
+  "leviko-tr2190.shopingggg.ir": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797734326,
+   "cdn": "CDN77"
+  },
+  "p11real3.greewebservices.ir": {
+   "code": "BG",
+   "name": "Bulgaria",
+   "flag": "🇧🇬",
+   "at": 1797734326
+  },
+  "twzl04.koumixp.com": {
+   "code": "TW",
+   "name": "Taiwan",
+   "flag": "🇹🇼",
+   "at": 1797734326
+  },
+  "x4.topspeedarash.com": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797734326
+  },
+  "x9.topspeedarash.com": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797734326
   }
  }
 }
