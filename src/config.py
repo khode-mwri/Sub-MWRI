@@ -19,6 +19,10 @@ SOURCES: list[str] = [
     "https://raw.githubusercontent.com/Efration/ZerondOne/refs/heads/main/ZerondOne.txt",
     "https://raw.githubusercontent.com/iampedii/whitedns-sub/refs/heads/main/base64.txt",
     "https://raw.githubusercontent.com/CNT-Cafe/Public-Configs/main/%E2%9C%A7%20Public%20Configs",
+    "https://freekeys.org/api/v1/keys?protocol=vless,ss,trojan,hysteria2&country=DE&format=plain&limit=100",
+    "https://raw.githubusercontent.com/morpheusadam/v2ray-config/main/subs/bundles/iran.txt",
+    "https://shadowmere.xyz/api/b64sub/",
+    "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/top100.txt",
 ]
 
 NAME_PREFIX: str = "mwri"
