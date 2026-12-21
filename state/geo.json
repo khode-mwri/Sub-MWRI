@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_at": "2026-12-20T20:50:41Z",
+ "updated_at": "2026-12-21T02:54:47Z",
  "hosts": {
   "08027.sdwan.digitaldashcloud.com": {
    "code": "US",
@@ -23435,6 +23435,301 @@
    "flag": "🌐",
    "at": 1797799841,
    "cdn": "Cloudflare"
+  },
+  "130.78.31.166": {
+   "code": "PL",
+   "name": "Poland",
+   "flag": "🇵🇱",
+   "at": 1797821687
+  },
+  "139.162.177.117": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797821687,
+   "cdn": "Akamai"
+  },
+  "147.136.86.16": {
+   "code": "NP",
+   "name": "Nepal",
+   "flag": "🇳🇵",
+   "at": 1797821687
+  },
+  "151.242.31.42": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797821687
+  },
+  "157.228.134.215": {
+   "code": "RU",
+   "name": "Russia",
+   "flag": "🇷🇺",
+   "at": 1797821687
+  },
+  "176.126.194.44": {
+   "code": "GB",
+   "name": "United Kingdom",
+   "flag": "🇬🇧",
+   "at": 1797821687
+  },
+  "177.202.94.1": {
+   "code": "NL",
+   "name": "The Netherlands",
+   "flag": "🇳🇱",
+   "at": 1797821687
+  },
+  "178.93.212.171": {
+   "code": "CA",
+   "name": "Canada",
+   "flag": "🇨🇦",
+   "at": 1797821687
+  },
+  "185.164.175.144": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797821687,
+   "cdn": "CDN77"
+  },
+  "193.151.160.7": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797821687
+  },
+  "195.154.44.227": {
+   "code": "FR",
+   "name": "France",
+   "flag": "🇫🇷",
+   "at": 1797821687
+  },
+  "2.26.178.46": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797821687
+  },
+  "202.50.253.29": {
+   "code": "IT",
+   "name": "Italy",
+   "flag": "🇮🇹",
+   "at": 1797821687
+  },
+  "202.50.253.47": {
+   "code": "IT",
+   "name": "Italy",
+   "flag": "🇮🇹",
+   "at": 1797821687
+  },
+  "31.77.118.16": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797821687,
+   "cdn": "CDN77"
+  },
+  "3h-kazakhstan1.09vpn.com": {
+   "code": "KZ",
+   "name": "Kazakhstan",
+   "flag": "🇰🇿",
+   "at": 1797821687
+  },
+  "5.78.24.123": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797821687
+  },
+  "5.78.29.91": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797821687
+  },
+  "64.204.147.179": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797821687
+  },
+  "64.204.147.180": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797821687
+  },
+  "64.204.147.250": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797821687
+  },
+  "64.204.147.44": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797821687
+  },
+  "76.9.109.44": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797821687
+  },
+  "76.9.109.45": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797821687
+  },
+  "82.153.233.34": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797821687,
+   "cdn": "CDN77"
+  },
+  "84.32.151.247": {
+   "code": "LT",
+   "name": "Lithuania",
+   "flag": "🇱🇹",
+   "at": 1797821687
+  },
+  "84.32.23.100": {
+   "code": "SG",
+   "name": "Singapore",
+   "flag": "🇸🇬",
+   "at": 1797821687
+  },
+  "89.40.166.6": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797821687,
+   "cdn": "CDN77"
+  },
+  "89.40.166.7": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797821687,
+   "cdn": "CDN77"
+  },
+  "92.53.189.245": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797821687,
+   "cdn": "Cloudflare"
+  },
+  "aws6.ir-learn.com": {
+   "code": "SE",
+   "name": "Sweden",
+   "flag": "🇸🇪",
+   "at": 1797821687
+  },
+  "aws7.ir-learn.com": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797821687
+  },
+  "board-02.ddnskunlun.com": {
+   "code": "HK",
+   "name": "Hong Kong",
+   "flag": "🇭🇰",
+   "at": 1797821687
+  },
+  "bsay.de": {
+   "code": "SG",
+   "name": "Singapore",
+   "flag": "🇸🇬",
+   "at": 1797821687
+  },
+  "cloudflare-dns.com": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797821687,
+   "cdn": "Cloudflare"
+  },
+  "dog-hk.kunlun01dns.com": {
+   "code": "HK",
+   "name": "Hong Kong",
+   "flag": "🇭🇰",
+   "at": 1797821687
+  },
+  "dog-us.kunlun01dns.com": {
+   "code": "HK",
+   "name": "Hong Kong",
+   "flag": "🇭🇰",
+   "at": 1797821687
+  },
+  "ipfaast2.kingmna.com": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797821687,
+   "cdn": "Fastly"
+  },
+  "leviko-de0884.shopingggg.ir": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797821687,
+   "cdn": "CDN77"
+  },
+  "leviko-es0122.shopingggg.ir": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797821687,
+   "cdn": "CDN77"
+  },
+  "leviko-gr9798.shopingggg.ir": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797821687,
+   "cdn": "CDN77"
+  },
+  "leviko-nl6758.shopingggg.ir": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1797821687,
+   "cdn": "CDN77"
+  },
+  "leviko-sg4106.shopingggg.ir": {
+   "code": "SG",
+   "name": "Singapore",
+   "flag": "🇸🇬",
+   "at": 1797821687
+  },
+  "s4.ir-learn.com": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1797821687
+  },
+  "trtn.fusetea.ir": {
+   "code": "TR",
+   "name": "Türkiye",
+   "flag": "🇹🇷",
+   "at": 1797821687
+  },
+  "user.samesung.tr": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797821687
+  },
+  "www.temu.com": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1797821687
   }
  }
 }
