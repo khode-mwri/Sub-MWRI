@@ -18,6 +18,7 @@ SOURCES: list[str] = [
     "https://sub.iampedi5.live/sub/base64.txt",
     "https://raw.githubusercontent.com/Efration/ZerondOne/refs/heads/main/ZerondOne.txt",
     "https://raw.githubusercontent.com/iampedii/whitedns-sub/refs/heads/main/base64.txt",
+    "https://raw.githubusercontent.com/CNT-Cafe/Public-Configs/main/%E2%9C%A7%20Public%20Configs",
 ]
 
 NAME_PREFIX: str = "mwri"
