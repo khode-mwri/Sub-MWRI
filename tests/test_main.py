@@ -231,6 +231,7 @@ def test_build_summary_and_artifacts() -> None:
         "sub3.txt", "sub3_sub.txt",
         "sub4.txt", "sub4_sub.txt",
         "sub5.txt", "sub5_sub.txt",
+        "youtube.txt", "youtube_sub.txt",
     }
     assert set(files) == expected, set(files) ^ expected
 
@@ -351,6 +352,7 @@ def test_dry_run_above_threshold(tmp: Path) -> None:
         "sub3.txt", "sub3_sub.txt",
         "sub4.txt", "sub4_sub.txt",
         "sub5.txt", "sub5_sub.txt",
+        "youtube.txt", "youtube_sub.txt",
     }, written
     assert len((tmp / "all.txt").read_text(encoding="utf-8").splitlines()) == 60
     meta = json.loads((tmp / "meta.json").read_text(encoding="utf-8"))

@@ -367,6 +367,22 @@ def build_artifacts(published: list[dict], summary: dict) -> dict[str, str]:
         files[f"sub{index}.txt"] = chunk_plain
         files[f"sub{index}_sub.txt"] = formats.to_base64(chunk_plain)
 
+    # youtube sub: only countries where YouTube serves no ads, renumbered
+    # 1..N like the classic subs, Albania first.
+    youtube_entries = [
+        entry
+        for code in config.YOUTUBE_NO_ADS_COUNTRIES
+        for entry in published
+        if _country_code(entry) == code
+    ]
+    youtube_links = []
+    for position, entry in enumerate(youtube_entries, start=1):
+        renamed = extract.rename_config(entry["link"], display_name(entry, position))
+        youtube_links.append(renamed or entry["link"])
+    youtube_plain = formats.to_plain(youtube_links)
+    files["youtube.txt"] = youtube_plain
+    files["youtube_sub.txt"] = formats.to_base64(youtube_plain)
+
     by_country: dict[str, list[dict]] = {}
     by_protocol: dict[str, list[dict]] = {}
     for entry in published:

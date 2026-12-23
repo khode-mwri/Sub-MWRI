@@ -91,6 +91,14 @@ CLASSIC_GROUPS: list[dict] = [
     },
     {"name": "sub5", "label": "بقیه", "caps": {}},
 ]
+
+#: Countries where YouTube serves no ads (no monetised market), plus Russia
+#: where Google paused YouTube ads in 2022. The youtube sub collects every
+#: config from these countries, Albania first (best pick), for ad-free
+#: YouTube. Order is display order inside the sub.
+YOUTUBE_NO_ADS_COUNTRIES: list[str] = [
+    "AL", "AD", "MC", "MM", "BT", "ET", "BS", "BZ", "CU", "SY", "RU",
+]
 TIMEOUT: int = 20
 
 # Fail-loud threshold: below this the run exits non-zero and publishes nothing.
