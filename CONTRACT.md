@@ -57,7 +57,7 @@ def extract_links(text: str) -> list[str]
 def endpoint_of(link: str) -> tuple[str, int, str] | None
     """(host, port, scheme) for dedupe and geo. None when unparsable."""
 def canonical_key(link: str) -> str
-    """Dedupe identity: scheme+host+port+uuid/password+network+sni, NOT the name."""
+    """Dedupe identity: host+port only (one config per IP:port), NOT the name."""
 def rename_config(link: str, new_name: str) -> str | None
 ```
 

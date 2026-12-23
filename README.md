@@ -159,7 +159,7 @@ https://raw.githubusercontent.com/khode-mwri/Sub-MWRI/subs/sub5_sub.txt
 
 ## ⚙️ How it works
 
-1. **Extract** — every link from the sources below, deduped by identity (`scheme|host|port|uuid|network|sni`), never by display name.
+1. **Extract** — every link from the sources below, deduped by server endpoint (`host|port` only — one config per IP:port), never by display name.
 2. **Geo** — each endpoint host is resolved to a country (ip-api.com with ASN, 30-day cache in `state/geo.json`). Configs behind a CDN (Cloudflare, Fastly, …) go to their own 🌐 `CDN` bucket: the IP belongs to the CDN, so the real country cannot be known.
 3. **Order** — grouped by country, then host and port. Deterministic: a client's list never shuffles between runs.
 4. **Publish** — everything lands on the `subs` orphan branch, force-pushed as one commit, so this repository never grows.

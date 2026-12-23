@@ -608,8 +608,8 @@ def build_readme(summary: dict, urls: dict[str, str]) -> str:
             "",
             "## ⚙️ How it works",
             "",
-            "1. **Extract** — every link from the sources below, deduped by identity"
-            " (`scheme|host|port|uuid|network|sni`), never by display name.",
+            "1. **Extract** — every link from the sources below, deduped by server endpoint"
+            " (`host|port` only — one config per IP:port), never by display name.",
             "2. **Geo** — each endpoint host is resolved to a country"
             " (ip-api.com with ASN, 30-day cache in `state/geo.json`). Configs behind a CDN"
             " (Cloudflare, Fastly, …) go to their own 🌐 `CDN` bucket: the IP belongs to the"

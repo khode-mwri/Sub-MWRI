@@ -159,33 +159,32 @@ def test_dedupe_ignores_display_name() -> None:
 
 
 def test_identity_discriminates() -> None:
+    # Identity is host|port only: one config per server endpoint.
     base = f"vless://{UUID}@1.2.3.4:443?type=ws&security=tls&sni=h.example.com#a"
     other_host = f"vless://{UUID}@1.2.3.5:443?type=ws&security=tls&sni=h.example.com#a"
     other_port = f"vless://{UUID}@1.2.3.4:8443?type=ws&security=tls&sni=h.example.com#a"
-    other_uuid = f"vless://99999999-2222-3333-4444-555555555555@1.2.3.4:443?type=ws&security=tls&sni=h.example.com#a"
-    other_net = f"vless://{UUID}@1.2.3.4:443?type=grpc&security=tls&sni=h.example.com#a"
-    other_sni = f"vless://{UUID}@1.2.3.4:443?type=ws&security=tls&sni=x.example.com#a"
-    keys = {
-        extract.canonical_key(base),
-        extract.canonical_key(other_host),
-        extract.canonical_key(other_port),
-        extract.canonical_key(other_uuid),
-        extract.canonical_key(other_net),
-        extract.canonical_key(other_sni),
-    }
-    assert len(keys) == 6, f"identity collapsed distinct configs: {keys}"
-    # `type=tcp` and a missing `type` are the same transport
-    implicit_tcp = f"vless://{UUID}@1.2.3.4:443?security=tls&sni=h.example.com#a"
-    explicit_tcp = f"vless://{UUID}@1.2.3.4:443?type=tcp&security=tls&sni=h.example.com#a"
-    assert extract.canonical_key(implicit_tcp) == extract.canonical_key(explicit_tcp)
-    print("  identity discriminates host/port/uuid/network/sni, normalizes tcp OK")
+    assert extract.canonical_key(base) != extract.canonical_key(other_host)
+    assert extract.canonical_key(base) != extract.canonical_key(other_port)
+    # Same IP:port is a duplicate whatever else differs: uuid, network, SNI,
+    # protocol or password (the Albania ss x10 case, 2026-12-24).
+    same_endpoint = [
+        f"vless://99999999-2222-3333-4444-555555555555@1.2.3.4:443?type=ws&security=tls&sni=h.example.com#a",
+        f"vless://{UUID}@1.2.3.4:443?type=grpc&security=tls&sni=h.example.com#a",
+        f"vless://{UUID}@1.2.3.4:443?type=ws&security=tls&sni=x.example.com#a",
+        "ss://aes-256-gcm:password@1.2.3.4:443#a",
+        "ss://aes-256-gcm:other-password@1.2.3.4:443#b",
+        f"trojan://secret@1.2.3.4:443?sni=h.example.com#a",
+    ]
+    for twin in same_endpoint:
+        assert extract.canonical_key(twin) == extract.canonical_key(base), twin
+    print("  identity is host|port only; same endpoint collapses OK")
 
 
 def test_key_shape() -> None:
-    assert extract.canonical_key(VLESS) == f"vless|1.2.3.4|443|{UUID}|ws|h.example.com"
-    assert extract.canonical_key(SS_PLAIN) == "ss|1.2.3.4|8388|aes-256-gcm|password"
-    assert extract.canonical_key(SSR) == "ssr|1.2.3.4|8388|aes-256-cfb|pass"
-    assert extract.canonical_key(TUIC) == f"tuic|1.2.3.4|443|{UUID}:tpw|tcp|h.example.com"
+    assert extract.canonical_key(VLESS) == "1.2.3.4|443"
+    assert extract.canonical_key(SS_PLAIN) == "1.2.3.4|8388"
+    assert extract.canonical_key(SSR) == "1.2.3.4|8388"
+    assert extract.canonical_key(TUIC) == "1.2.3.4|443"
     # unparsable input still yields a deterministic, name-independent key
     assert extract.canonical_key("vless://broken#name") == extract.canonical_key("vless://broken#other")
     print("  canonical_key field layout matches the contract OK")

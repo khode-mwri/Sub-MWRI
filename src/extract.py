@@ -618,32 +618,17 @@ def _fallback_key(link: str) -> str:
 
 
 def canonical_key(link: str) -> str:
-    """Dedupe identity that deliberately ignores the display name.
+    """Dedupe identity: host|port only.
 
-    vless/trojan/vmess/tuic/hy2/hysteria:  scheme|host|port|uuid-or-password|network|sni
-    ss/ssr:                                scheme|host|port|method|password
+    One config per server endpoint, whatever the protocol, credential,
+    network or SNI (owner decision 2026-12-24: same IP:port counts as a
+    duplicate even when only the password/SNI differs, e.g. ten ss configs
+    on one Albania server). The display name never counted either.
     """
     info = parse_link(link)
     if not info:
         return _fallback_key(link)
-
-    scheme = info["scheme"]
-    host = info["host"]
-    port = info["port"]
-
-    if scheme in ("ss", "ssr"):
-        method = info.get("method") or ""
-        password = info.get("password") or ""
-        return f"{scheme}|{host}|{port}|{method}|{password}"
-
-    credential = info.get("user") or info.get("password") or ""
-    if scheme == "tuic":
-        # tuic carries `uuid:password` in the userinfo; both halves are identity.
-        credential = f"{info.get('user') or ''}:{info.get('password') or ''}"
-
-    network = _norm_network(info.get("network"))
-    sni = (info.get("sni") or "").lower()
-    return f"{scheme}|{host}|{port}|{credential}|{network}|{sni}"
+    return f"{str(info['host']).lower()}|{info['port']}"
 
 
 # --------------------------------------------------------------------------- #
