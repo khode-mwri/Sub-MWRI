@@ -32,8 +32,59 @@ NAME_PREFIX: str = "mwri"
 EMOJI: str = "🧘🏽"
 
 CHUNK_SIZE: int = 300
-#: classic layout: sub1..sub4 hold CHUNK_SIZE each, the rest goes to sub5
 MAX_STANDARD_SUBS: int = 4
+
+#: Classic subs are region based. Each group lists country codes in display
+#: order with a per-country cap, so one huge country (DE/NL/US) cannot fill a
+#: whole subscription. Anything over a cap, plus every country not listed
+#: here (CDN/unknown/Iran/Africa/Oceania/...), lands in sub5. Every config
+#: appears in exactly one classic sub.
+CLASSIC_GROUPS: list[dict] = [
+    {
+        "name": "sub1",
+        "label": "اروپا",
+        "caps": {
+            "DE": 30, "NL": 30, "FR": 30, "GB": 30, "SE": 30, "FI": 30,
+            "CH": 25, "PL": 25, "IT": 25, "ES": 20, "IE": 15, "AT": 15,
+        },
+    },
+    {
+        "name": "sub2",
+        "label": "قاره آمریکا",
+        "caps": {
+            "US": 100, "CA": 50, "MX": 30, "BR": 30, "CL": 30, "AR": 30,
+            "CO": 30, "PE": 30, "UY": 30, "EC": 30, "BO": 30, "PY": 30,
+            "VE": 30, "CR": 30, "PA": 30, "GT": 30, "DO": 30, "PR": 30,
+        },
+    },
+    {
+        "name": "sub3",
+        "label": "آسیا",
+        "caps": {
+            "JP": 30, "SG": 30, "KR": 30, "HK": 30, "TR": 30, "IL": 30,
+            "AE": 30, "IN": 30, "TW": 30, "KZ": 30, "VN": 30, "ID": 30,
+            "LK": 30, "PH": 30, "KH": 30, "TJ": 30, "GE": 30, "TM": 30,
+            "NP": 30, "MY": 30, "TH": 30, "UZ": 30, "AM": 30, "AZ": 30,
+            "QA": 30, "SA": 30, "KW": 30, "OM": 30, "BH": 30, "JO": 30,
+            "LB": 30, "PK": 30, "BD": 30, "MM": 30, "LA": 30, "BN": 30,
+            "MN": 30, "KG": 30, "AF": 30, "IQ": 30, "SY": 30, "YE": 30,
+            "PS": 30, "BT": 30, "MV": 30, "MO": 30,
+        },
+    },
+    {
+        "name": "sub4",
+        "label": "اروپای محدود",
+        "caps": {
+            "RU": 50, "EE": 30, "BG": 30, "LV": 30, "LT": 30, "RS": 30,
+            "AL": 30, "MD": 30, "IS": 30, "CZ": 30, "LU": 30, "ME": 30,
+            "RO": 30, "HU": 30, "SK": 30, "BY": 30, "UA": 30, "CY": 30,
+            "GR": 30, "HR": 30, "PT": 30, "SI": 30, "NO": 20, "DK": 20,
+            "BE": 20, "BA": 30, "MK": 30, "XK": 30, "MT": 30, "AD": 30,
+            "MC": 30, "SM": 30, "LI": 30, "VA": 30,
+        },
+    },
+    {"name": "sub5", "label": "بقیه", "caps": {}},
+]
 TIMEOUT: int = 20
 
 # Fail-loud threshold: below this the run exits non-zero and publishes nothing.

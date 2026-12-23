@@ -223,8 +223,11 @@ def test_build_summary_and_artifacts() -> None:
         "clash.yaml",
         "singbox.json",
         "meta.json",
-        "sub1.txt",
-        "sub1_sub.txt",
+        "sub1.txt", "sub1_sub.txt",
+        "sub2.txt", "sub2_sub.txt",
+        "sub3.txt", "sub3_sub.txt",
+        "sub4.txt", "sub4_sub.txt",
+        "sub5.txt", "sub5_sub.txt",
     }
     assert set(files) == expected, set(files) ^ expected
 
@@ -331,7 +334,7 @@ def test_dry_run_above_threshold(tmp: Path) -> None:
     # The artifact set is exactly the contract's: all + all_b64, one file per
     # country and per protocol, the two client formats and meta.json — no
     # per-config file. 60 configs, all "DE"/vless -> 7 files plus the classic
-    # sub1 pair (60 configs fit in one chunk).
+    # five region sub pairs (DE capped at 30 in sub1, rest in sub5).
     assert set(written) == {
         "all.txt",
         "all_b64.txt",
@@ -340,8 +343,11 @@ def test_dry_run_above_threshold(tmp: Path) -> None:
         "meta.json",
         "protocol/vless.txt",
         "singbox.json",
-        "sub1.txt",
-        "sub1_sub.txt",
+        "sub1.txt", "sub1_sub.txt",
+        "sub2.txt", "sub2_sub.txt",
+        "sub3.txt", "sub3_sub.txt",
+        "sub4.txt", "sub4_sub.txt",
+        "sub5.txt", "sub5_sub.txt",
     }, written
     assert len((tmp / "all.txt").read_text(encoding="utf-8").splitlines()) == 60
     meta = json.loads((tmp / "meta.json").read_text(encoding="utf-8"))
@@ -350,37 +356,31 @@ def test_dry_run_above_threshold(tmp: Path) -> None:
 
 
 def test_classic_subs_split() -> None:
-    """sub1..sub4 hold 300 each, the rest lands in sub5 — the old layout."""
-    links = [f"link-{i}" for i in range(1300)]
-    chunks = orche.chunk_links(links)
+    def entry(code: str, i: int) -> dict:
+        return {"link": f"{code}-{i}", "country": {"code": code}, "scheme": "vless"}
 
-    assert [len(chunk) for chunk in chunks] == [300, 300, 300, 300, 100]
-    assert chunks[0][0] == "link-0" and chunks[-1][-1] == "link-1299"
-    flat = [item for chunk in chunks for item in chunk]
-    assert flat == links, "chunking must preserve order and drop nothing"
+    entries = (
+        [entry("DE", i) for i in range(100)]      # cap 30 in sub1
+        + [entry("NL", i) for i in range(50)]     # cap 30 in sub1
+        + [entry("US", i) for i in range(150)]    # cap 100 in sub2
+        + [entry("JP", i) for i in range(40)]     # cap 30 in sub3
+        + [entry("AL", i) for i in range(14)]     # all in sub4
+        + [entry("EE", i) for i in range(32)]     # cap 30 in sub4
+        + [entry("IR", i) for i in range(10)]     # unlisted -> sub5
+        + [entry("ZZ", i) for i in range(10)]     # CDN -> sub5
+    )
+    chunks = orche.region_chunks(entries)
+    assert [len(chunk) for chunk in chunks] == [60, 100, 30, 44, 172]
+    flat = [item["link"] for chunk in chunks for item in chunk]
+    assert sorted(flat) == sorted(e["link"] for e in entries), "nothing dropped/duplicated"
+    assert sum(1 for e in chunks[0] if e["country"]["code"] == "DE") == 30
+    assert all(e["country"]["code"] in ("AL", "EE") for e in chunks[3])
 
-    assert [chunk["count"] for chunk in orche.chunk_summary(1300)] == [300, 300, 300, 300, 100]
-    assert [chunk["count"] for chunk in orche.chunk_summary(700)] == [300, 300, 100]
-    assert [chunk["count"] for chunk in orche.chunk_summary(50)] == [50]
-    assert [chunk["name"] for chunk in orche.chunk_summary(1300)] == [
-        "sub1", "sub2", "sub3", "sub4", "sub5",
-    ]
-
-    entries = [make_entry(i, cc="DE", host=f"1.2.3.{i}") for i in range(1, 8)]
-    published = orche.rename_all(orche.order_entries(entries))
-    summary = orche.build_summary(published, extracted=7)
-    files = orche.build_artifacts(published, summary)
-
-    assert summary["chunks"][0]["name"] == "sub1"
-    assert summary["chunks"][0]["count"] == 7
-    assert files["sub1.txt"] == files["all.txt"]
-    assert files["sub1_sub.txt"] == files["all_b64.txt"]
-    # the README has to list it
-    urls = orche.artifact_urls(files)
-    readme = orche.build_readme(summary, urls)
-    assert "## 🗂 Classic subs" in readme
-    assert "sub1_sub.txt" in readme
-    print("  classic subs: sub1..sub4 x300 + sub5 rest, plain + base64, README lists them OK")
+    summary = orche.chunk_summary(entries)
+    assert [chunk["count"] for chunk in summary] == [60, 100, 30, 44, 172]
+    assert [chunk["name"] for chunk in summary] == ["sub1", "sub2", "sub3", "sub4", "sub5"]
+    assert summary[0]["label"] == "اروپا" and summary[3]["label"] == "اروپای محدود"
+    print("  classic subs: region split with per-country caps OK")
 
 
 def main() -> int:

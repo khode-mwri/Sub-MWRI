@@ -275,39 +275,43 @@ def rename_all(entries: list[dict]) -> list[dict]:
 # --------------------------------------------------------------------------- #
 
 
-def chunk_links(links: list[str]) -> list[list[str]]:
-    """The classic sub1..subN split.
+def region_chunks(entries: list[dict]) -> list[list[dict]]:
+    """The classic sub1..sub5 region split.
 
-    sub1..sub4 hold up to CHUNK_SIZE configs each and everything left over lands in
-    sub5 — byte-for-byte the rule the pre-rewrite repo used, so clients that were
-    set up around `subN_sub.txt` keep getting the same structure.
+    sub1 Europe, sub2 Americas, sub3 Asia, sub4 limited Europe, sub5 the
+    rest. Each listed country contributes at most its cap (config.CLASSIC_GROUPS)
+    so Germany/Netherlands/USA cannot dominate a sub; overflow and unlisted
+    countries go to sub5. Every entry lands in exactly one sub, in the
+    group's country order, preserving publish order inside a country.
     """
-    items = list(links)
-    limit = config.CHUNK_SIZE * config.MAX_STANDARD_SUBS
-    chunks: list[list[str]] = []
-    for start in range(0, min(len(items), limit), config.CHUNK_SIZE):
-        chunks.append(items[start : start + config.CHUNK_SIZE])
-    if len(items) > limit:
-        chunks.append(items[limit:])
+    by_country: dict[str, list[dict]] = {}
+    for entry in entries:
+        by_country.setdefault(_country_code(entry), []).append(entry)
+
+    used: set[int] = set()
+    chunks: list[list[dict]] = []
+    for group in config.CLASSIC_GROUPS[:-1]:
+        chunk: list[dict] = []
+        for code, cap in group["caps"].items():
+            for entry in by_country.get(code, [])[:cap]:
+                chunk.append(entry)
+                used.add(id(entry))
+        chunks.append(chunk)
+    chunks.append([entry for entry in entries if id(entry) not in used])
     return chunks
 
 
-def chunk_summary(total: int) -> list[dict]:
-    """Chunk sizes without the links: what meta.json and the README print."""
-    limit = config.CHUNK_SIZE * config.MAX_STANDARD_SUBS
-    counts: list[int] = []
-    for start in range(0, min(total, limit), config.CHUNK_SIZE):
-        counts.append(min(config.CHUNK_SIZE, total - start))
-    if total > limit:
-        counts.append(total - limit)
+def chunk_summary(entries: list[dict]) -> list[dict]:
+    """Classic sub sizes + labels: what meta.json and the README print."""
     return [
         {
-            "name": f"sub{index}",
-            "count": count,
-            "text": f"sub{index}.txt",
-            "base64": f"sub{index}_sub.txt",
+            "name": group["name"],
+            "label": group["label"],
+            "count": len(chunk),
+            "text": f"{group['name']}.txt",
+            "base64": f"{group['name']}_sub.txt",
         }
-        for index, count in enumerate(counts, start=1)
+        for group, chunk in zip(config.CLASSIC_GROUPS, region_chunks(entries))
     ]
 
 
@@ -334,7 +338,7 @@ def build_summary(published: list[dict], extracted: int) -> dict:
         "generated_at": _now_iso(),
         "total": len(published),
         "extracted": extracted,
-        "chunks": chunk_summary(len(published)),
+        "chunks": chunk_summary(published),
         "by_country": dict(sorted(by_country.items())),
         "by_protocol": dict(sorted(by_protocol.items())),
     }
@@ -349,9 +353,9 @@ def build_artifacts(published: list[dict], summary: dict) -> dict[str, str]:
     files["all.txt"] = plain
     files["all_b64.txt"] = formats.to_base64(plain)
 
-    # classic sub1..subN: same split as before the rewrite, plain + base64
-    for index, chunk in enumerate(chunk_links(links), start=1):
-        chunk_plain = formats.to_plain(chunk)
+    # classic sub1..sub5: region split, plain + base64
+    for index, chunk in enumerate(region_chunks(published), start=1):
+        chunk_plain = formats.to_plain([entry["link"] for entry in chunk])
         files[f"sub{index}.txt"] = chunk_plain
         files[f"sub{index}_sub.txt"] = formats.to_base64(chunk_plain)
 
@@ -476,21 +480,23 @@ def build_readme(summary: dict, urls: dict[str, str]) -> str:
             "",
             "## 🗂 Classic subs",
             "",
-            "همان قالب قبلی: `sub1` تا `sub4` هرکدام حداکثر ۳۰۰ کانفیگ، باقی کانفیگ‌ها",
-            "در `sub5`. هر کدام دو نسخه دارد: متنی (`subN.txt`) و Base64 (`subN_sub.txt`).",
+            "`sub1` اروپا، `sub2` قاره آمریکا، `sub3` آسیا، `sub4` اروپای محدود و",
+            "`sub5` بقیه. برای هر کشور سقف تعداد هست تا یک کشور کل ساب را پر نکند.",
+            "هر کدام دو نسخه دارد: متنی (`subN.txt`) و Base64 (`subN_sub.txt`).",
             "",
-            "| # | Configs | Text | Base64 (client link) |",
-            "| --- | --- | --- | --- |",
+            "| # | Region | Configs | Text | Base64 (client link) |",
+            "| --- | --- | --- | --- | --- |",
         ]
     )
 
-    classic_chunks = summary.get("chunks") or chunk_summary(total)
+    classic_chunks = summary.get("chunks") or []
     for chunk in classic_chunks:
         name = chunk.get("name") or ""
         count = int(chunk.get("count") or 0)
         text_url = urls.get(chunk.get("text") or "") or ""
         base64_url = urls.get(chunk.get("base64") or "") or ""
-        lines.append(f"| `{name}` | `{count}` | [txt]({text_url}) | `{base64_url}` |")
+        label = chunk.get("label") or ""
+        lines.append(f"| `{name}` | {label} | `{count}` | [txt]({text_url}) | `{base64_url}` |")
 
     if classic_chunks:
         lines.extend(["", "```text"])
