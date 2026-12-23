@@ -383,6 +383,20 @@ def test_classic_subs_split() -> None:
     assert [chunk["count"] for chunk in summary] == [60, 100, 30, 44, 172]
     assert [chunk["name"] for chunk in summary] == ["sub1", "sub2", "sub3", "sub4", "sub5"]
     assert summary[0]["label"] == "اروپا" and summary[3]["label"] == "اروپای محدود"
+
+    # names renumber 1..N inside each classic sub
+    import urllib.parse as _up
+    published = []
+    for i, code in enumerate(["DE", "NL", "US", "JP", "AL", "IR"] * 3):
+        e = make_entry(i + 1, cc=code, host=f"9.9.8.{i + 1}")
+        e["name"] = orche.display_name(e, 1000 + i)
+        e["link"] = orche.extract.rename_config(e["link"], e["name"])
+        published.append(e)
+    files = orche.build_artifacts(published, orche.build_summary(published, extracted=len(published)))
+    for sub in range(1, 6):
+        names = [_up.unquote(line.split("#")[-1]) for line in files[f"sub{sub}.txt"].splitlines() if line.strip()]
+        numbers = [int(name.rsplit(" ", 1)[-1]) for name in names]
+        assert numbers == list(range(1, len(names) + 1)), (sub, numbers)
     print("  classic subs: region split with per-country caps OK")
 
 

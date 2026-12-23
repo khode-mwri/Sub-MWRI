@@ -356,9 +356,14 @@ def build_artifacts(published: list[dict], summary: dict) -> dict[str, str]:
     files["all.txt"] = plain
     files["all_b64.txt"] = formats.to_base64(plain)
 
-    # classic sub1..sub5: region split, plain + base64
+    # classic sub1..sub5: region split, plain + base64. Names renumber
+    # 1..N inside each sub so a client list never jumps 330 -> 1400.
     for index, chunk in enumerate(region_chunks(published), start=1):
-        chunk_plain = formats.to_plain([entry["link"] for entry in chunk])
+        chunk_links = []
+        for position, entry in enumerate(chunk, start=1):
+            renamed = extract.rename_config(entry["link"], display_name(entry, position))
+            chunk_links.append(renamed or entry["link"])
+        chunk_plain = formats.to_plain(chunk_links)
         files[f"sub{index}.txt"] = chunk_plain
         files[f"sub{index}_sub.txt"] = formats.to_base64(chunk_plain)
 
