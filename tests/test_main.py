@@ -149,6 +149,9 @@ def test_display_name() -> None:
     unknown = make_entry(2, cc=None)
     assert orche.display_name(unknown, 3) == "mwri 🧘🏽 3", "flag omitted when unknown"
 
+    assert orche.display_name(make_entry(4, cc="FR"), 5) == "mwri 🇫🇷 امارات متحده فرانسه 🧘🏽 5"
+    assert orche.display_name(make_entry(5, cc="GB"), 6) == "mwri 🇬🇧 بریتانیای سعودی 🧘🏽 6"
+
     empty_flag = make_entry(3, cc="DE")
     empty_flag["country"] = {"code": "DE", "name": "Germany", "flag": ""}
     assert orche.display_name(empty_flag, 4) == "mwri 🧘🏽 4"

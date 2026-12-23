@@ -31,6 +31,12 @@ SOURCES: list[str] = [
 NAME_PREFIX: str = "mwri"
 EMOJI: str = "🧘🏽"
 
+#: Joke display names by country code, shown after the flag in config names.
+NAME_OVERRIDES: dict[str, str] = {
+    "FR": "امارات متحده فرانسه",
+    "GB": "بریتانیای سعودی",
+}
+
 CHUNK_SIZE: int = 300
 MAX_STANDARD_SUBS: int = 4
 

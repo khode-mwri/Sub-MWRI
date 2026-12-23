@@ -249,6 +249,9 @@ def display_name(entry: dict, index: int) -> str:
     parts = [config.NAME_PREFIX]
     if flag:
         parts.append(flag)
+    override = config.NAME_OVERRIDES.get(_country_code(entry))
+    if override:
+        parts.append(override)
     parts.append(config.EMOJI)
     parts.append(str(index))
     return " ".join(parts)
