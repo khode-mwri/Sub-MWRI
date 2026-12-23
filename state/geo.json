@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated_at": "2026-12-23T16:17:08Z",
+ "updated_at": "2026-12-23T17:23:12Z",
  "hosts": {
   "08027.sdwan.digitaldashcloud.com": {
    "code": "US",
@@ -58782,6 +58782,79 @@
    "name": "Germany",
    "flag": "🇩🇪",
    "at": 1798042628
+  },
+  "app.smotrimvmeste.com": {
+   "code": "GB",
+   "name": "United Kingdom",
+   "flag": "🇬🇧",
+   "at": 1798046592
+  },
+  "aws18-b40e.ir-learn.com": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1798046592
+  },
+  "aws25-1c33.ir-learn.com": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1798046592
+  },
+  "aws27-a0b2.ir-learn.com": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1798046592
+  },
+  "aws36-dec3.ir-learn.com": {
+   "code": "US",
+   "name": "United States",
+   "flag": "🇺🇸",
+   "at": 1798046592
+  },
+  "aws48-a255.ir-learn.com": {
+   "code": "CA",
+   "name": "Canada",
+   "flag": "🇨🇦",
+   "at": 1798046592
+  },
+  "cdn.vkimages.io": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1798046592
+  },
+  "e0064cf5-tmm5c0-to0mym-z93q.hk3.hyhuawei.com": {
+   "code": "HK",
+   "name": "Hong Kong",
+   "flag": "🇭🇰",
+   "at": 1798046592
+  },
+  "highlights.playgamezxc.com": {
+   "code": "AT",
+   "name": "Austria",
+   "flag": "🇦🇹",
+   "at": 1798046592
+  },
+  "ipfaast4.kingmna.com": {
+   "code": "ZZ",
+   "name": "CDN",
+   "flag": "🌐",
+   "at": 1798046592,
+   "cdn": "Fastly"
+  },
+  "thumbs.cdnbasket.com": {
+   "code": "DE",
+   "name": "Germany",
+   "flag": "🇩🇪",
+   "at": 1798046592
+  },
+  "timezone.mapviewing.com": {
+   "code": "AT",
+   "name": "Austria",
+   "flag": "🇦🇹",
+   "at": 1798046592
   }
  }
 }
