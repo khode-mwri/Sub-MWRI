@@ -1,0 +1,1 @@
+vless://f1e62637-30f4-4087-85c8-246e43fee39e@oneno.titun.su:443?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&sni=falconeye.su&fp=firefox&pbk=1vSZjvhZO01oAEH3b7eebR1qF5dLU1Dq2E7xu8pwGSs&sid=428ef87fd47a3a32&spx=%2F#mwri%20%F0%9F%87%B3%F0%9F%87%B4%20%F0%9F%A7%98%F0%9F%8F%BD%202384

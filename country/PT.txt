@@ -1,0 +1,2 @@
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@185.231.233.146:19999#mwri%20%F0%9F%87%B5%F0%9F%87%B9%20%F0%9F%A7%98%F0%9F%8F%BD%202493
+vless://c54d7bec-c7db-4e02-ba2c-03320150d648@onept.jojackcraft.ru:443?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&sni=zema.su&fp=firefox&pbk=1vSZjvhZO01oAEH3b7eebR1qF5dLU1Dq2E7xu8pwGSs&sid=428ef87fd47a3a32&spx=%2F#mwri%20%F0%9F%87%B5%F0%9F%87%B9%20%F0%9F%A7%98%F0%9F%8F%BD%202494
