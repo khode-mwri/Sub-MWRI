@@ -1,0 +1,2 @@
+vless://0658f6fa-4d2c-4487-b331-9a8167f061ae@124.220.176.85:18888?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.amd.com&fp=chrome&pbk=KbakJaLyzaa20yog2wkWcVgQFfV8o8s3eP9kNKeQihM&type=tcp&headerType=none#mwri%20%F0%9F%87%A8%F0%9F%87%B3%20%F0%9F%A7%98%F0%9F%8F%BD%20202
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTo0Mjg3NzQ3NTk5NzU@139.198.124.119:30334#mwri%20%F0%9F%87%A8%F0%9F%87%B3%20%F0%9F%A7%98%F0%9F%8F%BD%20203
